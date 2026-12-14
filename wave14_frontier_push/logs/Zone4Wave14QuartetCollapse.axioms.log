@@ -1,0 +1,8 @@
+'Erdos677Wave14Zone4.stormer_lehmer_smooth_caps' does not depend on any axioms
+'Erdos677Wave14Zone4.bezout_rational_hits_6_of_6_killed' does not depend on any axioms
+'Erdos677Wave14Zone4.eight_coprime_rough_part_kill' does not depend on any axioms
+'Erdos677Wave14Zone4.quartet_topology_census_and_lll' does not depend on any axioms
+'Erdos677Wave14Zone4.universal_quartet_edge_floor' depends on axioms: [propext]
+'Erdos677Wave14Zone4.quartet_concrete_floors_beat_wave13' does not depend on any axioms
+'Erdos677Wave14Zone4.k7_honesty_gate_15_vs_13' depends on axioms: [propext]
+'Erdos677Wave14Zone4.wave14_zone4_master_theorem' depends on axioms: [propext]

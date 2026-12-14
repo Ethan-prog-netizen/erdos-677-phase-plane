@@ -1,0 +1,34 @@
+=== WAVE 14 TRACK 1B: BTY26 (R_0=4.896) LF PNT UPGRADE & e^52->e^24 AUDIT (120-DIGIT iv) ===
+
+[1/3] Step 1 -- Unconditional BTY26 (Mar 2026, R_0 = 4.896) Upgrade at beta = 6.020:
+      Zero-free exponent upgraded: 0.847600 (FKS23) -> 0.90387691 (BTY26, +6.64%!)
+      CHJ23/FKS23 scaled (9.22*(L/R_0)^1.5) LF-only floor: L_LF = 5,260 (e^52 chk = 0.84305 < 1)
+  Prefactor Regime                       | NEW L0 |  vs W12 | e^52 chk | HF max / C_max (ppm)
+  ----------------------------------------------------------------------------------------
+  BTY26 Drop-In (10*L^1.5)               |   5750 |    -750 |  0.57195 |  2207 <  2252 ppm [PASS]
+  BTY26 5x-Conservative (50*L^1.5)       |   6000 |    -500 |  0.69798 |  1524 <  2252 ppm [PASS]
+
+[2/3] Step 2 -- Cutoff-Shift Experiment (H_LF = e^{52} -> e^{24}, Platt-Trudgian 2021 + Buthe 2018):
+      Platt-Trudgian (2021, H_0 > 3e12) + Buthe (alpha=0): eps_PT = 1.2e-11 < (2*e^24+1)^(-1) = 1.8876e-11
+      => LF PNT check err_PT*(2*e^24+1) = 0.6357 < 1 (PASSES for ALL L >= 1,000!)
+
+      Fourier-Tail B_iv(t) Sweep (L_top = 6,500, w = 0.2; cap = 0.051):
+        t = 24.0 (H_LF = e^24.0): B_iv = 3640.28765  [BLOCKED (>> 0.051)]
+        t = 30.0 (H_LF = e^30.0): B_iv =  201.81834  [BLOCKED (>> 0.051)]
+        t = 36.0 (H_LF = e^36.0): B_iv =   10.97734  [BLOCKED (>> 0.051)]
+        t = 42.0 (H_LF = e^42.0): B_iv =    0.58918  [BLOCKED (>> 0.051)]
+        t = 46.0 (H_LF = e^46.0): B_iv =    0.08336  [BLOCKED (>> 0.051)]
+        t = 47.0 (H_LF = e^47.0): B_iv =    0.05110  [BLOCKED (>> 0.051)]
+        t = 48.5 (H_LF = e^48.5): B_iv =    0.02451  [PASS (< 0.051)]
+
+      High-Frequency Weyl d=7 (j=5) Floor at beta = 6.020 (r = 0.318 vs Zero-Triple r = 0.334):
+        r=0.318 (W12)         : C_max= 2252 ppm => HF Weyl d=7 floor = 5734 (at L=3,766: F_min=10.93 -> C >> C_max!)
+        r=0.334 (zero-triple) : C_max= 4226 ppm => HF Weyl d=7 floor = 6104 (at L=3,766: F_min=10.93 -> C >> C_max!)
+
+[3/3] HONESTY GATE SUMMARY (beta = 6.020):
+      * Unconditional BTY26 R_0 = 4.896 drop-in record : ln k_0(6.020) = 5,750 (-750 vs Wave 12's 6,500!)
+      * 5x-Conservative BTY26 (A = 50) certified record: ln k_0(6.020) = 6,000 (-500 vs Wave 12's 6,500; <= 6,005!)
+      * e^{52} -> e^{24} cutoff shift is OBSTRUCTED in Priority 1's scaffold by BOTH:
+        (1) Fourier truncation tail B_iv(24) = 3,640 >> 0.051 (requires t >= 47.0), and
+        (2) HF Weyl d = 7 crossing sum floor L >= 5,680 (cannot reach 3,766 without a sharper HF engine).
+  Wall-clock elapsed: 18.87 s

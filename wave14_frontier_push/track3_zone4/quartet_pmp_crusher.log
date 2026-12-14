@@ -1,0 +1,25 @@
+=== WAVE 14 TRACK 3A: COUPLED p^{M_p}-DIVISIBILITY & ANISOTROPIC 4-LOG BOX CRUSHER (C++20) ===
+
+  [k =  7] 22 ratios | vp_ex=(4,2,1,0) vp_no=(4,2,2,1) | sieve N <= 1000000
+  [k =  8] 13 ratios | vp_ex=(4,2,1,1) vp_no=(7,2,2,2) | sieve N <= 5200000
+  [k =  9] 31 ratios | vp_ex=(7,2,1,1) vp_no=(9,4,2,2) | sieve N <= 4800000
+  [k = 10] 37 ratios | vp_ex=(7,4,1,1) vp_no=(9,6,2,2) | sieve N <= 4050000
+
+[1/3] Anisotropic 4-Log Box & Conservative Coupled p^{M_p}-Divisibility Scan (ALL 103 Ratios, 5030 Targets):
+      Box: |x_2| <= 125, |x_3| <= 76, |x_5| <= 52, |x_7| <= 44 (1429785 (x3,x5,x7) triples)
+      Total near-hits (Lambda <= C_err / N_sieve) : 1863206
+        - Exact rational hits (killed by Mech. 2) : 448
+        - Killed instantly by size (N_lo > N_hi)  : 1483434
+        - Surviving box tuples to BSGS-verify     : 379324 -> 3026 deduplicated (ratio, P) tasks
+        - Min nonzero Lambda in box               : 1.3630e-09
+
+[2/3] Exact Deduplicated Centered-Asymptotic BSGS Sweep (ALL 103 Ratios):
+      P = 1 tasks (exact unconditional) : 103 tasks (378697 near-int candidates checked)
+      P >= 64 coupled (i,j)-BSGS tasks  : 2923 tasks (4395 near-int candidates checked)
+      Max n ceiling verified            : 440221312312
+      Separated collisions found        : 0  [PASS - 100% CRUSHED!]
+
+[3/3] Direct Prime-Power Check for k = 7 (d = 1, r_+ = 1; all 22 reduced ratios):
+      Checked 5813 (p_0, a_0, X/Y, A/B) configurations across all 22 k=7 ratios:
+      Min relative gap = 9.6185e-05 => max ceiling n <= 64979 << 1,000,000 [PASS!]
+  Wall-clock elapsed: 9.25 s

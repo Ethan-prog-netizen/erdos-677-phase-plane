@@ -1,0 +1,47 @@
+=== WAVE 14 TRACK 1A: ENLARGED-WINDOW EXACT-DIAGONAL BI & TWO-BAND HARMAN (120-DIGIT iv) ===
+
+[1/4] 120-Digit Exact p-adic Squarefull Rankin Bounds (No-Unique-Max + p=2 Even-Max):
+  Energy |  sigma |  lnC (P0=10k) |  lnC (P0=200k) |    Gain
+  --------------------------------------------------------
+  E_12   | 0.5008 |       359.686 |        354.095 |  -5.591
+  E_12   | 0.5050 |       239.217 |        234.315 |  -4.902
+  E_12   | 0.5100 |       194.190 |        189.996 |  -4.194
+  E_14   | 0.5008 |       487.180 |        478.576 |  -8.604
+  E_14   | 0.5050 |       321.115 |        313.574 |  -7.541
+  E_14   | 0.5100 |       259.096 |        252.647 |  -6.448
+  E_16   | 0.5008 |       633.113 |        620.553 | -12.559
+  E_16   | 0.5050 |       414.135 |        403.133 | -11.003
+  E_16   | 0.5100 |       332.392 |        322.988 |  -9.403
+
+[2/4] 120-Digit Enlarged-Window Exact-Diagonal BI (C_BI = pi^4/4, u in [0.405, 0.500]):
+      Zero-triple Harman Type II ceiling at r* = 0.405: C_max >= 11,997 ppm
+      P0=10k  | [B, 2B]    | H<=4e6  | pure F>0 <=  4713 | Harman Type II <= 11310 (11942 < 11997 ppm)
+      P0=10k  | [B, 2B]    | H<=e^64 | pure F>0 <=  5012 | Harman Type II <= 11560 (11933 < 11997 ppm)
+      P0=10k  | [B, 1.25B] | H<=4e6  | pure F>0 <=  4905 | Harman Type II <= 11470 (11913 < 11997 ppm)
+      P0=10k  | [B, 1.25B] | H<=e^64 | pure F>0 <=  5199 | Harman Type II <= 11720 (11910 < 11997 ppm)
+      P0=200k | [B, 2B]    | H<=4e6  | pure F>0 <=  4621 | Harman Type II <= 11230 (11907 < 11997 ppm)
+      P0=200k | [B, 2B]    | H<=e^64 | pure F>0 <=  4922 | Harman Type II <= 11480 (11894 < 11997 ppm)
+      P0=200k | [B, 1.25B] | H<=4e6  | pure F>0 <=  4807 | Harman Type II <= 11390 (11877 < 11997 ppm)
+      P0=200k | [B, 1.25B] | H<=e^64 | pure F>0 <=  5110 | Harman Type II <= 11630 (11992 < 11997 ppm)
+      HONESTY NOTE on [B, 1.25B]: Under unweighted Rankin E_{2s}(lam*M), tighter [B, 1.25B]
+      incurs (lam-1)^{-2s} Holder normalization penalty (+184 in L_pure), so [B, 2B] is optimal.
+
+[3/4] Mandatory Type I Audit on D in [k^{0.15}, k^{0.405}] (Ford d=7,8,9 + Weyl j<=9):
+      u=0.1600 (N=k^0.8400) at L=15,850: Weyl= 45.06, Ford= 40.91, TypeI_max= 45.06
+      u=0.2700 (N=k^0.7300) at L=15,850: Weyl= 20.16, Ford= 25.56, TypeI_max= 25.56
+      u=0.3455 (N=k^0.6545) at L=15,850: Weyl=  9.88, Ford= 18.52, TypeI_max= 18.52
+      u=0.3750 (N=k^0.6250) at L=15,850: Weyl=  7.59, Ford=  6.27, TypeI_max=  7.59
+      u=0.4050 (N=k^0.5950) at L=15,850: Weyl=  5.27, Ford= -5.66, TypeI_max=  5.27
+      HONESTY GATE (Naive Single-Cutoff r* = 0.405): Raising Type I directly from 0.3455 -> 0.405
+      drops Ford d=9 margin 9*(1-u)-5.266 from +0.625 -> +0.089, collapsing Type I F to 5.27 at L=15,850
+      (naive single-cutoff combined anchor ~28,115 > 15,850!).
+
+[4/4] BREAKTHROUGH — Decoupled Two-Band Harman 120-Digit Combined Certification [12,800, 15,850]:
+      Bands: Type I [0.160, 0.270] + Dropped (0.270, 0.401] + BI Type II [0.401, 0.500] (FULL H <= e^64!)
+      Dropped composite density : semi=0.5937, triples=0.0838, total=0.6776
+      Certified C_max           : >= 4,558 ppm
+      Max combined C(L) on [12,800, 15,850]: <= 4,323 ppm (TypeI=743, TypeII_BI=3468, base<=46)
+      NEW UNCONDITIONAL COMBINED RECORD AT beta_hi: ln k_0(beta_hi) = 12,800
+        * Beats Wave 12 (15,850) by -3,050 in ln k (factor 10^1,324x in k!)
+        * Beats Priority 1 (23,000) by -10,200 (-44.35%!)
+  Wall-clock elapsed: 281.39 s

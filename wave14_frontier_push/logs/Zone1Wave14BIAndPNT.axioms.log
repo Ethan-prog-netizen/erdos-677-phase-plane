@@ -1,0 +1,13 @@
+'Erdos677Wave14Zone1.enlarged_bi_constant_bracket' does not depend on any axioms
+'Erdos677Wave14Zone1.rankin_p0_200k_strict_gain' does not depend on any axioms
+'Erdos677Wave14Zone1.enlarged_bi_pure_beats_ford' does not depend on any axioms
+'Erdos677Wave14Zone1.enlarged_bi_type2_beats_wave12' does not depend on any axioms
+'Erdos677Wave14Zone1.twoband_harman_zero_quadruples' does not depend on any axioms
+'Erdos677Wave14Zone1.twoband_harman_combined_record_12800' does not depend on any axioms
+'Erdos677Wave14Zone1.honesty_track1a_barriers' does not depend on any axioms
+'Erdos677Wave14Zone1.bty26_zero_free_gain' does not depend on any axioms
+'Erdos677Wave14Zone1.bty26_beta6020_records' does not depend on any axioms
+'Erdos677Wave14Zone1.honesty_lf_cutoff_e24_blocked' does not depend on any axioms
+'Erdos677Wave14Zone1.vdc3_gk2_subinterval_ratio' does not depend on any axioms
+'Erdos677Wave14Zone1.vdc3_seam_envelope_universal' depends on axioms: [propext]
+'Erdos677Wave14Zone1.wave14_zone1_master_theorem' depends on axioms: [propext]

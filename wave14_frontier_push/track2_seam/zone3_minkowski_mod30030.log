@@ -1,0 +1,39 @@
+=== WAVE 14 TRACK 2B: WEIGHTED MINKOWSKI d>=3 + ZERO-TABLE MOD-30030 CRT + R_2 DEG>=2 ===
+
+[1/3] Weighted Minkowski d >= 3 Lattice-Geometry Sub-Quadratic Irrationality Bound:
+      Hexagon Area(K_1(R)) 6-vertex check (500 tuples) : max_rel_err = 6.12e-16 (< 1e-13)
+      Pure-Nat SOS identity 4*X*Y*Z <= W^2*T*S         : EXACT SYMBOLIC IDENTITY (max ratio = 0.736681 <= 1)
+      Universal envelope for d >= 3 cuts               : beta_irr^(d>=3)(k) <= (1/sqrt(2))*k^(3/2) ~= 0.7071*k^(3/2)
+     k |  lnB/lnk | d>=3 (W14) |   W13 Lead |   Ratio | 0.7071*k^1.5 |   1.08*k^2
+  --------------------------------------------------------------------------
+    11 |   10.276 |      24.10 |     113.04 |   4.69x |        25.80 |     130.68
+    12 |   10.881 |      26.65 |     130.58 |   4.90x |        29.39 |     155.52
+    13 |   12.240 |      31.21 |     159.12 |   5.10x |        33.14 |     182.52
+    20 |   18.965 |      59.97 |     379.30 |   6.32x |        63.25 |     432.00
+    30 |   28.712 |     111.20 |     861.35 |   7.75x |       116.19 |     972.00
+    52 |   50.746 |     258.75 |    2638.78 |  10.20x |       265.15 |    2920.32
+   100 |   98.106 |     693.71 |    9810.57 |  14.14x |       707.11 |   10800.00
+      HONESTY GATE: Weighted Minkowski slashes ALL d >= 3 balanced cuts to O(k^{3/2}) (4.69x at k=11,
+      14.14x at k=100), while single balanced cuts (d = 2) retain Wave 13's 1.08*k^2 effective Liouville floor.
+
+[2/3] Zero-Table Prime-by-Prime CRT Recursion (ONLY 30x30 Base Case + 1 Generic Prime Step!):
+      Base M = 30: 25*E_30(m1,m2) in [9*m1*m2 - 12*(m1+m2), 9*m1*m2 + 12*(m1+m2)], 15*u_30 in [4k-24, 4k+24]
+      p =  7 -> M =   210 : leading density 457/1225 = 0.373061 (+0.00% vs W13 457/1225)
+        E_M   : 1225*E_M >= 457*k^2 - 1536*k - 1008  (symm L1=768, U1=768, U0=1584)
+        u_M   : 35*u_M in [8*k - 120, 8*k + 120]
+        E_full: 1225*E_full >= 457*k^2 - 976*k - 9408
+      p = 11 -> M =  2310 : leading density 11213/29645 = 0.378243 (+1.39% vs W13 457/1225)
+        E_M   : 29645*E_M >= 11213*k^2 - 43624*k - 96519  (symm L1=21812, U1=21812, U0=111879)
+        u_M   : 77*u_M in [16*k - 544, 16*k + 544]
+        E_full: 29645*E_full >= 11213*k^2 - 31304*k - 515399
+        Strict dominance over W13 Mod-210 CRT: ALL k >= 90 (over W13 exact: ALL k >= 117)
+      p = 13 -> M = 30030 : leading density 273347/715715 = 0.381922 (+2.38% vs W13 457/1225)
+        E_M   : 715715*E_M >= 273347*k^2 - 1197420*k - 6003516  (symm L1=598710, U1=598710, U0=6382688)
+        u_M   : 1001*u_M in [192*k - 14336, 192*k + 14336]
+        E_full: 715715*E_full >= 273347*k^2 - 922860*k - 26503996
+        Strict dominance over W13 Mod-210 CRT: ALL k >= 100 (over W13 exact: ALL k >= 115)
+
+[3/3] 3-Line Rough-Degree >= 2 Lemma on R_2 (Verified v_p(M_k) < k for ALL k in [2, 200]):
+      Every vertex v in R_2 (coprime to M) has deg_{>M}(v) >= 2 in Zone 3 => |E_{>M}| >= u_M(r1) + u_M(r2)
+      via 2*|E_{>M}| >= sum_{v in R_2} deg_{>M}(v) >= 2*|R_2| with ZERO connectedness assumption!
+  Wall-clock elapsed: 4.92 s

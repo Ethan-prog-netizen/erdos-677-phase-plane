@@ -1,0 +1,4 @@
+=== WAVE 14 TRACK 2A: EXHAUSTIVE UNRESTRICTED k = 13 COLLISION SIEVE ===
+  Verified Stormer 13-smooth pairs d*(123200,123201) (d=2..12): 11/11 (peak n = 1478400 <= 2000000)
+  Checked ALL n in [1, 2000000] (unrestricted m >= n+13, exact cap m <= 4400020): hash_hits=32, overlapping_eq=32, separated=0 (2.66624s)
+PASS: 0 separated collisions for k = 13 up to n <= 2,000,000 (10x extension over 200k)!

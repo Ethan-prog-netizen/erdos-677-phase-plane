@@ -1,0 +1,12 @@
+'Erdos677Wave14Zone23.weighted_minkowski_d3_sos' depends on axioms: [propext]
+'Erdos677Wave14Zone23.beta_irr_d3_strictly_beats_wave13' depends on axioms: [propext]
+'Erdos677Wave14Zone23.nat_mul_pm_bound' depends on axioms: [propext]
+'Erdos677Wave14Zone23.rough_deg2_handshaking' does not depend on any axioms
+'Erdos677Wave14Zone23.crt_prime_step_lower' depends on axioms: [propext]
+'Erdos677Wave14Zone23.zero_table_crt_recursion_constants' does not depend on any axioms
+'Erdos677Wave14Zone23.mod2310_beats_wave13_all_k_ge_90' depends on axioms: [propext]
+'Erdos677Wave14Zone23.mod30030_beats_wave13_all_k_ge_100' depends on axioms: [propext]
+'Erdos677Wave14Zone23.k11_12_13_persig_p3_closures' does not depend on any axioms
+'Erdos677Wave14Zone23.sylvester_gram_lll_k11_12_5prime' does not depend on any axioms
+'Erdos677Wave14Zone23.sylvester_gram_lll_k13_6prime' does not depend on any axioms
+'Erdos677Wave14Zone23.wave14_zone23_master_theorem' depends on axioms: [propext]
