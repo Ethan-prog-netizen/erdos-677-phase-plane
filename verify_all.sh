@@ -14,14 +14,14 @@ fi
 T_START=$(date +%s)
 
 echo "========================================================================"
-echo "  ERDŐS PROBLEM #677 — RELEASE v1.1 MASTER VERIFICATION SUITE"
+echo "  ERDŐS PROBLEM #677 — RELEASE v1.2 MASTER VERIFICATION SUITE"
 echo "  Author: Ethan Cheung (@Ethan-prog-netizen)"
 echo "  Scope : Statement Bridge (7) + V16 (117) + Wave 11 (43) + Wave 12 (31) + Wave 14 (33)"
-echo "          = 231 pure-Init Lean 4.14.0 theorems + computational gates"
+echo "          = 231 pure-Init Lean 4.14.0 theorems + Self-Contained Zone 1 120d Proof"
 echo "========================================================================"
 
 echo ""
-echo "[1/6] Master SHA256SUMS & Toolchain Check..."
+echo "[1/7] Master SHA256SUMS & Toolchain Check..."
 TC="$(tr -d '[:space:]' < lean-toolchain)"
 if [[ "$TC" != "leanprover/lean4:v4.14.0" ]]; then
   echo "FAIL: unexpected lean-toolchain: $TC" >&2
@@ -30,7 +30,7 @@ fi
 sha256sum -c SHA256SUMS
 
 echo ""
-echo "[2/6] Statement Bridge Lean 4.14.0 Compilation & Axiom Audit (7 theorems)..."
+echo "[2/7] Statement Bridge Lean 4.14.0 Compilation & Axiom Audit (7 theorems)..."
 BRIDGE_LOG="$(mktemp)"
 trap 'rm -f "$BRIDGE_LOG"' EXIT
 lean -DwarningAsError=true lean/Erdos677StatementBridge.lean > "$BRIDGE_LOG" 2>&1
@@ -48,24 +48,28 @@ fi
 echo "PASS: Erdos677StatementBridge.lean (7/7 theorems, strictly [propext], 0 warnings)"
 
 echo ""
-echo "[3/6] Running v16_global_master/verify_all.sh (117 theorems)..."
+echo "[3/7] Running v16_global_master/verify_all.sh (117 theorems)..."
 (cd v16_global_master && bash ./verify_all.sh)
 
 echo ""
-echo "[4/6] Running wave11_overlap_rigidity_k10/verify_all.sh (43 theorems)..."
+echo "[4/7] Running wave11_overlap_rigidity_k10/verify_all.sh (43 theorems)..."
 (cd wave11_overlap_rigidity_k10 && bash ./verify_all.sh)
 
 echo ""
-echo "[5/6] Running wave12_frontier_push/verify_all.sh (31 theorems)..."
+echo "[5/7] Running wave12_frontier_push/verify_all.sh (31 theorems)..."
 (cd wave12_frontier_push && bash ./verify_all.sh)
 
 echo ""
-echo "[6/6] Running wave14_frontier_push/verify_all.sh (33 theorems)..."
+echo "[6/7] Running wave14_frontier_push/verify_all.sh (33 theorems)..."
 (cd wave14_frontier_push && bash ./verify_all.sh)
+
+echo ""
+echo "[7/7] Running verify_zone1_selfcontained.py (120-digit Theorem 1 proof check)..."
+PYTHONDONTWRITEBYTECODE=1 python3 verify_zone1_selfcontained.py
 
 T_END=$(date +%s)
 echo ""
 echo "========================================================================"
-echo "  ALL RELEASE v1.1 GATES PASSED (231/231 Lean 4.14.0 theorems)"
+echo "  ALL RELEASE v1.2 GATES PASSED (7/7 gates, 231/231 Lean 4.14.0 theorems)"
 echo "  Elapsed: $((T_END - T_START))s"
 echo "========================================================================"
