@@ -1,0 +1,57 @@
+=== WAVE 12 TRACK 3A: k = 10 (37/37) TORSION, Q-SIMPLICITY & MOD-2 GALOIS WALL ===
+
+[1/3] Live PARI/GP Verification of ALL 126 Smooth F_p-bar Orbits (11 <= p <= 83):
+      Smoothness Res_t(C(t), C(R*t)) != 0 (mod p) : 126/126 PASS
+      Exact #Q_R^(10)(F_p) == p + 1 + c_1         : 126/126 PASS
+      Max Weil RH error ||alpha| - p^(-1/2)|      : 1.469e-39 (< 1e-30)
+      O^-_12(F_2) dim-2 kill rate                 : 14/126 = 11.11% (expected open after 19 primes: 3.95)
+
+[2/3] Complete 37/37 Reduced k = 10 Quotient Curve Audit:
+    Curve |  ell=2 |  ell=3 |  ell=5 | Q-simp | Status (F_2[G_Q] & 2-Power Fields)
+  --------------------------------------------------------------------------------
+    2/1   | p=13   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    3/1   | p=11   | p=11   | p=17   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    3/2   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    4/1   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    4/3   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    6/1   | p=29   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    7/1   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    7/2   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    7/3   | p=29   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    7/4   | p=59   | p=11   | p=13   | p=13   | 2-power/quad KILLED; remaining dims=[2, 10] (cubic only)
+    7/6   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    9/1   | p=11   | p=11   | p=17   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    9/2   | p=17   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    9/4   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+    9/7   | p=17   | p=11   | p=13   | p=13   | 2-power/quad KILLED; remaining dims=[2, 10] (cubic only)
+   12/1   | p=23   | p=13   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   12/7   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   14/1   | p=11   | p=11   | p=19   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   14/3   | p=29   | p=13   | p=19   | p=13   | 2-power/quad KILLED; remaining dims=[2, 10] (cubic only)
+   14/9   | p=11   | p=11   | p=19   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   18/1   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   18/7   | p=13   | p=13   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   21/1   | p=17   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   21/2   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   21/4   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   28/1   | p=13   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   28/3   | p=19   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   28/9   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   36/1   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   36/7   | p=13   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   42/1   | p=11   | p=11   | p=17   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   63/1   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   63/2   | p=11   | p=11   | p=13   | p=17   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+   63/4   | p=29   | p=11   | p=13   | p=13   | 2-power/quad KILLED; remaining dims=[2, 10] (cubic only)
+   84/1   | p=11   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+  126/1   | p=11   | p=11   | p=17   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+  252/1   | p=17   | p=11   | p=13   | p=13   | F_2[G_Q]-IRRED (kills ALL deg <= 11 fields!)
+
+[3/3] SUMMARY & STRICT HONESTY GATE (EXTENDING ZONE 4 WALL TO 103/103 CURVES!):
+      * ell in {2, 3, 5} rational torsion = {0} : 37/37 k=10 => 103/103 (100.00%) across k in {7, 8, 9, 10}!
+      * Q-simplicity (deg-12 Z-irred L_p)       : 37/37 k=10 (100.00%)!
+      * Quadratic & 2-power Galois 2-torsion=0  : 37/37 k=10 => 103/103 (100.00%) across k in {7, 8, 9, 10}!
+      * Full F_2[G_Q]-irreducibility (deg <=11) : 33/37 k=10 (89.19%) => 99/103 (96.12%) across k in {7, 8, 9, 10}!
+      * Honesty Gate: 4 curves [(7, 4), (9, 7), (14, 3), (63, 4)] remain open ONLY for a hypothetical
+        2-dimensional cubic (C_3/S_3) F_2[G_Q]-submodule (exact Chebotarev expectation: 3.95 vs 4 observed).
+  Wall-clock elapsed: 1.14 s

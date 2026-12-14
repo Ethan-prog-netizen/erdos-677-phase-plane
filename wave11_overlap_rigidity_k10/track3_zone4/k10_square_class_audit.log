@@ -1,0 +1,42 @@
+=== WAVE 11 TRACK 3A: k = 10 EVEN-ROUGH-EXPONENT SQUARE-CLASS STRATUM CLOSURE ===
+
+[1/4] Derived k = 10 realized g_10(n) values (18): [1440, 2880, 4320, 5760, 8640, 10080, 12960, 17280, 20160, 25920, 30240, 40320, 51840, 60480, 90720, 120960, 181440, 362880]
+      Derived k = 10 reduced ratios (37, exact A, B | 252): [(7, 6), (9, 7), (4, 3), (3, 2), (14, 9), (12, 7), (7, 4), (2, 1), (9, 4), (7, 3), (18, 7), (3, 1), (28, 9), (7, 2), (4, 1), (9, 2), (14, 3), (36, 7), (21, 4), (6, 1), (7, 1), (9, 1), (28, 3), (21, 2), (12, 1), (14, 1), (63, 4), (18, 1), (21, 1), (28, 1), (63, 2), (36, 1), (42, 1), (63, 1), (84, 1), (126, 1), (252, 1)]
+
+[2/4] Exact CRT Sieve mod (2^4, 3^2, 5^2, 7) = 25,200 classes:
+      Surviving CRT classes                : 5 / 25,200
+      Locally admissible signatures (25200): 17
+      Surviving mod {11, 13, 17, 19} too   : 17 / 17
+
+[3/4] Elementary 2-Factor Difference-of-Squares Conic Closure of ALL Admissible Signatures:
+   # |                         Signature (c1..c10) | Pair (a,b) |               Eq | Unique m | Realizes all 10 (m>=0)?
+  --------------------------------------------------------------------------------------------------------------------
+   1 |                (1, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   2 |               (1, 2, 3, 1, 5, 6, 7, 2, 1, 10) | (1,4) c=1  |      y4^2-y1^2=3 |        0 | YES (m=0)
+   3 |                (2, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   4 |                (3, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   5 |                (5, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   6 |                (6, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   7 |                (7, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   8 |               (10, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   9 |               (14, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  10 |               (15, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  11 |               (21, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  12 |               (30, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  13 |               (35, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  14 |               (42, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  15 |               (70, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  16 |              (105, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  17 |              (210, 1, 2, 3, 1, 5, 6, 7, 2, 1) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+
+  CERTIFIED COMPLETE SOLUTION SET (m >= 0): [0] (SINGLETON -- ZERO distinct block pairs!)
+  Independent brute-force cross-check over m in [0, 100,000]: EXACT MATCH {0}!
+
+[4/4] Unconditional 37-Ratio Closure Summary (k = 10 Even-Rough-Exponent Square-Class Stratum):
+  Single-block signatures closed     : 17 / 17 (100.00% via y^2 - x^2 = 3!)
+  Compatible (c, d) pairs closed     : 670 / 670 (100.00%)
+  Reduced k = 10 ratios closed       : 37 / 37 (100.00%, zero separated collisions m >= n + 10)
+  ZONE 4 QUARTET (k in {7,8,9,10})  : 103 / 103 reduced ratios (22 + 13 + 31 + 37), 74 signatures, 2156 pairs CLOSED!
+  Wall-clock elapsed                 : 0.12 s
+  HONESTY SCOPE REMINDER: Applies strictly to the even-rough-exponent square-class stratum
+  (p > 10 => 2 | v_p(m + i)); general unrestricted k in {7, 8, 9, 10} remains open on Zone 4.

@@ -1,0 +1,8 @@
+'Zone1Wave12Record.ford_d8_wave12_pareto_cert' depends on axioms: [propext]
+'Zone1Wave12Record.ford_d9_wave12_pareto_cert' depends on axioms: [propext]
+'Zone1Wave12Record.wave12_fourier_occupancy_and_margins_cert' does not depend on any axioms
+'Zone1Wave12Record.wave12_line55_line62_all_four_anchors_cert' does not depend on any axioms
+'Zone1Wave12Record.wave12_strictly_beats_all_four_v16_anchors' does not depend on any axioms
+'Zone1Wave12Record.engine2c_activation_boundaries_cert' does not depend on any axioms
+'Zone1Wave12Record.engine2c_calibrated_targets_beat_vmvt_and_bdg' does not depend on any axioms
+'Zone1Wave12Record.wave12_zone1_record_master' depends on axioms: [propext]

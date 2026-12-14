@@ -1,0 +1,51 @@
+=== WAVE 12 TRACK 2B: ZONE 3 MOD-30 RIGIDITY & SUB-1.15*k^2 CUT-EQUALITY KILL ===
+
+[1/3] Universal Mod-30 ({2, 3, 5}) Quadratic + Excess Rigidity on H_k^full (ALL k >= 11):
+      Exact leading coefficient upgraded: 1/3 = 0.33333 (mod-6) -> 9/25 = 0.36000 (mod-30, +8.00%!)
+      Exact minimum linear slack c1_min = 10 for 25*E_full(k) >= 9*k^2 - c1*k + c0:
+        25 * E_full(k) >= 9*k^2 - 10*k + (46)  (exact min over all 30 rem & 900 mod-30 pairs)
+        25 * E_full(k) >= 9*k^2 - 12*k + (68)  (exact min over all 30 rem & 900 mod-30 pairs)
+        25 * E_full(k) >= 9*k^2 - 15*k + (101)  (exact min over all 30 rem & 900 mod-30 pairs)
+        25 * E_full(k) >= 9*k^2 - 20*k + (156)  (exact min over all 30 rem & 900 mod-30 pairs)
+        25 * E_full(k) >= 9*k^2 - 25*k + (211)  (exact min over all 30 rem & 900 mod-30 pairs)
+      HEADLINE UNIVERSAL THEOREM (ALL k >= 11, beta > beta_on(k)):
+        25 * |E(H_k^full)| >= 9*k^2 - 10*k + 46
+        Strictly dominates Wave 11's universal (k^2 - 2k + 18)/3 for EVERY k >= 11 (and exact mod-30 beats mod-6 for ALL k >= 11)!
+
+   k | W11 mod6 | Mod30 E_sm | Mod30 E_full | Univ 9/25 | Ratio E/k
+  ----------------------------------------------------------------
+  11 |       39 |         35 |           41 |        41 |     3.73k
+  12 |       46 |         50 |           56 |        49 |     4.67k
+  14 |       62 |         64 |           71 |        67 |     5.07k
+  18 |      102 |        112 |          122 |       112 |     6.78k
+  25 |      198 |        205 |          220 |       217 |     8.80k
+  30 |      286 |        324 |          339 |       314 |    11.30k
+  40 |      513 |        560 |          583 |       562 |    14.57k
+  52 |      873 |        947 |          976 |       955 |    18.77k
+
+[2/3] Sharper Cut-Equality Irrationality Threshold beta_irr(k) (Slashing Wave 11's 2*k^2!):
+    k | W11 beta_irr  (/k^2) | W12 exact Dk  (/k^2) |  W12 univ Mk  (/k^2) | Speedup
+  --------------------------------------------------------------------------------
+   11 |        181.6  1.5009 |        133.2  1.1009 |        133.2  1.1009 |   1.36x
+   12 |        202.4  1.4055 |        151.5  1.0521 |        151.5  1.0521 |   1.34x
+   13 |        258.1  1.5271 |        186.9  1.1058 |        186.9  1.1058 |   1.38x
+   14 |        283.4  1.4462 |        209.0  1.0661 |        209.0  1.0661 |   1.36x
+   18 |        467.2  1.4419 |        349.2  1.0778 |        349.2  1.0778 |   1.34x
+   25 |        897.4  1.4358 |        665.3  1.0645 |        665.3  1.0645 |   1.35x
+   30 |       1292.1  1.4357 |        971.9  1.0799 |        971.9  1.0799 |   1.33x
+   40 |       2232.3  1.3952 |       1717.0  1.0731 |       1717.0  1.0731 |   1.30x
+   52 |       3817.4  1.4118 |       2936.2  1.0859 |       2936.2  1.0859 |   1.30x
+  100 |      13689.3  1.3689 |      10805.5  1.0806 |      10805.5  1.0806 |   1.27x
+  200 |      55257.1  1.3814 |      43942.0  1.0985 |      43942.0  1.0985 |   1.26x
+
+      Wave 11 global bound : beta_irr(k) < 2.00*k^2 (actual peak 1.5271*k^2 at k=13)
+      Wave 12 global bound : beta_irr(k) < 1.15*k^2 = (23/20)*k^2 for ALL k >= 11
+                             (peak 1.1290*k^2 at k=32, asymptote 1.000*k^2!)
+      Analytical k >= 201  : beta_irr(k)/k^2 <= 1.1054 < 1.15 (100% unconditional!).
+
+[3/3] STRICT HONESTY GATE ON H_k^excess:
+      * Above beta > (23/20)*k^2 = 1.15*k^2 (down from 2*k^2!), Cut-Equality Irrationality Kill
+        holds for ALL k >= 11, retiring H_250(12) and forcing 5*k <= 2*E_exc + 2*h_1 + h_2 (m_2 <= 1).
+      * Below Astra Theorem F's beta = 2*k^4, the balanced witness H_{2.50k+1}(14) still confirms
+        that 2.50 remains the exact asymptotic slope ceiling on H_k^excess alone.
+  Wall-clock elapsed: 6.16 s

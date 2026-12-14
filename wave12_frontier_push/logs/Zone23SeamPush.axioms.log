@@ -1,0 +1,12 @@
+'Zone23SeamPush.centered_sylvester_360_reduction_cert' does not depend on any axioms
+'Zone23SeamPush.wave12_strictly_beats_wave11_all_11_52' does not depend on any axioms
+'Zone23SeamPush.wave12_asym_envelope_beats_wave11' does not depend on any axioms
+'Zone23SeamPush.r_witness_crt_dichotomy' depends on axioms: [propext]
+'Zone23SeamPush.r3_cutoff_dropped_to_k15_cert' depends on axioms: [propext]
+'Zone23SeamPush.r2_asymptotic_slope_barrier' depends on axioms: [propext]
+'Zone23SeamPush.mod30_all_27000_triples_cert' depends on axioms: [propext]
+'Zone23SeamPush.universal_mod30_quadratic_rigidity' depends on axioms: [propext]
+'Zone23SeamPush.mod30_strictly_dominates_mod6_all_k_ge_11' depends on axioms: [propext]
+'Zone23SeamPush.coprime_span_B_sq_lt_Mk_div_k' does not depend on any axioms
+'Zone23SeamPush.cut_equality_threshold_slashed_below_115_ksq' does not depend on any axioms
+'Zone23SeamPush.wave12_zone23_seam_push_master' depends on axioms: [propext]

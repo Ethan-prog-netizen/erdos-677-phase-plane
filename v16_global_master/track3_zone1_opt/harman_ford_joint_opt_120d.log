@@ -1,0 +1,47 @@
+=== WAVE 10 TRACK 2B: JOINT (alpha, d, s) HARMAN + FORD/HEATH-BROWN 120-DIGIT OPTIMIZATION ===
+
+[1/4] r-Independent Priority 1 Constants (120-digit mpmath.iv verified):
+  exc = 0.07710472484 (< 0.078), B_low(t=73) <= 198 ppm (< 200 ppm), base <= 113 ppm
+
+[2/4] Exact 120-Digit Harman Retention & Fourier Occupancy Sweep (alpha in [0.270, 0.350], step 0.001):
+  Exact alpha_min (retention margin > 0, box triple)        : 0.306
+  Exact alpha_min (viable: Dusart + L55 + C_max > B_low73)  : 0.307
+  Exact alpha_zero_triple (triple == 0 identically, L>=6600): 0.334
+
+   alpha | Dusart | L55 |     semi |   triple |     comp | C_max_lo (ppm) | Status
+  ------------------------------------------------------------------------------
+   0.270 |  False | True |  0.99502 |  0.21110 |  1.20614 |        -8817.3 | BLOCKED
+   0.280 |   True | True |  0.94486 |  0.14328 |  1.08817 |        -5859.7 | BLOCKED
+   0.290 |   True | True |  0.89578 |  0.09067 |  0.98647 |        -3310.2 | BLOCKED
+   0.300 |   True | True |  0.84770 |  0.05151 |  0.89922 |        -1122.9 | BLOCKED
+   0.305 |   True | True |  0.82400 |  0.03649 |  0.86051 |         -152.3 | BLOCKED
+   0.306 |   True | True |  0.81929 |  0.03383 |  0.85313 |           32.6 | BLOCKED
+   0.307 |   True | True |  0.81458 |  0.03128 |  0.84588 |          214.5 | VIABLE
+   0.310 |   True | True |  0.80052 |  0.02428 |  0.82481 |          742.5 | VIABLE
+   0.312 |   True | True |  0.79119 |  0.02014 |  0.81135 |         1080.2 | VIABLE
+   0.313 |   True | True |  0.78653 |  0.01823 |  0.80478 |         1244.8 | VIABLE
+   0.320 |   True | True |  0.75417 |  0.00765 |  0.76184 |         2321.2 | VIABLE
+   0.330 |   True | True |  0.70859 |  0.00047 |  0.70907 |         3644.1 | VIABLE
+   0.334 |   True | True |  0.69055 |  0.00000 |  0.69056 |         4108.2 | VIABLE (0 triples!)
+   0.340 |   True | True |  0.66369 |  0.00000 |  0.66371 |         4781.4 | VIABLE (0 triples!)
+   0.346 |   True | True |  0.63707 |  0.00000 |  0.63708 |         5448.9 | VIABLE (0 triples!)
+   0.350 |   True | True |  0.61944 |  0.00000 |  0.61945 |         5890.9 | VIABLE (0 triples!)
+
+[3/4] Continuous 120-Digit mpmath.iv Certification of Joint (alpha, d, s) Optima (ALL real L in [L_V16, L_V15]):
+    beta |  Wave7 | NEW V16 |   Gain | r=alpha | C_max(ppm) | Max C(ppm) |   Worst i (F_lo) | Win Engine
+  ------------------------------------------------------------------------------------------------------
+   6.020 |   6600 |    6600 |     +0 |  0.3125 |       1162 |        457 | i=624 (20.341) | Weyl
+   6.500 |  10100 |    9500 |   -600 |  0.3195 |       2248 |       2175 | i=638 (17.459) | Weyl
+   7.000 |  14400 |   14000 |   -400 |  0.3115 |        996 |        906 | i=622 (17.818) | d=8,s=96
+   7.266 |  17800 |   16000 |  -1800 |  0.3460 |       5448 |       5313 | i=691 (18.324) | d=9,s=135
+
+[4/4] SUMMARY & SENSITIVITY COMPARISON AROUND 17,800 -> 16,000:
+  - Fixed r = 5/16 (0.3125), P1 conservative C < 800 ppm (Wave 7)     : ln k_0(beta_hi) = 17,800
+  - Fixed r = 5/16 (0.3125), exact C_max = 1162 ppm (no r change)      : ln k_0(beta_hi) = 17,300 (C <= 1151 ppm)
+  - JOINT OPTIMUM r = 692/2000 = 0.3460 (0 triples, C_max = 5448 ppm): ln k_0(beta_hi) = 16,000 (C <= 5313 ppm!)
+    * Beats Wave 7 (17,800) by -1,800 (-10.11%, factor 10^781 in k)
+    * Beats Priority 1 (23,000) by -7,000 (-30.43%, factor 10^3040 in k!)
+  - Also certified continuously at 120 digits:
+    * beta = 7.000: 14,400 -> 14,000 (r = 0.3115, C <= 906 < 996 ppm)
+    * beta = 6.500: 10,100 ->  9,500 (r = 0.3195, C <= 2175 < 2248 ppm)
+  Wall-clock elapsed: 10.51 s

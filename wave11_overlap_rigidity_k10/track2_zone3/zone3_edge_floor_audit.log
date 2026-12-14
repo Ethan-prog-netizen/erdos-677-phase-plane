@@ -1,0 +1,81 @@
+=== WAVE 11 TRACK 2: ZONE 3 EDGE FLOOR AUDIT (H_k^full & H_k^excess) ===
+
+[1/4] Exact Per-k Lower Bounds on Total Collision Graph |E(H_k^full)| for ALL k in [11, 52]:
+   k |  2.50k |  3.00k | QuadLB | Mod6+Exc | Mod210+Exc |  Best/k | Sm210Only
+  --------------------------------------------------------------------------
+  11 |   27.5 |   33.0 |     39 |       40 |         40 |   3.64k |        35
+  12 |   30.0 |   36.0 |     46 |       55 |         55 |   4.58k |        50
+  13 |   32.5 |   39.0 |     54 |       57 |         57 |   4.38k |        51
+  14 |   35.0 |   42.0 |     62 |       70 |         72 |   5.14k |        65
+  15 |   37.5 |   45.0 |     71 |       76 |         80 |   5.33k |        71
+  16 |   40.0 |   48.0 |     81 |       91 |         95 |   5.94k |        86
+  17 |   42.5 |   51.0 |     91 |       96 |        101 |   5.94k |        92
+  18 |   45.0 |   54.0 |    102 |      119 |        123 |   6.83k |       114
+  19 |   47.5 |   57.0 |    114 |      121 |        127 |   6.68k |       118
+  20 |   50.0 |   60.0 |    126 |      140 |        148 |   7.40k |       139
+  21 |   52.5 |   63.0 |    139 |      148 |        158 |   7.52k |       146
+  22 |   55.0 |   66.0 |    153 |      169 |        179 |   8.14k |       167
+  23 |   57.5 |   69.0 |    167 |      176 |        188 |   8.17k |       177
+  24 |   60.0 |   72.0 |    182 |      207 |        217 |   9.04k |       205
+  25 |   62.5 |   75.0 |    198 |      209 |        223 |   8.92k |       210
+  26 |   65.0 |   78.0 |    214 |      234 |        248 |   9.54k |       235
+  27 |   67.5 |   81.0 |    231 |      244 |        260 |   9.63k |       249
+  28 |   70.0 |   84.0 |    249 |      271 |        291 |  10.39k |       276
+  29 |   72.5 |   87.0 |    267 |      280 |        303 |  10.45k |       290
+  30 |   75.0 |   90.0 |    286 |      319 |        345 |  11.50k |       332
+  31 |   77.5 |   93.0 |    306 |      321 |        347 |  11.19k |       332
+  32 |   80.0 |   96.0 |    326 |      352 |        379 |  11.84k |       363
+  33 |   82.5 |   99.0 |    347 |      364 |        392 |  11.88k |       377
+  34 |   85.0 |  102.0 |    369 |      397 |        425 |  12.50k |       410
+  35 |   87.5 |  105.0 |    391 |      408 |        444 |  12.69k |       427
+  36 |   90.0 |  108.0 |    414 |      455 |        490 |  13.61k |       473
+  37 |   92.5 |  111.0 |    438 |      457 |        494 |  13.35k |       475
+  38 |   95.0 |  114.0 |    462 |      494 |        531 |  13.97k |       512
+  39 |   97.5 |  117.0 |    487 |      508 |        548 |  14.05k |       529
+  40 |  100.0 |  120.0 |    513 |      547 |        595 |  14.88k |       576
+  41 |  102.5 |  123.0 |    539 |      560 |        612 |  14.93k |       593
+  42 |  105.0 |  126.0 |    566 |      615 |        669 |  15.93k |       650
+  43 |  107.5 |  129.0 |    594 |      617 |        671 |  15.60k |       650
+  44 |  110.0 |  132.0 |    622 |      660 |        718 |  16.32k |       697
+  45 |  112.5 |  135.0 |    651 |      676 |        740 |  16.44k |       717
+  46 |  115.0 |  138.0 |    681 |      721 |        785 |  17.07k |       762
+  47 |  117.5 |  141.0 |    711 |      736 |        800 |  17.02k |       777
+  48 |  120.0 |  144.0 |    742 |      799 |        863 |  17.98k |       840
+  49 |  122.5 |  147.0 |    774 |      801 |        876 |  17.88k |       853
+  50 |  125.0 |  150.0 |    806 |      850 |        930 |  18.60k |       905
+  51 |  127.5 |  153.0 |    839 |      868 |        951 |  18.65k |       925
+  52 |  130.0 |  156.0 |    873 |      919 |       1002 |  19.27k |       976
+
+[2/4] Symbolic Verification of Universal Mod-6 Quadratic & Linear Floor for ALL k >= 11:
+  k = 6*q + 0 (q >= 2, all 36 mod-6 pairs): 3*E_full >= k^2 - 2*k + 18 (min slack = +27)
+  k = 6*q + 1 (q >= 2, all 36 mod-6 pairs): 3*E_full >= k^2 - 2*k + 18 (min slack = +10)
+  k = 6*q + 2 (q >= 2, all 36 mod-6 pairs): 3*E_full >= k^2 - 2*k + 18 (min slack = +24)
+  k = 6*q + 3 (q >= 2, all 36 mod-6 pairs): 3*E_full >= k^2 - 2*k + 18 (min slack = +15)
+  k = 6*q + 4 (q >= 2, all 36 mod-6 pairs): 3*E_full >= k^2 - 2*k + 18 (min slack = +31)
+  k = 6*q + 5 (q >= 1, all 36 mod-6 pairs): 3*E_full >= k^2 - 2*k + 18 (min slack = +3)
+  => UNCONDITIONALLY PROVED FOR ALL k >= 11 (already at beta > beta_on(k)):
+       3 * |E(H_k^full)| >= k^2 - 2*k + 18   AND   |E(H_k^full)| >= 3*k + 7  (> 3.00*k!)
+
+[3/4] Excess-Only Graph H_k^excess: NEW Cut-Equality Irrationality Kill & 2.50 Slope Honesty Gate:
+  k= 11: Cut-Equality Kill onset beta_irr =   181.61 = 1.5009*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 12: Cut-Equality Kill onset beta_irr =   202.39 = 1.4055*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 14: Cut-Equality Kill onset beta_irr =   283.45 = 1.4462*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 18: Cut-Equality Kill onset beta_irr =   467.19 = 1.4419*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 25: Cut-Equality Kill onset beta_irr =   897.40 = 1.4358*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 30: Cut-Equality Kill onset beta_irr =  1292.15 = 1.4357*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 40: Cut-Equality Kill onset beta_irr =  2232.35 = 1.3952*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k= 52: Cut-Equality Kill onset beta_irr =  3817.40 = 1.4118*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  k=100: Cut-Equality Kill onset beta_irr = 13689.31 = 1.3689*k^2 < 2*k^2 (<< Astra 2*k^4!)
+  => Above beta > 2*k^2, |L_2^*(M)| = |S_N| and |L_2^*(N)| = |S_M| are IMPOSSIBLE (Astra Thm F + MVT),
+     retiring Wave 3's H_250(12) witness and upgrading 5*k <= 2*E_exc + 2*h_1 + h_2 + 1
+     to 5*k <= 2*E_exc + 2*h_1 + h_2 (m_2 <= 1) and 5*k + 1 <= 2*E_exc + 2*h_1 + h_2 (m_2 = 0)!
+  => HONESTY OBSTRUCTION WITNESS H_{2.50k+1}(14): |N|=|M|=14, |E|=36 = 2.50*14 + 1,
+     ZERO K_2 in V_2, girth = 6, |L_2*(M)| = 6 < 8 = |S_N| (evades cut-equality!),
+     exact 36-prime multiplicative realization with spread = 1.706x (< 2x)!
+     Thus on H_k^excess alone, 2.50 remains the exact asymptotic slope ceiling of cut-collapse
+     below Astra Theorem F's beta = 2*k^4 (where |E(H_k^excess)| jumps to k^2).
+
+[4/4] Exact Mod-6 + Disjoint Excess Table (k = 11..52) for Lean 4.14.0 (`Zone3EdgeFloor.lean`):
+  mod6_exc_11_52 = [40, 55, 57, 70, 76, 91, 96, 119, 121, 140, 148, 169, 176, 207, 209, 234, 244, 271, 280, 319, 321, 352, 364, 397, 408, 455, 457, 494, 508, 547, 560, 615, 617, 660, 676, 721, 736, 799, 801, 850, 868, 919]
+  best_11_52     = [40, 55, 57, 72, 80, 95, 101, 123, 127, 148, 158, 179, 188, 217, 223, 248, 260, 291, 303, 345, 347, 379, 392, 425, 444, 490, 494, 531, 548, 595, 612, 669, 671, 718, 740, 785, 800, 863, 876, 930, 951, 1002]
+  Wall-clock elapsed: 3.34 s

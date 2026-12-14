@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{primary}{RGB}{24,62,118}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\textbf{Unconditional Four-Zone $(k,\beta)$ Phase-Plane Bounds and a Pure-\texttt{Init} Lean~4.14.0 Library for Erd\H{o}s Problem~\#677}}
+\author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
+\date{December 2026 \quad (Release \texttt{v1.0}: Global Master V16 + Waves 11--12)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem~\#677 asks whether $M(m,k) = \operatorname{lcm}(m+1,\dots,m+k)$ can ever equal $M(n,k)$ for separated blocks $m \ge n + k$. While recent public work has addressed fixed small block lengths $k \le 6$ and the adjacent boundary $m = n + k$, the general two-parameter quadrant $(k,\beta)$ with $m = k^\beta$ ($\beta > 1$) remains open. This release packages a 100\% unconditional verification archive uniting Global Master~V16, Wave~11, Wave~12, and a pure-\texttt{Init} statement bridge into \textbf{198 machine-checked Lean~4.14.0 theorems} (zero Mathlib, zero external imports, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}; every theorem depends strictly on \texttt{[]} or \texttt{[propext]}) together with 120-digit \texttt{mpmath.iv}, live PARI/GP, and C++20 computational certificates. This is an explicitly scoped \emph{verified partial result}: we record all proved unconditional theorems alongside exact honesty gates and the remaining open sub-regimes.
+\end{abstract}
+
+\section{Problem Statement and Four-Zone Architecture}
+
+For integers $k \ge 1$ and $n \ge 0$, denote $L_k(n) := M(n,k) := \operatorname{lcm}(n+1, n+2, \dots, n+k)$. Erd\H{o}s Problem~\#677 \cite{Erdos677} asks whether any separated collision
+\begin{equation}
+  L_k(m) = L_k(n), \qquad m \ge n + k,
+\end{equation}
+exists. Recent literature has resolved small fixed $k \le 6$: Danesh and Bianchetti~\cite{DaneshBianchetti2026} published closures for $k = 3, 4$ and genus-2/elliptic reductions for $k = 5, 6$; Julsgaard~\cite{Julsgaard2026} and Kawane~\cite{Kawane2026} verified $k = 6$ (with $k = 5$ partially checked on \emph{Erd\H{o}s Problem a Day}~\cite{EPAD677}); and the boundary line $m = n + k$ holds for all $k \ge 2$ via Sylvester--Schur and Nagura~\cite{EPAD677}.
+
+To attack the general problem systematically across all $k \ge 7$ and $m > n + k$, we parameterize separated collisions by $m = k^\beta$ ($\beta > 1$) and partition the $(k,\beta)$ quadrant into four disjoint zones:
+\begin{enumerate}
+  \item \textbf{Zone~1 (Asymptotic large $k$):} Explicit Harman--Ford/Heath-Brown/Weyl zero-triple exponential-sum bounds and explicit PNT low-frequency ladders.
+  \item \textbf{Zone~2 (Intermediate $k$, Sylvester / CRT overlap):} Centered $P_3$ Sylvester bounds, $r$-witness CRT overlap thresholds, and exhaustive C++20 low-$k$ collision sieves.
+  \item \textbf{Zone~3 (High-$\beta$ bipartite rigidity):} Universal modular edge floors on the full collision graph $H_k^{\mathrm{full}}$ and cut-equality irrationality bounds on $H_k^{\mathrm{excess}}$.
+  \item \textbf{Zone~4 (Fixed $k \in \{7, 8, 9, 10\}$):} Even-rough square-class closures, Frobenius mod-2/3/5 Galois torsion and irreducibility certificates on quotient curves $Q_{A,B}^{(k)}$, and unrestricted $k = 7$ rough-component pruning.
+\end{enumerate}
+
+\takeaway{Strict Scope \& Honesty Policy}{This release does \emph{not} claim a full solution to Erd\H{o}s Problem~\#677. Every theorem and script in this archive is 100\% unconditional (zero ABC, zero GRH, zero external axioms). Even-rough square-class strata ($k \in \{7,8,9,10\}$) are strictly separated from unrestricted collisions, and every remaining open sub-regime is stated explicitly.}
+
+\section{Main Unconditional Results}
+
+\subsection{Statement Bridge and Pure-\texttt{Init} Lean~4.14.0 Library (198 Theorems)}
+The module \texttt{lean/Erdos677StatementBridge.lean} defines \texttt{blockLcm n k} recursively via \texttt{Nat.lcm}, proves definitional equivalence to the left-fold LCM over $[n+1, \dots, n+k]$, formalizes \texttt{Erdos677Conjecture}, and proves the $k = 1$ and $k = 2$ base closures directly with axioms strictly \texttt{[propext]}. Across the full archive, \textbf{198 public theorems} compile under \texttt{lean -DwarningAsError=true} with zero forbidden axioms (Table~\ref{tab:lean}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Summary of the 198 pure-\texttt{Init} Lean~4.14.0 theorems in Release \texttt{v1.0}.}
+\label{tab:lean}
+\begin{tabularx}{\linewidth}{l r l Y}
+\toprule
+\textbf{Module} & \textbf{Thms} & \textbf{Axioms} & \textbf{Scope} \\
+\midrule
+\texttt{Erdos677StatementBridge.lean} & 7 & 7 \texttt{[propext]} & Official statement equivalence, $k=1,2$ closures \\
+\texttt{Erdos677GlobalMasterV16.lean} & 117 & 72 \texttt{[]}, 45 \texttt{[propext]} & V15+W9+W10 unified 4-zone master, $k=7,8,9$ square-class, $k=7,8$ mod-2 Galois, V16 Zone~1 \\
+\texttt{Zone2OverlapBridge.lean} & 18 & 7 \texttt{[]}, 11 \texttt{[propext]} & Wave~11 Zone~2 $B_{\mathrm{exact}}(k)$ \& $r$-overlap bridge \\
+\texttt{Zone3EdgeFloor.lean} & 11 & 5 \texttt{[]}, 6 \texttt{[propext]} & Wave~11 mod-6 $3|E(H_k^{\mathrm{full}})| \ge k^2 - 2k + 18$ \\
+\texttt{Zone4K10AndK9Mod2.lean} & 14 & 7 \texttt{[]}, 7 \texttt{[propext]} & Wave~11 $k=10$ square-class \& 66/66 $k\in\{7,8,9\}$ Rabin $\mathbb{F}_2[G_{\mathbb{Q}}]$-irreducibility \\
+\texttt{Zone1Wave12Record.lean} & 8 & 5 \texttt{[]}, 3 \texttt{[propext]} & Wave~12 Zone~1 anchors (\texttt{15,850 / 13,800 / 9,420 / 6,500}) \& Engine~2C calibration \\
+\texttt{Zone23SeamPush.lean} & 12 & 5 \texttt{[]}, 7 \texttt{[propext]} & Wave~12 Sylvester $18/5$, $r=3$ at $k \ge 15$, $4.65k+23$, mod-30 $25|E| \ge 9k^2-10k+46$, $\beta_{\mathrm{irr}} < 1.15k^2$ \\
+\texttt{Zone4K10AndUnrestrictedK7.lean} & 11 & 5 \texttt{[]}, 6 \texttt{[propext]} & Wave~12 $k=10$ 37/37 torsion \& 33/37 $\mathbb{F}_2[G_{\mathbb{Q}}]$-irred; unrestricted $k=7$ $|E(H_7^{\mathrm{rough}})| \ge 8$ \\
+\midrule
+\textbf{Total} & \textbf{198} & \textbf{106 \texttt{[]}, 92 \texttt{[propext]}} & \textbf{0 imports, 0 warnings, 0 \texttt{sorry}, 0 \texttt{Classical.choice}, 0 \texttt{Quot.sound}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Zone~1: Explicit Asymptotic Anchors (120-Digit \texttt{mpmath.iv} + Lean)}
+
+\begin{theorem}[Zone~1 Wave~12 Explicit Anchors]
+Using 120-digit \texttt{mpmath.iv} interval arithmetic, Pareto-DP Ford~\cite{Ford2002} / explicit Heath-Brown~\cite{HeathBrown2017} Vinogradov mean-value schedules ($d \in \{8, 9\}$), iterated Weyl differencing ($j \le 9$), and a 3-step explicit PNT low-frequency ladder, separated collisions are unconditionally excluded on all four benchmark anchors strictly below the V16 and Priority~1 baselines (Table~\ref{tab:zone1}).
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Certified 120-digit Zone~1 thresholds $\ln k_0(\beta)$ (all real $L \ge L_{\mathrm{W12}}$).}
+\label{tab:zone1}
+\begin{tabularx}{\linewidth}{l r r r r Y}
+\toprule
+\textbf{Anchor $\beta$} & \textbf{Base} & \textbf{V16} & \textbf{W12} & \textbf{$C < C_{\max}$ (ppm)} & \textbf{Engine} \\
+\midrule
+$\beta_{\mathrm{hi}} = 4 + \frac{4\sqrt{6}}{3}$ & 23,000 & 16,000 & \textbf{15,850} & $5{,}383 < 5{,}532$ & Ford $d=9, s=135$, $r=0.3455$ \\
+$7.000$ & 17,400 & 14,000 & \textbf{13,800} & $885 < 900$ & Ford $d=8, s=96$, $r=0.3105$ \\
+$6.500$ & 10,100 & 9,500 & \textbf{9,420} & $2{,}186 < 2{,}191$ & Weyl ($j \le 9$), $r=0.3185$ \\
+$6.020$ & 6,600 & 6,600 & \textbf{6,500} & $755 < 2{,}115$ & Weyl + 3-step PNT, $r=0.3180$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Zone~1 Honesty Gate]
+Within explicit Ford+Heath-Brown VMVT, $d = 9$ is certified as the unique optimum at $\beta_{\mathrm{hi}}$ ($\Delta = 0$ lower floor $9{,}917.6$). Breaking below $6{,}500$ requires replacing VMVT by double-sided reciprocal energy $E_{16}$ (Engine~2C, calibrated in \texttt{engine2c\_s9\_probe.py}) and upgrading the explicit PNT low-frequency ladder.
+\end{remark}
+
+\subsection{Zones~2 and 3: Centered Sylvester Onset, $r$-Overlap, and Mod-30 Rigidity}
+
+\begin{theorem}[Zone~2 Onset Tightening and $r = 3$ Overlap Cutoff]
+Exact algebraic cancellation in centered $P_3$ quadratics reduces the Sylvester modulus constant from $8$ to $18/5 = 3.60$ (analytical maximum $3.520345$). This strictly lowers $\beta_{\mathrm{on}}(k)$ at all $42$ integers $k \in [11, 52]$ (e.g.\ $k = 11 \mapsto 81$, $k = 15 \mapsto 90$, $k = 52 \mapsto 260$), drops the $r = 3$ zero-gap CRT overlap cutoff to $k \ge 15$ ($r = 4$ for $k \ge 12$, $r = 5$ at $k = 11$), and establishes the universal onset envelope $\beta_{\mathrm{on}}(k) \le 4.65k + 23$ for all $k \ge 53$. Exhaustive C++20 sieving confirms zero separated collisions for $k \in \{11, 12, 13, 14\}$ and all $n \le 200{,}000$.
+\end{theorem}
+
+\begin{theorem}[Zone~3 Universal Mod-30 Floor and Cut-Equality Ceiling]
+For every $k \ge 11$ and $\beta > \beta_{\mathrm{on}}(k)$, kernel verification over all $27{,}000$ mod-30 residue triples establishes the universal full-graph edge floor
+\begin{equation}
+  25\,|E(H_k^{\mathrm{full}})| \ge 9k^2 - 10k + 46,
+\end{equation}
+strictly dominating the mod-6 floor $(k^2 - 2k + 18)/3$ for every $k \ge 11$. Moreover, coprime span cancellation lowers the cut-equality irrationality ceiling from $2.00k^2$ to $\beta_{\mathrm{irr}}(k) < 1.15k^2$ for all $k \ge 11$ (asymptote $1.00k^2$).
+\end{theorem}
+
+\subsection{Zone~4: Fixed $k \in \{7, 8, 9, 10\}$ Galois Wall and Unrestricted $k = 7$}
+
+\begin{theorem}[Complete $k \in \{7, 8, 9, 10\}$ Square-Class Quartet and Galois Torsion Wall]
+\begin{enumerate}
+  \item \emph{Even-rough square-class stratum ($p > k \implies 2 \mid v_p(m+i)$):} Exact CRT sieves and elementary difference-of-squares conics unconditionally close all $103/103$ reduced ratios ($22 + 13 + 31 + 37$), $74$ locally admissible signatures, and $2{,}156$ compatible pairs across $k \in \{7, 8, 9, 10\}$ with zero separated collisions.
+  \item \emph{Unconditional Galois torsion and irreducibility on $Q_{A,B}^{(k)}$:} Live PARI/GP Frobenius orbit certificates ($149$ orbits for $k \in \{7, 8\}$, $42$ for $k = 9$, and $126$ for $k = 10$; max Weil RH error $< 10^{-30}$) plus kernel-checked Rabin \texttt{GF(2)[T]} irreducibility proofs certify:
+  \begin{itemize}
+    \item $103/103$ ($100\%$) curves across $k \in \{7, 8, 9, 10\}$ have $\operatorname{Jac}(Q_{A,B}^{(k)})[\ell](\mathbb{Q}) = \{0\}$ for $\ell \in \{2, 3, 5\}$ and trivial 2-torsion over all quadratic and 2-power Galois fields;
+    \item $37/37$ ($100\%$) genus-6 halved plane quintics at $k = 10$ are $\mathbb{Q}$-simple;
+    \item $99/103$ ($96.12\%$: $66/66$ for $k \in \{7,8,9\}$ and $33/37$ for $k = 10$) have $\mathbb{F}_2[G_{\mathbb{Q}}]$-irreducible 2-torsion, ruling out nonzero 2-torsion over all number fields of degree $\le 11$ ($k = 7, 10$), $\le 5$ ($k = 8$), and $\le 23$ ($k = 9$). The 4 remaining $k = 10$ curves $(7,4), (9,7), (14,3), (63,4)$ have invariant dimension sets $\{0, 2, 10, 12\}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unrestricted $k = 7$ Rough-Bijection Elimination]
+Without any even-rough hypothesis, exhaustive C++20 sieving confirms zero separated $k = 7$ collisions for all $n \le 10^6$ ($m \le 1{,}800{,}020$). Combining St\o rmer--Lehmer smooth-pair bounds ($s_M, s_N \le 1$) with 4-prime pigeonhole eliminates all balanced $(t, t)$ cuts ($n \le 51{,}899$), all one-sided excess $(1,1)$ pairs ($n \le 224{,}316$), and all $7! = 5{,}040$ rough-part bijections ($c + s_M s_N \le 3$), lifting the unrestricted $k = 7$ rough-edge floor to $|E(H_7^{\mathrm{rough}})| \ge 8$ ($\ge 9$ when $s_M = s_N = 0$) and leaving $261$ surviving topologies.
+\end{theorem}
+
+\section{Reproducibility and Verification Protocol}
+
+Unpack \texttt{erdos677\_phase\_plane\_v1\_0\_release.zip} in any clean directory and execute:
+\begin{verbatim}
+  ./verify_all.sh
+\end{verbatim}
+This verifies the master \texttt{SHA256SUMS}, checks \texttt{lean/Erdos677StatementBridge.lean} under strict compiler mode (\texttt{lean -DwarningAsError=true}) with axiom auditing, and sequentially invokes the standalone verification suites in \texttt{v16\_global\_master/}, \texttt{wave11\_overlap\_rigidity\_k10/}, and \texttt{wave12\_frontier\_push/} covering all 198 Lean~4.14.0 theorems, 120-digit \texttt{mpmath.iv} scripts, live PARI/GP orbit verifiers, and C++20 sieves.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos677} T.~Bloom, \emph{Erd\H{o}s Problem~\#677}, \url{https://www.erdosproblems.com/677}.
+\bibitem{EPAD677} P.~White, \emph{Erd\H{o}s Problem a Day: Problem~\#677}, \url{https://erdosproblemaday.com/day/677-lcm-bridge} (2026).
+\bibitem{DaneshBianchetti2026} P.~Danesh and R.~Bianchetti, \emph{Least common multiples of consecutive integers}, IJMTT \textbf{72}(9) (2026).
+\bibitem{Julsgaard2026} T.~Julsgaard, \emph{Erd\H{o}s's least common multiple problem for block lengths five and six (\#677)}, Figshare preprint (Dec.\ 2026).
+\bibitem{Kawane2026} R.~R.~Kawane, \emph{Integral points on elliptic curves for Erd\H{o}s Problem~\#677}, Zenodo preprint (Dec.\ 2026).
+\bibitem{Ford2002} K.~Ford, \emph{Vinogradov's integral and bounds for the Riemann zeta function}, Proc.\ London Math.\ Soc.\ \textbf{85} (2002), 565--633.
+\bibitem{HeathBrown2017} D.~R.~Heath-Brown, \emph{A new $k$-th derivative estimate for a trigonometric sum via Vinogradov's integral}, Proc.\ Steklov Inst.\ Math.\ \textbf{296} (2017), 88--103.
+\end{thebibliography}
+
+\end{document}

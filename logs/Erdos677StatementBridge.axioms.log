@@ -1,0 +1,7 @@
+'Erdos677StatementBridge.blockLcm_eq_listLcm' depends on axioms: [propext]
+'Erdos677StatementBridge.erdos677_statement_iff' depends on axioms: [propext]
+'Erdos677StatementBridge.blockLcm_one' depends on axioms: [propext]
+'Erdos677StatementBridge.erdos677_k1' depends on axioms: [propext]
+'Erdos677StatementBridge.gcd_succ_self' depends on axioms: [propext]
+'Erdos677StatementBridge.blockLcm_two' depends on axioms: [propext]
+'Erdos677StatementBridge.erdos677_k2' depends on axioms: [propext]

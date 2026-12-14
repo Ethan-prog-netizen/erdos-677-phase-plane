@@ -1,0 +1,11 @@
+'Zone3EdgeFloor.disjoint_u6_excess_edge_lb' does not depend on any axioms
+'Zone3EdgeFloor.mod6_full_floor_11_52_exact_cert' does not depend on any axioms
+'Zone3EdgeFloor.mod6_all_216_triples_linear_cert' does not depend on any axioms
+'Zone3EdgeFloor.universal_quad_implies_3k_plus_6' depends on axioms: [propext]
+'Zone3EdgeFloor.universal_quad_implies_3k_plus_10_ge12' depends on axioms: [propext]
+'Zone3EdgeFloor.zone3_excess_cut_equality_upgrade_m2_le1' depends on axioms: [propext]
+'Zone3EdgeFloor.zone3_excess_cut_equality_upgrade_m2_zero' depends on axioms: [propext]
+'Zone3EdgeFloor.h250_plus1_excess_obstruction_cert' does not depend on any axioms
+'Zone3EdgeFloor.zone3_v17_imp_v14' depends on axioms: [propext]
+'Zone3EdgeFloor.zone3_v17_strict_narrowing' does not depend on any axioms
+'Zone3EdgeFloor.zone3_edge_floor_master' depends on axioms: [propext]

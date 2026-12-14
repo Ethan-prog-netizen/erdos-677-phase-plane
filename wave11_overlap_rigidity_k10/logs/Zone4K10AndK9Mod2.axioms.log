@@ -1,0 +1,14 @@
+'Zone4K10AndK9Mod2.diff_sq_eq_3' depends on axioms: [propext]
+'Zone4K10AndK9Mod2.k10_conic_25_impossible' depends on axioms: [propext]
+'Zone4K10AndK9Mod2.k10_conic_14_forces_m0' depends on axioms: [propext]
+'Zone4K10AndK9Mod2.k10_even_rough_stratum_no_separated_collision' does not depend on any axioms
+'Zone4K10AndK9Mod2.k10_17_signatures_and_670_pairs_closed' depends on axioms: [propext]
+'Zone4K10AndK9Mod2.zone4_square_class_quartet_103_ratios_closed' does not depend on any axioms
+'Zone4K10AndK9Mod2.irreducible_mod2_kills_small_degree_field' does not depend on any axioms
+'Zone4K10AndK9Mod2.rabin_test_sanity_cert' does not depend on any axioms
+'Zone4K10AndK9Mod2.k9_21_orbits_rabin_factor_cert' does not depend on any axioms
+'Zone4K10AndK9Mod2.k8_12_and_k7_17_orbits_rabin_factor_cert' does not depend on any axioms
+'Zone4K10AndK9Mod2.k9_31_curves_mod2_galois_irreducible_cert' depends on axioms: [propext]
+'Zone4K10AndK9Mod2.k8_13_and_k7_22_mod2_galois_irreducible_cert' does not depend on any axioms
+'Zone4K10AndK9Mod2.zone4_all_66_curves_mod2_galois_irreducible' depends on axioms: [propext]
+'Zone4K10AndK9Mod2.zone4_k10_and_k9_mod2_master' depends on axioms: [propext]

@@ -1,0 +1,117 @@
+'Erdos677GlobalMasterV16.nat_mul_pow' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.nat_pow_le_pow_left' does not depend on any axioms
+'Erdos677GlobalMasterV16.nat_pow_le_pow_right' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.nat_lt_of_mul_lt_mul_left' does not depend on any axioms
+'Erdos677GlobalMasterV16.nat_lt_of_pow_lt_pow' does not depend on any axioms
+'Erdos677GlobalMasterV16.beta_hi_e6_exact_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.exact_integer_markov_k11' does not depend on any axioms
+'Erdos677GlobalMasterV16.r_witness_crt_dichotomy_constructive' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.overlap_cert_k11_r6' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.overlap_cert_k14_r4' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.overlap_cert_k25_r3' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.zone3_universal_250k_floor' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.zone2_polynomial_beta_kills' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.zone2_mertens_all_sig_barrier' does not depend on any axioms
+'Erdos677GlobalMasterV16.onesided_rough_budget_contradiction' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.eta_min_threshold_equivalence' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.harman_onesided_kills_collision' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.priority1_harman_retention_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine1b_bdg_saving_certs' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_reciprocal_energy_subdiag_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.ford_d6_s48_exact_cert' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.ford_d7_s77_exact_cert' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.ford_d8_pareto_checkpoints_cert' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.ford_d9_pareto_checkpoints_cert' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.short_blocked_lambda_eff_below_9' does not depend on any axioms
+'Erdos677GlobalMasterV16.free_sum_line62_new_thresholds' does not depend on any axioms
+'Erdos677GlobalMasterV16.explicit_d9_s162_budget_margin' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone1_new_global_ceiling_beats_priority1' does not depend on any axioms
+'Erdos677GlobalMasterV16.exact_seq_trivial_middle' does not depend on any axioms
+'Erdos677GlobalMasterV16.odd_product_parity' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_all_7_prym_mod2_congruence_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.k7_eight_Q_orbits_odd_L1_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.k7_all_22_curves_prym_two_torsion_trivial_cert' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.diff_sq_eq_3' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.diff_sq_eq_5' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_survivor_m2_unique' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_survivor_m3_unique' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_sig_m0_unique' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_sig_m1_unique' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_sig_neg1_impossible' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_no_separated_collision' does not depend on any axioms
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_all_20_signatures_closed' does not depend on any axioms
+'Erdos677GlobalMasterV16.k7_even_rough_stratum_all_22_ratios_566_pairs_closed' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.odd_prime_L1_parity_mod2' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k9_all_9_witnesses_odd_L1' does not depend on any axioms
+'Erdos677GlobalMasterV16.k9_all_31_ratios_zero_rational_2torsion' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.zone4_etale2_obstruction_trio_66' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone_disjoint_12' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone_disjoint_13' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone_disjoint_14' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone_disjoint_23' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone_disjoint_24' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone_disjoint_34' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone1_v15_imp_v14' does not depend on any axioms
+'Erdos677GlobalMasterV16.v15_zone_disjointness' does not depend on any axioms
+'Erdos677GlobalMasterV16.v14_four_zone_exhaustiveness' does not depend on any axioms
+'Erdos677GlobalMasterV16.v15_four_zone_exhaustiveness' does not depend on any axioms
+'Erdos677GlobalMasterV16.globalResidualAtom_V14_imp_V13' does not depend on any axioms
+'Erdos677GlobalMasterV16.globalResidualAtom_V15_imp_V14' does not depend on any axioms
+'Erdos677GlobalMasterV16.globalResidualAtom_V14_strict_narrowing' does not depend on any axioms
+'Erdos677GlobalMasterV16.globalResidualAtom_V15_strict_narrowing' does not depend on any axioms
+'Erdos677GlobalMasterV16.erdos677_global_master_v15' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.beta_hi_lt_7266_div_1000' does not depend on any axioms
+'Erdos677GlobalMasterV16.beta_hi_gt_7265_div_1000' does not depend on any axioms
+'Erdos677GlobalMasterV16.priority1_harman_scaffold_gap' does not depend on any axioms
+'Erdos677GlobalMasterV16.priority1_base_budget_ok' does not depend on any axioms
+'Erdos677GlobalMasterV16.betaMax1Scaled_mono' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_1step_trivial_for_s_le_8' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_s2_s3_s4_ceilings' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_weyl_s2_s3_s4_fails_17800' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_1step_active_for_s_ge_9' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_doublesided_threshold' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_saving_beats_bdg_wooley' does not depend on any axioms
+'Erdos677GlobalMasterV16.parametric_threshold_beats_baseline' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_s9_parametric_beats_3037' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_s9_parametric_beats_17800' does not depend on any axioms
+'Erdos677GlobalMasterV16.engine2c_calibrated_targets_certified' does not depend on any axioms
+'Erdos677GlobalMasterV16.e4_diag_1000' does not depend on any axioms
+'Erdos677GlobalMasterV16.e4_empirical_1000_certificates' does not depend on any axioms
+'Erdos677GlobalMasterV16.e6_diag_250' does not depend on any axioms
+'Erdos677GlobalMasterV16.e6_empirical_250_certificates' does not depend on any axioms
+'Erdos677GlobalMasterV16.egyptian_fraction_census_witnesses' does not depend on any axioms
+'Erdos677GlobalMasterV16.wave9_engine2c_master' does not depend on any axioms
+'Erdos677GlobalMasterV16.w9_diff_sq_eq_3' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.w9_diff_sq_eq_5' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.scaled2_diff_sq_eq_6' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k8_conic_25_impossible' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k8_conic_14_forces_m0' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k8_conic_17_forces_m1' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k8_conic_27_forces_m2' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k8_even_rough_stratum_no_separated_collision' does not depend on any axioms
+'Erdos677GlobalMasterV16.k8_19_signatures_and_290_pairs_closed' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k7_22_curves_mod3_and_mod5_closed' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k8_13_curves_mod3_and_mod5_closed' does not depend on any axioms
+'Erdos677GlobalMasterV16.k9_31_curves_mod3_and_mod5_closed' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.all_66_curves_mod3_and_mod5_closed' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.wave9_zone4_master' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k9_conic_25_impossible' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k9_conic_14_forces_m0' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k9_conic_17_forces_m1' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.k9_even_rough_stratum_no_separated_collision' does not depend on any axioms
+'Erdos677GlobalMasterV16.k9_18_signatures_and_630_pairs_closed' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone4_square_class_trio_66_ratios_closed' depends on axioms: [propext]
+'Erdos677GlobalMasterV16.irreducible_mod2_kills_small_degree_field' does not depend on any axioms
+'Erdos677GlobalMasterV16.gf2_irred_factor_product_certs' does not depend on any axioms
+'Erdos677GlobalMasterV16.k8_13_curves_mod2_galois_irreducible_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.k7_22_curves_mod2_galois_irreducible_cert' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone4_35_curves_mod2_irreducible_obstruction' does not depend on any axioms
+'Erdos677GlobalMasterV16.wave10_harman_joint_occupancy_certs' does not depend on any axioms
+'Erdos677GlobalMasterV16.wave10_free_sum_line62_new_thresholds' does not depend on any axioms
+'Erdos677GlobalMasterV16.wave10_zone1_world_records_beat_v15' does not depend on any axioms
+'Erdos677GlobalMasterV16.zone1_v16_imp_v15' does not depend on any axioms
+'Erdos677GlobalMasterV16.v16_zone_disjointness' does not depend on any axioms
+'Erdos677GlobalMasterV16.v16_four_zone_exhaustiveness' does not depend on any axioms
+'Erdos677GlobalMasterV16.globalResidualAtom_V16_imp_V15' does not depend on any axioms
+'Erdos677GlobalMasterV16.globalResidualAtom_V16_strict_narrowing' does not depend on any axioms
+'Erdos677GlobalMasterV16.erdos677_global_master_v16' depends on axioms: [propext]

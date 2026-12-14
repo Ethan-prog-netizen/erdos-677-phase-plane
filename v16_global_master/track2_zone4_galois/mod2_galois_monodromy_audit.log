@@ -1,0 +1,55 @@
+=== WAVE 10 TRACK 2A: MOD-2 GALOIS MONODROMY & NUMBER-FIELD 2-DESCENT AUDIT (k=8 & k=7) ===
+
+[1/2] Live PARI/GP Verification (Smoothness + #Q(F_p) + Weil RH + factormod(L_p, 2)):
+  GP_GALOIS_LIVE_OK orbits=149 max_weil_rh_err=0.e-38 (65 k=8 orbits + 84 k=7 orbits = 149 live-verified orbits)
+
+[2/2] Exhaustive 35-Curve Irreducibility & Degree<=4 Number-Field 2-Descent Audit:
+--- k = 8 (Genus-3 Halved Quartics Q_{A,B}^{(8)}) (13 curves, dim Jac[2] = 6) ---
+     Curve | n_p |  Full-deg | Always d<=2 | chi_D live |  Common dims | Certifying Witness Orbits
+  ------------------------------------------------------------------------------------------------
+  (  7, 5) |   7 |   (29, 9) |       False |          0 |       [0, 6] | (29,9):[6]
+  (  5, 3) |   8 |   (19, 8) |       False |          0 |       [0, 6] | (19,8):[6]
+  ( 15, 7) |   8 |  (29, 14) |       False |          0 |       [0, 6] | (29,14):[6]
+  (  7, 3) |  10 |  via pair |       False |          0 |       [0, 6] | (11,2):[1, 1, 4] + (41,16):[3, 3]
+  (  3, 1) |   7 |   (17, 3) |       False |          0 |       [0, 6] | (17,3):[6]
+  ( 21, 5) |   7 |   (19, 8) |       False |          0 |       [0, 6] | (19,8):[6]
+  (  5, 1) |  10 |  via pair |       False |          0 |       [0, 6] | (11,5):[1, 1, 4] + (19,4):[3, 3]
+  (  7, 1) |   7 |   (13, 2) |       False |          0 |       [0, 6] | (13,2):[6]
+  ( 35, 3) |   8 |   (17, 3) |       False |          0 |       [0, 6] | (17,3):[6]
+  ( 15, 1) |   8 |   (13, 2) |       False |          0 |       [0, 6] | (13,2):[6]
+  ( 21, 1) |  10 |  via pair |       False |          0 |       [0, 6] | (13,5):[2, 2, 2] + (29,18):[3, 3]
+  ( 35, 1) |   9 |  (43, 16) |       False |          0 |       [0, 6] | (43,16):[6]
+  (105, 1) |   6 |   (17, 3) |       False |          0 |       [0, 6] | (17,3):[6]
+  => CERTIFIED: 13/13 F_2[G_Q]-IRREDUCIBLE (10/13 full deg-6), 0 live chi_D candidates!
+     UNCONDITIONAL OBSTRUCTION: Jac(Q)[2](K) = {0} for ALL number fields [K:Q] <= 5 (a fortiori all [K:Q] <= 4)!
+
+--- k = 7 (Genus-6 Quotients Q_{A,B}^{(7)}) (22 curves, dim Jac[2] = 12) ---
+     Curve | n_p |  Full-deg | Always d<=2 | chi_D live |  Common dims | Certifying Witness Orbits
+  ------------------------------------------------------------------------------------------------
+  (  6, 5) |  12 |  via pair |       False |          0 |      [0, 12] | (17,2):[4, 8] + (53,8):[6, 6]
+  (  5, 4) |  13 |  via pair |       False |          0 |      [0, 12] | (11,3):[2, 10] + (59,11):[4, 4, 4]
+  (  4, 3) |  12 |  (43, 10) |       False |          0 |      [0, 12] | (43,10):[12]
+  (  3, 2) |   9 |  via pair |       False |          0 |      [0, 12] | (11,3):[2, 10] + (31,11):[6, 6]
+  (  5, 3) |  13 |  via pair |       False |          0 |      [0, 12] | (11,2):[1, 1, 2, 8] + (47,10):[6, 6]
+  (  2, 1) |  12 |   (23, 2) |       False |          0 |      [0, 12] | (23,2):[12]
+  ( 12, 5) |  10 |   (43, 4) |       False |          0 |      [0, 12] | (43,4):[12]
+  (  5, 2) |  10 |  via pair |       False |          0 |      [0, 12] | (11,3):[2, 10] + (41,16):[3, 3, 6]
+  (  3, 1) |  12 |  via pair |       False |          0 |      [0, 12] | (11,3):[2, 10] + (41,3):[3, 3, 3, 3]
+  ( 10, 3) |  12 |   (23, 2) |       False |          0 |      [0, 12] | (23,2):[12]
+  ( 15, 4) |  10 |   (23, 2) |       False |          0 |      [0, 12] | (23,2):[12]
+  (  4, 1) |  10 |   (43, 4) |       False |          0 |      [0, 12] | (43,4):[12]
+  (  5, 1) |  15 |   (71, 5) |       False |          0 |      [0, 12] | (71,5):[12]
+  (  6, 1) |  13 |  via pair |       False |          0 |      [0, 12] | (11,2):[1, 1, 2, 8] + (53,6):[6, 6]
+  ( 20, 3) |   9 |  via pair |       False |          0 |      [0, 12] | (11,3):[2, 10] + (31,11):[6, 6]
+  ( 15, 2) |  11 |  via pair |       False |          0 |      [0, 12] | (31,4):[2, 10] + (53,14):[3, 3, 6]
+  ( 10, 1) |  12 |  (43, 10) |       False |          0 |      [0, 12] | (43,10):[12]
+  ( 12, 1) |  10 |   (23, 2) |       False |          0 |      [0, 12] | (23,2):[12]
+  ( 15, 1) |  10 |  via pair |       False |          0 |      [0, 12] | (11,3):[2, 10] + (17,2):[4, 8]
+  ( 20, 1) |  10 |  via pair |       False |          0 |      [0, 12] | (11,2):[1, 1, 2, 8] + (31,11):[6, 6]
+  ( 30, 1) |   9 |  (43, 10) |       False |          0 |      [0, 12] | (43,10):[12]
+  ( 60, 1) |  11 |  via pair |       False |          0 |      [0, 12] | (17,2):[4, 8] + (29,2):[1, 1, 10]
+  => CERTIFIED: 22/22 F_2[G_Q]-IRREDUCIBLE (10/22 full deg-12), 0 live chi_D candidates!
+     UNCONDITIONAL OBSTRUCTION: Jac(Q)[2](K) = {0} for ALL number fields [K:Q] <= 11 (a fortiori all [K:Q] <= 4)!
+
+FINAL SUMMARY: 13/13 (k=8, 10/13 deg-6) + 22/22 (k=7, 10/22 deg-12) = 35/35 F_2[G_Q]-IRREDUCIBLE!
+               ZERO live degree<=4 number-field 2-descent candidates across ALL 35/35 curves (elapsed 0.56 s).

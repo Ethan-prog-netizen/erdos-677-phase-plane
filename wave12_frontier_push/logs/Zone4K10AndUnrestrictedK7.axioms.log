@@ -1,0 +1,11 @@
+'Zone4K10AndUnrestrictedK7.f2_involution_no_fixed_forces_zero' does not depend on any axioms
+'Zone4K10AndUnrestrictedK7.f2_tower_2group_no_fixed_forces_zero' does not depend on any axioms
+'Zone4K10AndUnrestrictedK7.irreducible_mod2_kills_small_degree_field' does not depend on any axioms
+'Zone4K10AndUnrestrictedK7.k10_31_orbits_rabin_factor_cert' does not depend on any axioms
+'Zone4K10AndUnrestrictedK7.k10_37_curves_ell235_torsion_zero_cert' depends on axioms: [propext]
+'Zone4K10AndUnrestrictedK7.k10_mod2_galois_33_irred_and_4_cubic_only_cert' does not depend on any axioms
+'Zone4K10AndUnrestrictedK7.k7_unrestricted_pillars_and_pigeonhole_cert' depends on axioms: [propext]
+'Zone4K10AndUnrestrictedK7.rough_component_edge_core' depends on axioms: [propext]
+'Zone4K10AndUnrestrictedK7.k7_unrestricted_rough_edge_floor' depends on axioms: [propext]
+'Zone4K10AndUnrestrictedK7.k7_unrestricted_no_smooth_rough_edge_floor' depends on axioms: [propext]
+'Zone4K10AndUnrestrictedK7.wave12_track3_zone4_master' depends on axioms: [propext]

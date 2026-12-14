@@ -1,0 +1,41 @@
+=== WAVE 12 TRACK 1A: ZONE 1 PARETO-DP FORD + HARMAN 120-DIGIT CERTIFICATION ===
+
+[1/4] Exact Priority 1 Fourier Constants & NEW 3-Step Low-Frequency PNT Ladder (J_0 = 6,500):
+      f^2 + 9 = 42.3469809 (< 43), exc = 0.0771047248 (< 0.078), base <= 113 ppm
+      Unmodified line-42 PNT check at J_0 = 6,500: err(6500)*(2*exp(52)+1) = 0.84313 < 1 (PASS!)
+      Ladder step t=48.5, L_top=11000, J= 6500: A=0.042215 (<0.043), B=0.047152 (PASS!)
+      Ladder step t=51.0, L_top=14000, J=11000: A=0.000069 (<0.043), B=0.018595 (PASS!)
+      Ladder step t=55.0, L_top=80000, J=14000: A=0.000054 (<0.043), B=0.020568 (PASS!)
+      Ladder step t=73.0, L_top=80000, J=    0: A=0.000000 (<0.043), B=0.000198 (PASS!)
+
+[2/4] 120-Digit Certified Lossless Pareto-DP Ford (2002) Checkpoints (d = 8, 9):
+      d=8, s= 96: Delta = 2.324649, ln C <= 1628.72
+      d=8, s=104: Delta = 1.855612, ln C <= 1706.50
+      d=8, s=112: Delta = 1.485838, ln C <= 1779.57
+      d=9, s=126: Delta = 2.613773, ln C <= 2420.79
+      d=9, s=135: Delta = 2.140850, ln C <= 2508.83
+      d=9, s=144: Delta = 1.757148, ln C <= 2601.89
+      d=9, s=153: Delta = 1.446279, ln C <= 2681.70
+
+[3/4] Continuous 120-Digit mpmath.iv Certification Bridging [L_W12, L_V16] (ALL 4 ANCHORS BEATEN!):
+    beta |    V16 | NEW W12 |   Gain | r=alpha | C_max(ppm) | Max C(ppm) |   Worst i (F_lo) | Win Engine
+  ------------------------------------------------------------------------------------------------------
+   6.020 |   6600 |    6500 |   -100 |  0.3180 |       2115 |        755 | i=635 (19.043) | Weyl
+   6.500 |   9500 |    9420 |    -80 |  0.3185 |       2191 |       2186 | i=636 (17.459) | Weyl
+   7.000 |  14000 |   13800 |   -200 |  0.3105 |        900 |        885 | i=620 (17.923) | d=8,s=96
+   7.266 |  16000 |   15850 |   -150 |  0.3455 |       5532 |       5383 | i=690 (18.516) | d=9,s=135
+
+[4/4] HONESTY GATE — Explicit Ford+HB Asymptotic Floor (d = 8..12) vs BDG/Wooley:
+   d | s_Ford |  lnC_lb | Ford Delta=0 Floor | s_BDG | BDG (lnC=0) Floor
+  ----------------------------------------------------------------------
+   8 |     96 |    1600 |            19294.1 |    36 |            5135.9
+   9 |    135 |    2300 |             9917.6 |    45 |            2244.8
+  10 |    190 |    3200 |            13884.0 |    55 |            2737.0
+  11 |    250 |    4500 |            18671.5 |    66 |            3277.8
+  12 |    320 |    6000 |            24231.2 |    78 |            3867.0
+  * d = 9 is the unique optimum at beta_hi (d >= 10 loses due to quadratic s >= 190 => 2s >= 380).
+  * 2nd Buchstab iteration on semiprimes p_1*p_2 (k^{r_1} < p_1 <= k^{r_2}) requires smooth sums
+    down to N = k^{1-r_2}, equivalent to raising r directly (already optimized continuously!).
+  * Wave 12's 15,850 (-7,150 / -31.09% vs P1 23,000, factor 10^3105 in k) sits near the practical
+    explicit Ford+HB ceiling; breaking < 10,000 requires BDG explicit constants or Engine 2C (Track 1B).
+  Wall-clock elapsed: 15.61 s

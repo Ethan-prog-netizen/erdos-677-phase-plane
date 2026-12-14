@@ -1,0 +1,43 @@
+=== WAVE 10 TRACK 1: k = 9 EVEN-ROUGH-EXPONENT SQUARE-CLASS STRATUM CLOSURE ===
+
+[1/4] Derived k = 9 realized g_9(n) values (16): [144, 288, 576, 720, 1008, 1152, 1440, 2016, 2880, 4032, 5040, 5760, 8064, 10080, 20160, 40320]
+      Derived k = 9 reduced ratios (31): [(8, 7), (5, 4), (7, 5), (10, 7), (8, 5), (7, 4), (2, 1), (5, 2), (14, 5), (20, 7), (7, 2), (4, 1), (35, 8), (5, 1), (28, 5), (40, 7), (7, 1), (8, 1), (35, 4), (10, 1), (56, 5), (14, 1), (35, 2), (20, 1), (28, 1), (35, 1), (40, 1), (56, 1), (70, 1), (140, 1), (280, 1)]
+
+[2/4] Exact CRT Sieve mod (2^4, 3^2, 5^2, 7) = 25,200 classes:
+      Surviving CRT classes                : 8 / 25,200
+      Locally admissible signatures (25200): 18
+      Surviving mod {11, 13, 17, 19} too   : 18 / 18
+
+[3/4] Elementary 2-Factor Difference-of-Squares Conic Closure of ALL Admissible Signatures:
+   # |                      Signature (c1..c9) | Pair (a,b) |               Eq | Unique m | Realizes all 9 (m>=0)?
+  ----------------------------------------------------------------------------------------------------------------
+   1 |               (1, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   2 |               (1, 2, 3, 1, 5, 6, 7, 2, 1) | (1,4) c=1  |      y4^2-y1^2=3 |        0 | YES (m=0)
+   3 |               (2, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   4 |              (2, 3, 1, 5, 6, 7, 2, 1, 10) | (1,7) c=2  |   2(y7^2-y1^2)=6 |        1 | YES (m=1)
+   5 |               (3, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   6 |               (5, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   7 |               (6, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   8 |               (7, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+   9 |              (10, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  10 |              (14, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  11 |              (15, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  12 |              (21, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  13 |              (30, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  14 |              (35, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  15 |              (42, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  16 |              (70, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  17 |             (105, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+  18 |             (210, 1, 2, 3, 1, 5, 6, 7, 2) | (2,5) c=1  |      y5^2-y2^2=3 |       -1 | NO (m<0)
+
+  CERTIFIED COMPLETE SOLUTION SET (m >= 0): [0, 1] (max gap = 1 < 9 = k)!
+  Independent brute-force cross-check over m in [0, 100,000]: EXACT MATCH {0, 1}!
+
+[4/4] Unconditional 31-Ratio Closure Summary (k = 9 Even-Rough-Exponent Square-Class Stratum):
+  Single-block signatures closed  : 18 / 18 (100.00% by elementary 2-factor conics!)
+  Compatible (c, d) pairs closed  : 630 / 630 (100.00%)
+  Reduced k = 9 ratios closed     : 31 / 31 (100.00%, zero separated collisions m >= n + 9)
+  TRIO TOTAL (k in {7, 8, 9})     : 66 / 66 reduced ratios (22 + 13 + 31) 100.00% CLOSED in square-class stratum!
+  Wall-clock elapsed              : 0.12 s
+  HONESTY SCOPE REMINDER: Applies strictly to the even-rough-exponent square-class stratum
+  (p > 9 => 2 | v_p(m + i)); general unrestricted k = 9 remains open on Zone 4.

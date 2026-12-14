@@ -1,0 +1,36 @@
+=== WAVE 12 TRACK 3B: UNRESTRICTED k = 7 ROUGH-MATCHING & EXCESS-FLOW ELIMINATION ===
+
+[1/3] Theorem 3B.1 — ALL Balanced (t, t) Rough+Excess Cuts Killed Unconditionally (t = 1..6):
+   t | Divs | Fracs | C_err |  Min Rel Gap | Ceiling n <= |   Worst (A/B vs u/v) | Status
+  ----------------------------------------------------------------------------------
+   1 |   24 |    15 |  6.25 |   1.6120e-04 |       38,771 | 15/2  vs     4/3     | KILLED (< 10^6)
+   2 |   90 |    88 | 10.25 |   3.2238e-04 |       31,795 | 15/2  vs    16/9     | KILLED (< 10^6)
+   3 |   90 |   126 | 12.25 |   2.3604e-04 |       51,899 |  5/3  vs    56/45    | KILLED (< 10^6)
+   4 |   90 |   161 | 12.25 |   2.3609e-04 |       51,887 |  5/3  vs    75/56    | KILLED (< 10^6)
+   5 |   90 |   194 | 10.25 |   2.3230e-04 |       44,124 |  5/3  vs    36/25    | KILLED (< 10^6)
+   6 |   90 |   225 |  6.25 |   1.6123e-04 |       38,765 | 15/2  vs    45/8     | KILLED (< 10^6)
+
+[2/3] Theorem 3B.2 — ALL One-Sided Excess-Prime (1, 1) Pairs Killed Unconditionally:
+      7-smooth integers <= 765: 126, reduced fractions checked: 47
+      Min relative gap = 2.7863e-05 at ratio 4/1 vs 128/105
+      Unconditional ceiling: n <= 224,316 << 1,000,000 (C++20 verified!) => KILLED TO INFINITY!
+
+[3/3] Theorem 3B.3 — Pigeonhole Kill of ALL 5,040 Rough Bijections & >=4-Matchings:
+      Størmer/Lehmer 7-smooth pair check (<= 10^8): largest = (26244, 26250) (d=6) => s_M, s_N <= 1.
+      By Theorems 3B.1 + 3B.2 + 4-prime pigeonhole on {2, 3, 5, 7}:
+        * Isolated K_2 count in H_7^rough is STRICTLY <= 3 (and <= 2 if both sides have a 7-smooth vertex)!
+        * 100.00% of all 7! = 5,040 rough-part bijections pi in S_7 are ELIMINATED TO INFINITY!
+        * 100.00% of all 6-matchings, 5-matchings, and 4-matchings of isolated K_2's are ELIMINATED!
+        * Eliminated component-size families with >= 4 balanced (1, 1) units: 12
+        * Surviving unrestricted rough-component topologies: 261 (minimum rough edges >= 8)
+        * Minimal surviving rough-edge topologies (|E_rough| >= 8):
+            s_M=0, s_N=1, components=((1, 1), (1, 1), (1, 1), (1, 2), (3, 1))
+            s_M=0, s_N=1, components=((1, 1), (1, 1), (1, 1), (2, 1), (2, 2))
+            s_M=0, s_N=1, components=((1, 1), (1, 1), (1, 2), (2, 1), (2, 1))
+            s_M=1, s_N=0, components=((1, 1), (1, 1), (1, 1), (1, 2), (2, 2))
+            s_M=1, s_N=0, components=((1, 1), (1, 1), (1, 1), (1, 3), (2, 1))
+            s_M=1, s_N=0, components=((1, 1), (1, 1), (1, 2), (1, 2), (2, 1))
+            s_M=1, s_N=1, components=((1, 1), (1, 1), (1, 2), (3, 2))
+            s_M=1, s_N=1, components=((1, 1), (1, 1), (1, 3), (3, 1))
+      HONESTY GATE: General unrestricted k = 7 remains OPEN on these surviving <= 3 K_2 + splitting topologies.
+  Wall-clock elapsed: 0.16 s

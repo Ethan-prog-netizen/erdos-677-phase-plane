@@ -1,0 +1,18 @@
+'Zone2OverlapBridge.nat_pow_le_pow_left' does not depend on any axioms
+'Zone2OverlapBridge.nat_pow_le_pow_right' depends on axioms: [propext]
+'Zone2OverlapBridge.nat_lt_of_mul_lt_mul_left' does not depend on any axioms
+'Zone2OverlapBridge.nat_lt_of_pow_lt_pow' does not depend on any axioms
+'Zone2OverlapBridge.exact_integer_markov_general' depends on axioms: [propext]
+'Zone2OverlapBridge.r_witness_crt_dichotomy_constructive' depends on axioms: [propext]
+'Zone2OverlapBridge.table_11_52_strict_lt_cert' does not depend on any axioms
+'Zone2OverlapBridge.beta_on_V17_lt_V14_all_k' depends on axioms: [propext]
+'Zone2OverlapBridge.beta_hi_lt_on_V17' depends on axioms: [propext]
+'Zone2OverlapBridge.zone2_width_reduction_11_52_cert' does not depend on any axioms
+'Zone2OverlapBridge.overlap_cert_k11_r5' depends on axioms: [propext]
+'Zone2OverlapBridge.overlap_cert_k12_r4' depends on axioms: [propext]
+'Zone2OverlapBridge.overlap_cert_k13_r4' depends on axioms: [propext]
+'Zone2OverlapBridge.overlap_cert_k18_r3' depends on axioms: [propext]
+'Zone2OverlapBridge.wave11_r_transition_improvements' does not depend on any axioms
+'Zone2OverlapBridge.zone2_v17_imp_v14' depends on axioms: [propext]
+'Zone2OverlapBridge.zone2_v17_strict_narrowing' does not depend on any axioms
+'Zone2OverlapBridge.zone2_v17_overlap_master' depends on axioms: [propext]
