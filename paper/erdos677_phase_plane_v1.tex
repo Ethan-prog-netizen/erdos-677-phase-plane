@@ -30,13 +30,13 @@
 
 \title{\textbf{Unconditional Four-Zone $(k,\beta)$ Phase-Plane Bounds, Self-Contained Zone~1 Exclusion, and a Pure-\texttt{Init} Lean~4.14.0 Library for Erd\H{o}s Problem~\#677}}
 \author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
-\date{December 2026 \quad (Release \texttt{v1.2}: Global Master V16 + Waves 11--14 + Self-Contained Zone~1 Proof)}
+\date{December 2026 \quad (Release \texttt{v1.3}: Global Master V16 + Waves 11--14 + Line-by-Line Self-Contained Zone~1 Proof)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Erd\H{o}s Problem~\#677 asks whether $M(m,k) = \operatorname{lcm}(m+1,\dots,m+k)$ can equal $M(n,k)$ for separated blocks $m \ge n + k$. While recent work has resolved fixed small block lengths $k \le 6$ and $m = n + k$, the general two-parameter quadrant $(k,\beta)$ with $m = k^\beta$ ($\beta > 1$) remains open. Release~\texttt{v1.2} provides a 100\% unconditional verification archive uniting Global Master~V16, Waves~11--14, and a pure-\texttt{Init} statement bridge into \textbf{231 machine-checked Lean~4.14.0 theorems} (zero Mathlib, zero external imports, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}; every theorem depends strictly on \texttt{[]} or \texttt{[propext]}), together with the standalone self-contained proof document \texttt{paper/Zone1\_SelfContained\_Exclusion\_Proof.pdf} (verified live in 120-digit \texttt{mpmath.iv} by \texttt{verify\_zone1\_selfcontained.py}), PARI/GP Frobenius orbit verifiers, and C++20 BSGS/sieve certificates. This is an explicitly scoped \emph{verified partial result}: we state all unconditional theorems alongside exact verification boundaries and open sub-regimes.
+Erd\H{o}s Problem~\#677 asks whether $M(m,k) = \operatorname{lcm}(m+1,\dots,m+k)$ can equal $M(n,k)$ for separated blocks $m \ge n + k$. While recent work has resolved fixed small block lengths $k \le 6$ and $m = n + k$, the general two-parameter quadrant $(k,\beta)$ with $m = k^\beta$ ($\beta > 1$) remains open. Release~\texttt{v1.3} provides a 100\% unconditional verification archive uniting Global Master~V16, Waves~11--14, and a pure-\texttt{Init} statement bridge into \textbf{231 machine-checked Lean~4.14.0 theorems} (zero Mathlib, zero external imports, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}; every theorem depends strictly on \texttt{[]} or \texttt{[propext]}), together with the expanded standalone proof monograph \texttt{paper/}\allowbreak\texttt{Zone1\_SelfContained\_}\allowbreak\texttt{Exclusion\_Proof.pdf} containing complete line-by-line derivations of all five exponential-sum regimes and the analytic tail (verified live in 120-digit \texttt{mpmath.iv} by \texttt{verify\_zone1\_selfcontained.py}), PARI/GP Frobenius orbit verifiers, and C++20 BSGS/sieve certificates. This is an explicitly scoped \emph{verified partial result}: we state all unconditional theorems alongside exact verification boundaries and open sub-regimes.
 \end{abstract}
 
 \section{Problem Statement and Four-Zone Architecture}
@@ -61,7 +61,7 @@ All 11 modules compile under \texttt{lean -DwarningAsError=true} with zero impor
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Summary of all 231 pure-\texttt{Init} Lean~4.14.0 theorems in Release~\texttt{v1.2}.}
+\caption{Summary of all 231 pure-\texttt{Init} Lean~4.14.0 theorems in Release~\texttt{v1.3}.}
 \label{tab:lean}
 \begin{tabularx}{\linewidth}{l r l Y}
 \toprule
@@ -87,7 +87,7 @@ All 11 modules compile under \texttt{lean -DwarningAsError=true} with zero impor
 \subsection{Zone~1: Self-Contained Theorem~1 ($\ln k \ge 30{,}000$) and Wave~14 Refinements}
 
 \begin{theorem}[Self-Contained Zone~1 Exclusion; full proof in \texttt{Zone1\_SelfContained\_Exclusion\_Proof.pdf}]\label{thm:z1_sc}
-For every integer $k$ with $L = \ln k \ge 30{,}000$ and every $m \le k^{\beta_{\mathrm{hi}}}$ ($\beta_{\mathrm{hi}} = 4 + \frac{4\sqrt{6}}{3} < 7.266$), $L_k(m) \neq L_k(n)$ for all $n \le m - k$. Using only Cully-Hugill--Johnston~(2026, Thm.~1.4), Dusart~(2010, Thm.~5.2), and Ford~(2002, Lemmas~2.1, 3.2, 3.3)—with every exponential-sum constant proved in-text and checked in 120-digit \texttt{mpmath.iv} by \texttt{verify\_zone1\_selfcontained.py}—the Fourier occupancy threshold is $C_{\max} \ge 4{,}477.9\text{ ppm}$ ($P/N_0 \ge 0.999973$, $C_0/N_0 \le 0.639343$, $\|W\|_1^{\mathrm{non}} \le 49.3470$, $\mathrm{exc} \le 0.085193$), while all 11 continuous $L$-boxes on $[30{,}000, 120{,}000]$ have $|S|/N_0 \le 2{,}213.2\text{ ppm}$ and the monotonic $R_0=8, c=0.15$ Weyl tail for all $L \ge 120{,}000$ satisfies $|S|/N_0 \le 7.77\text{ ppm}$.
+For every integer $k$ with $L = \ln k \ge 30{,}000$ and every $m \le k^{\beta_{\mathrm{hi}}}$ ($\beta_{\mathrm{hi}} = 4 + \frac{4\sqrt{6}}{3} < 7.266$), $L_k(m) \neq L_k(n)$ for all $n \le m - k$. Using only Cully-Hugill--Johnston~(2026, Thm.~1.4), Dusart~(2010, Thm.~5.2), and Ford~(2002, Lemmas~2.1, 3.2, 3.3)—with every exponential-sum regime proved line by line in-text and checked in 120-digit \texttt{mpmath.iv} by \texttt{verify\_zone1\_selfcontained.py}—the Fourier occupancy threshold is $C_{\max} \ge 4{,}477.9\text{ ppm}$ ($P/N_0 \ge 0.999973$, $C_0/N_0 \le 0.639343$, $\|W\|_1^{\mathrm{non}} \le 49.3470$, $\mathrm{exc} \le 0.085193$), while all 11 continuous $L$-boxes on $[30{,}000, 120{,}000]$ have $|S|/N_0 \le 2{,}214.7\text{ ppm}$ and the monotonic $R_0=8, c=0.15$ Weyl tail for all $L \ge 120{,}000$ satisfies $|S|/N_0 \le 0.001294\text{ ppm}$ (legacy $\le 7.77\text{ ppm}$).
 \end{theorem}
 
 \begin{theorem}[Zone~1 Wave~14 Combined Refinements, 120-Digit \texttt{mpmath.iv}]
@@ -125,7 +125,7 @@ Across $k \in \{7,8,9,10\}$: (1) all $103/103$ even-rough square-class ratios cl
 
 \section{Reproducibility Protocol}
 
-Unpack Release~\texttt{v1.2} in any clean directory and run:
+Unpack Release~\texttt{v1.3} in any clean directory and run:
 \begin{verbatim}
   ./verify_all.sh
 \end{verbatim}
@@ -137,7 +137,7 @@ This executes 7/7 gates: (1) master \texttt{SHA256SUMS} + toolchain check, (2) s
 \bibitem{DaneshBianchetti2026} P.~Danesh and R.~Bianchetti, \emph{Least common multiples of consecutive integers}, IJMTT \textbf{72}(9) (2026).
 \bibitem{Julsgaard2026} T.~Julsgaard, \emph{Erd\H{o}s's least common multiple problem for block lengths five and six (\#677)}, Figshare preprint (Dec.\ 2026).
 \bibitem{Kawane2026} R.~R.~Kawane, \emph{Integral points on elliptic curves for Erd\H{o}s Problem~\#677}, Zenodo preprint (Dec.\ 2026).
-\bibitem{EP677PR} E.~Cheung, \emph{On the least common multiple of blocks of consecutive integers (Release v1.2)}, \url{https://github.com/Ethan-prog-netizen/erdos-677-partial-results-2026-12/releases/tag/v1.2} (Dec.\ 2026).
+\bibitem{EP677PR} E.~Cheung, \emph{On the least common multiple of blocks of consecutive integers (Release v1.3)}, \url{https://github.com/Ethan-prog-netizen/erdos-677-partial-results-2026-12/releases/tag/v1.3} (Dec.\ 2026).
 \bibitem{Ford2002} K.~Ford, \emph{Vinogradov's integral and bounds for the Riemann zeta function}, Proc.\ London Math.\ Soc.\ \textbf{85} (2002), 565--633.
 \bibitem{HeathBrown2017} D.~R.~Heath-Brown, \emph{A new $k$-th derivative estimate for a trigonometric sum via Vinogradov's integral}, Proc.\ Steklov Inst.\ Math.\ \textbf{296} (2017), 88--103.
 \end{thebibliography}

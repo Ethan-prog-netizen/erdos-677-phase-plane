@@ -32,13 +32,13 @@
 \title{\textbf{Self-Contained Zone~1 Exclusion Proof ($\ln k \ge 30{,}000$) and\\
 Zones~2--3 Formal Structural Reductions for Erd\H{o}s Problem~\#677}}
 \author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
-\date{December 2026 \quad (Phase Plane Release \texttt{v1.2} Standalone Proof Supplement)}
+\date{December 2026 \quad (Phase Plane Release \texttt{v1.3} Standalone Proof Supplement)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This standalone monograph supplies complete, self-contained mathematical statements, definitions, and line-by-line proofs for the analytical and combinatorial mechanisms underlying the $(k,\beta)$ phase plane for Erd\H{o}s Problem~\#677 ($L_k(m) = L_k(n)$, $m \ge n + k$, $m = k^\beta$). \textbf{Part~I} proves Theorem~\ref{thm:zone1_main} from first principles: for all $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, no separated collision exists. Every exponential-sum bound over prime powers and rough numbers is derived completely in-text with explicit numerical constants, citing only three published external theorems—Cully-Hugill--Johnston~(2026, Thm.~1.4), Dusart~(2010, Thm.~5.2), and Ford~(2002, Lemmas~2.1, 3.2, 3.3)—and verified end-to-end across all continuous parameter boxes by the accompanying 120-digit \texttt{mpmath.iv} script \texttt{verify\_zone1\_selfcontained.py} (runtime $56.18\text{ s}$). \textbf{Part~II} connects $L_k(m)=L_k(n)$ directly to the bipartite collision graphs $H_k^{\mathrm{full}}$, $H_k^{\mathrm{excess}}$, $H_k^{\mathrm{rough}}$ and thresholds $\beta_{\mathrm{on}}(k)$, $\beta_{\mathrm{irr}}(k)$ used in Zones~2 and~3, giving self-contained proofs of the $18/5$ centered $P_3$ Sylvester narrowing, the mod-$30$ and zero-table mod-$30030$ CRT edge floors, the $d=2$ cut-equality ceiling ($<1.15k^2$), and the weighted Minkowski $d\ge 3$ bound ($\le \frac{1}{\sqrt{2}}k^{3/2}$). \textbf{Section~\ref{sec:honesty}} states the exact verification boundary between kernel-checked Lean~4.14.0 certificates, 120-digit interval arithmetic, PARI/GP scripts, and overlapping finite searches.
+This standalone monograph supplies complete, self-contained mathematical statements, definitions, and line-by-line proofs for the analytical and combinatorial mechanisms underlying the $(k,\beta)$ phase plane for Erd\H{o}s Problem~\#677 ($L_k(m) = L_k(n)$, $m \ge n + k$, $m = k^\beta$). \textbf{Part~I} proves Theorem~\ref{thm:zone1_main} from first principles: for all $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, no separated collision exists. Every exponential-sum bound over prime powers and rough numbers across all five frequency/divisor regimes is derived completely line by line in-text (including the stopped Buchstab sieve lemma, Kushnirevich summation by parts, Lemma~A1 Weyl differencing with $C_0 < 42.62$, Lemma~A2 Ford periodic tiling, binary-tree decoupling, and $1.001$-sliced Cauchy--Schwarz), citing only three published external theorems—Cully-Hugill--Johnston~(2026, Thm.~1.4), Dusart~(2010, Thm.~5.2), and Ford~(2002, Lemmas~2.1, 3.2, 3.3)—and verified end-to-end across all continuous parameter boxes by the accompanying 120-digit \texttt{mpmath.iv} script \texttt{verify\_zone1\_selfcontained.py}. \textbf{Part~II} connects $L_k(m)=L_k(n)$ directly to the bipartite collision graphs $H_k^{\mathrm{full}}$, $H_k^{\mathrm{excess}}$, $H_k^{\mathrm{rough}}$ and thresholds $\beta_{\mathrm{on}}(k)$, $\beta_{\mathrm{irr}}(k)$ used in Zones~2 and~3, giving self-contained proofs of the $18/5$ centered $P_3$ Sylvester narrowing, the mod-$30$ and zero-table mod-$30030$ CRT edge floors, the $d=2$ cut-equality ceiling ($<1.15k^2$), and the weighted Minkowski $d\ge 3$ bound ($\le \frac{1}{\sqrt{2}}k^{3/2}$). \textbf{Section~\ref{sec:honesty}} states the exact verification boundary between kernel-checked Lean~4.14.0 certificates, 120-digit interval arithmetic, PARI/GP scripts, and overlapping finite searches.
 \end{abstract}
 
 \tableofcontents
@@ -169,29 +169,73 @@ Letting $S := \sup_{k^{1+\eta} \le |X| \le k^{\beta_{\mathrm{hi}}+0.001}} \left|
   \text{Contradiction follows if } \frac{|S|}{N_0} < C_{\max} := \frac{(1-\mathrm{exc})(P/N_0) - (1+\mathrm{exc})(C_0/N_0)}{\|W\|_1^{\mathrm{non}}} \ge 0.0044779 = 4{,}477.9\text{ ppm}.
 \end{equation}
 
-\section{Exponential Sums over $\mathcal{R}$: First Principles Proofs}
+\section{Exponential Sums over $\mathcal{R}$: First-Principles Proofs}
 
 \subsection{Stopped Sieve Identity}
-Expand $\prod_{p \le z} (1 - \mathbf{1}_{p \mid q})$ over primes in decreasing order, stopping a term at the first partial product $d \ge U$ of selected primes (its smallest factor is the last selected prime $\pmin(d)$). Grouping the rest gives
-\[
-  \sum_{q \in \mathcal{R}} e(X/q) = \underbrace{\sum_{d < U} \mu(d) \sum_{\substack{dv \in J}} e\!\left(\frac{X}{dv}\right)}_{\text{Free sum }(d < U)}
-  + \underbrace{\sum_{\substack{U \le d < U^2\\ \text{comp., } p \mid d \implies p \le z\\ d/\pmin(d) < U}} \mu(d) \sum_{\substack{dv \in J\\ \pmin(v) \ge \pmin(d)}} e\!\left(\frac{X}{dv}\right)}_{\text{Composite crossings }(U \le d < U^2)}
-  + \underbrace{\sum_{U \le p \le z} (-1) \sum_{\substack{pv \in J\\ \pmin(v) \ge p}} e\!\left(\frac{X}{pv}\right)}_{\text{Prime crossings }(U \le p \le z)},
-\]
-since any squarefree composite crossing has at least two prime factors, so removing its last selected prime $\pmin(d)$ leaves $d/\pmin(d) < U$, which in particular enforces $\pmin(d) < d/\pmin(d) < U$ and therefore $d = \pmin(d)\,(d/\pmin(d)) < U^2$. Conversely, every single prime $p \in [U, z]$ satisfies $p / \pmin(p) = 1 < U$ and yields one prime crossing term.
+
+\begin{lemma}[Stopped Buchstab Sieve Identity]\label{lem:stopped_sieve}
+For any real parameters $1 < U \le z$ and any integer $q \ge 1$,
+\begin{equation}\label{eq:stopped_sieve_id}
+  \mathbf{1}_{\pmin(q) > z}
+  = \sum_{\substack{d < U \\ p \mid d \implies p < U}} \mu(d)\,\mathbf{1}_{d \mid q}
+  + \sum_{\substack{U \le d < U^2 \\ d\text{ comp., } p \mid d \implies p < U \\ d/\pmin(d) < U}} \mu(d)\,\mathbf{1}_{d \mid q,\,\pmin(q/d) \ge \pmin(d)}
+  - \sum_{U \le p \le z} \mathbf{1}_{p \mid q,\,\pmin(q/p) \ge p}.
+\end{equation}
+Summing against $e(X/q)$ over $q \in J = (2k, 2.002k]$ and writing $q = dv$ (or $q = pv$) yields
+\begin{equation}\label{eq:stopped_sieve_sum}
+  \sum_{q \in \mathcal{R}} e\!\left(\frac{X}{q}\right)
+  = \underbrace{\sum_{d < U} \mu_U(d) \sum_{dv \in J} e\!\left(\frac{X}{dv}\right)}_{S_{\mathrm{free}}}
+  + \underbrace{\sum_{\substack{U \le d < U^2\\ \text{comp., } p \mid d \implies p < U\\ d/\pmin(d) < U}} \mu(d) \sum_{\substack{dv \in J\\ \pmin(v) \ge \pmin(d)}} e\!\left(\frac{X}{dv}\right)}_{S_{\mathrm{comp}}}
+  - \underbrace{\sum_{U \le p \le z} \sum_{\substack{pv \in J\\ \pmin(v) \ge p}} e\!\left(\frac{X}{pv}\right)}_{S_{\mathrm{prime}}},
+\end{equation}
+where $\mu_U(d) := \mu(d)$ if $p \mid d \implies p < U$ and $\mu_U(d) := 0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+We first split the primes $\ge U$ via
+\begin{equation}\label{eq:prime_floor_split}
+  \mathbf{1}_{\pmin(q) > z} = \mathbf{1}_{\pmin(q) \ge U} - \sum_{U \le p \le z} \mathbf{1}_{p \mid q,\, \pmin(q/p) \ge p}.
+\end{equation}
+Indeed, if $\pmin(q) > z$ then $\pmin(q) \ge U$ and no $p \le z$ divides $q$, so both sides equal $1$; if $U \le \pmin(q) \le z$, let $p_* := \pmin(q)$, so $p_* \mid q$ and $\pmin(q/p_*) \ge p_*$ give the unique nonzero sum term ($p' > p_*$ forces $\pmin(q/p') = p_* < p'$, and $p' < p_*$ does not divide $q$), yielding $1 - 1 = 0$; if $\pmin(q) < U$ then $\mathbf{1}_{\pmin(q)\ge U}=0$ and every $p \ge U$ dividing $q$ satisfies $\pmin(q/p) = \pmin(q) < U \le p$, yielding $0 - 0 = 0$.
+
+It remains to verify that $\mathbf{1}_{\pmin(q) \ge U}$ equals the first two sums on the right-hand side of~\eqref{eq:stopped_sieve_id}. Let $P_{<U}(q) := \{p < U : p \mid q\}$ be the set of primes $< U$ dividing $q$.
+\begin{itemize}
+  \item If $P_{<U}(q) = \emptyset$, then $\mathbf{1}_{\pmin(q) \ge U} = 1$, while $d = 1$ is the unique divisor contributing on the right-hand side ($\mu(1) = 1$).
+  \item If $P_{<U}(q) \neq \emptyset$, let $p_* := \min P_{<U}(q) < U$ and set $D' := \bigl\{d' \mid \prod_{p \in P_{<U}(q)\setminus\{p_*\}} p : d' < U\bigr\}$. Suppose $d$ is any squarefree divisor of $q$ composed of primes $< U$ appearing in the composite-crossing sum: then $d \ge U$, $d/\pmin(d) < U$, and $\pmin(q/d) \ge \pmin(d)$. Since $p_* \mid q$ and $\pmin(d) \ge p_*$, if $\pmin(d) > p_*$ then $p_* \nmid d$, so $p_* \mid (q/d)$ and $\pmin(q/d) = p_* < \pmin(d)$, contradiction. Thus $\pmin(d) = p_*$, so writing $d = p_* d'$ puts $d' = d/\pmin(d) \in D'$ with $d' > 1$ (since $p_* < U \le d$), $p_* d' \in [U, p_* U) \subset [U, U^2)$, and $\pmin(q/(p_* d')) \ge p_* = \pmin(d)$ automatically (whether or not $p_* \mid (q/(p_* d'))$).
+\end{itemize}
+Conversely, every $d' \in D'$ with $p_* d' < U$ satisfies $\mu_U(d') + \mu_U(p_* d') = \mu(d') - \mu(d') = 0$ inside the first sum, whereas every $d' \in D'$ with $p_* d' \ge U$ has $d' > 1$ and pairs uniquely with the composite-crossing term $d = p_* d'$, canceling $\mu(d') + \mu(p_* d') = 0$. Summing~\eqref{eq:stopped_sieve_id} against $e(X/q)$ over $q \in J$ establishes~\eqref{eq:stopped_sieve_sum}.
+\end{proof}
 
 \subsection{Single-Interval Reciprocal Phase Estimates}
 Let $M > 0$ and let $I \subset [1.998 M, 2.0021 M]$ be any real interval containing $|I| \le N_M := 0.00201 M$ integers (for free sums $I \subset (2M, 2.002M]$, for $H_1$-blocks $I \subset [1.999M, 2.0021M]$, and for $1.001$-sliced Cauchy--Schwarz $I \subset [1.998M, 2.0021M]$). We normalize uniformly by $N_{\mathrm{ref}} := 0.002 M \ge 0.00199 M$, so $|I| \le 1.005 N_{\mathrm{ref}}$.
 
-\begin{lemma}[Kushnirevich / 1st-Derivative Bound]\label{lem:vdc1}
-If $0 < |Y| < \frac{1}{2} M^2$, then $F(v) = Y/v$ satisfies $|F'(v)| = |Y|/v^2 \in \bigl[\frac{|Y|}{(2.0021M)^2}, \frac{|Y|}{M^2}\bigr] \subset (0, 1/2)$ on $[1.998M, 2.0021M]$, so telescoping $\frac{e(F(v+1))-e(F(v))}{e(F(v+1)-F(v))-1}$ yields
-\[
+\begin{lemma}[Kushnirevich / 1st-Derivative Summation by Parts]\label{lem:vdc1}
+Let $I = [v_1, v_K] \cap \Z$ be a finite integer interval and suppose $F \in C^1([v_1, v_K])$ has monotonic derivative satisfying $0 < m_1 \le |F'(t)| \le M_1 < \frac{1}{2}$ throughout $[v_1, v_K]$. Then
+\begin{equation}\label{eq:vdc1_raw}
+  \left|\sum_{v \in I} e(F(v))\right| \le \frac{2}{m_1}.
+\end{equation}
+In particular, for $F(v) = Y/v$ on $I \subset [1.998M, 2.0021M]$ with $0 < |Y| < \frac{1}{2} M^2$, we have $|F'(v)| \in \bigl[\frac{|Y|}{(2.0021M)^2}, \frac{|Y|}{M^2}\bigr] \subset (0, \frac{1}{2})$ and
+\begin{equation}\label{eq:vdc1_norm}
   \frac{1}{N_{\mathrm{ref}}}\left|\sum_{v \in I} e(Y/v)\right| \le \frac{2 / (|Y|/(2.0021 M)^2)}{0.002 M} \le \frac{8.02}{0.002} \frac{M}{|Y|}.
-\]
+\end{equation}
 \end{lemma}
 
+\begin{proof}
+If $K \le 1$, the bound~\eqref{eq:vdc1_raw} is immediate since $2/m_1 > 4 > 1$. For $K \ge 2$, write $\theta_v := F(v+1) - F(v) = \int_0^1 F'(v+u)\,du$ ($v_1 \le v \le v_K - 1$). Because $F'$ is monotonic and $m_1 \le |F'| \le M_1 < \frac{1}{2}$, all differences $\theta_v$ share the same sign, vary monotonically in $v$, and satisfy $m_1 \le |\theta_v| \le M_1 < \frac{1}{2}$. Setting $g(v) := (e(\theta_v) - 1)^{-1} = -\frac{1}{2} - \frac{i}{2}\cot(\pi \theta_v)$ gives
+\begin{align*}
+  \sum_{v=v_1}^{v_K} e(F(v))
+  &= e(F(v_1)) + \sum_{v=v_1}^{v_K-1} g(v)\bigl(e(F(v+1)) - e(F(v))\bigr) \\
+  &= e(F(v_1)) + g(v_{K-1})e(F(v_K)) - g(v_1)e(F(v_1+1)) - \sum_{v=v_1}^{v_K-2} \bigl(g(v+1)-g(v)\bigr)e(F(v+1)).
+\end{align*}
+Since $|\sin(\pi \theta)| \ge 2|\theta|$ for $|\theta| \le \frac{1}{2}$, we have $|g(v)| = (2|\sin(\pi\theta_v)|)^{-1} \le (4 m_1)^{-1}$. Moreover $\operatorname{Re} g(v) = -\frac{1}{2}$ is constant and $\operatorname{Im} g(v) = -\frac{1}{2}\cot(\pi \theta_v)$ is monotonic of constant sign on $|\theta_v| \in [m_1, \frac{1}{2})$, so the variation telescopes without cancellation: $\sum_{v=v_1}^{v_K-2} |g(v+1)-g(v)| = |g(v_{K-1}) - g(v_1)| \le \frac{1}{2}\max_v |\cot(\pi \theta_v)| \le (4 m_1)^{-1}$. Thus
+\[
+  \left|\sum_{v \in I} e(F(v))\right| \le 1 + \frac{1}{4m_1} + \frac{1}{4m_1} + \frac{1}{4m_1} = 1 + \frac{3}{4m_1} < \frac{1}{2m_1} + \frac{3}{4m_1} < \frac{2}{m_1},
+\]
+using $1 < (2m_1)^{-1}$ from $m_1 < \frac{1}{2}$. For $F(v) = Y/v$, $F'(v) = -Y/v^2$ is strictly monotonic on $[1.998M, 2.0021M]$, so $m_1 = |Y|/(2.0021M)^2$ and $2(2.0021)^2 = 8.0168\dots \le 8.02$ establish~\eqref{eq:vdc1_norm}.
+\end{proof}
+
 \begin{lemma}[Lemma A1: Iterated Weyl Differencing on $I$]\label{lem:weylA1}
-Let $j \in \{0, 1, \dots, 9\}$, $V_{\mathrm{lo}} = 1.998M$, $V_{\mathrm{hi}} = 2.0021M$, and define $C_j$ by starting from $F_0 := 20 \cdot (1.003)^{(j+3)/2}\bigl(\sqrt{(j+2)!} + 3^j/\sqrt{(j+2)!}\bigr)$ and iterating $F_{m} := \sqrt{8 + 4 F_{m-1}}$ $j$ times ($C_j := F_j$). Whenever $s > 0$ satisfies $2 s L \ge 2$ and
+Let $j \in \{0, 1, \dots, 9\}$, $V_{\mathrm{lo}} = 1.998M$, $V_{\mathrm{hi}} = 2.0021M$, and define $C_j$ by starting from $F_0 := 20 \cdot (1.003)^{(j+3)/2}\bigl(\sqrt{(j+2)!} + 3^j/\sqrt{(j+2)!}\bigr)$ and iterating $F_m := \sqrt{8 + 4 F_{m-1}}$ $j$ times ($C_j := F_j$; Table~\ref{tab:weyl_cj} records exact numerical values, showing $C_0 = 42.617469 < 42.62$ and $C_j$ decreasing for $0 \le j \le 9$). Whenever $s > 0$ satisfies $2 s L \ge 2$ and
 \begin{align}
   2s &\le (\tau_Y - (j+1)a) + \frac{2\ln(0.00199) - (j+3)\ln(2.0021)}{L}, \tag{$s_1$}\\
   (2^{j+2}-2)s &\le ((j+3)a - \tau_Y) + \frac{(j+3)\ln(1.998)}{L}, \tag{$s_2$}\\
@@ -201,72 +245,206 @@ where $a = \ln M / L$ and $\tau_Y = \ln |Y| / L$, we have $\frac{1}{N_{\mathrm{r
 \end{lemma}
 
 \begin{proof}
-Set $H_i := \lfloor k^{2^i s} \rfloor$ for $1 \le i \le j$ (note $H_j \le k^{2^j s} \le N_{\mathrm{ref}}/4$ by $(s_3)$, and $H_i \ge k^{2s}/2$ since $2sL \ge 2$). Extending by $0$ outside $I$ and normalizing $E_i$ by $N_{\mathrm{ref}}$: for any shift $1 \le h \le H_i$, $(I \cup (I - h))$ has size $\le |I| + H_i \le 2 N_{\mathrm{ref}}$, so Cauchy--Schwarz over $v$ gives
+Set $H_i := \lfloor k^{2^i s} \rfloor$ for $1 \le i \le j$ (note $H_j \le k^{2^j s} \le N_{\mathrm{ref}}/4$ by $(s_3)$, and $H_i \ge k^{2s}/2$ since $2sL \ge 2$, while $H_i \ge 1$). For each $0 \le i \le j$ and shifts $(h_1, \dots, h_i) \in \prod_{r=1}^i \{1, \dots, H_r\}$, let
 \[
-  E_{i-1}^2 \le \frac{2 N_{\mathrm{ref}}}{N_{\mathrm{ref}}^2 H_i}\!\left(N_{\mathrm{ref}} + 2\sum_{h=1}^{H_i} \left|\sum_v z_{v+h}\overline{z_v}\right|\right) \le \frac{8}{H_i}\cdot \frac{H_i}{k^{2^i s}} + 4 E_i \le 8 k^{-2^i s} + 4 E_i
+  E_i(h_1, \dots, h_i) := \frac{1}{N_{\mathrm{ref}}}\left|\sum_{v \in I_{h_1,\dots,h_i}} e\!\left(\Delta_{h_1,\dots,h_i}\frac{Y}{v}\right)\right|,
 \]
-since $\frac{2}{H_i} + \frac{4}{H_i}\sum_{h=1}^{H_i} E_{i,h} \le 8 k^{-2^i s} + 4 E_i$ ($H_i \ge \frac{1}{2} k^{2^i s}$). After $j$ differencing steps, the $2$nd derivative of $F(v) = \Delta_{h_1,\dots,h_j}(Y/v)$ has constant sign and lies in $[\Lambda_{\min}, \Lambda_{\max}]$ where $\Lambda_{\max} = (j+2)!\frac{|Y|h_1\cdots h_j}{V_{\mathrm{lo}}^{j+3}}$ and $\Lambda_{\min} = (j+2)!\frac{|Y|h_1\cdots h_j}{V_{\mathrm{hi}}^{j+3}}$. Applying the standard second-derivative bound $\left|\sum_{v \in I'} e(F(v))\right| \le 20(|I'|\Lambda_{\max} + 1)/\sqrt{\Lambda_{\min}}$ (via splitting where $\|F'\| < \sqrt{\Lambda_{\min}}$) and dividing by $N_{\mathrm{ref}} \ge |I'|$ yields
+where $\Delta_h g(v) := g(v+h) - g(v)$ and $I_{h_1,\dots,h_i} := \{v \in I : v + \sum_{r\in S} h_r \in I \;\forall S \subseteq \{1,\dots,i\}\} \subseteq I$. Extending by $0$ outside $I_{h_1,\dots,h_{i-1}}$, for any fixed $1 \le h_i \le H_i$, $(I \cup (I - h_i))$ contains $\le |I| + H_i \le 1.005 N_{\mathrm{ref}} + N_{\mathrm{ref}}/4 < 2 N_{\mathrm{ref}}$ points. By Cauchy--Schwarz over $v$ in Weyl's inequality,
 \[
-  \frac{E_j}{20} \le \left(\frac{V_{\mathrm{hi}}}{V_{\mathrm{lo}}}\right)^{\frac{j+3}{2}}\sqrt{\Lambda_{\max}} + \frac{V_{\mathrm{hi}}^{\frac{j+3}{2}}}{N_{\mathrm{ref}}\sqrt{(j+2)!|Y|h_1\cdots h_j}}.
+  E_{i-1}(h_1,\dots,h_{i-1})^2
+  \le \frac{2 N_{\mathrm{ref}}}{N_{\mathrm{ref}}^2 H_i}\!\left(N_{\mathrm{ref}} + 2\sum_{h_i=1}^{H_i} N_{\mathrm{ref}}\, E_i(h_1,\dots,h_i)\right)
+  \le \frac{8}{H_i}\cdot \frac{H_i}{k^{2^i s}} + 4\cdot \frac{1}{H_i}\sum_{h_i=1}^{H_i} E_i(h_1,\dots,h_i)
+  = 8 k^{-2^i s} + 4 \mathbb{E}_{h_i}\bigl[E_i\bigr],
 \]
-Now $V_{\mathrm{hi}}/V_{\mathrm{lo}} = 2.0021/1.998 < 1.003$, $\prod_{i=1}^j H_i \le k^{(2^{j+1}-2)s}$, and $(s_2)$ bounds the first term by $(1.003)^{(j+3)/2}\sqrt{(j+2)!}\,k^{-2^j s}$; averaging $h_i^{-1/2}$ over $1 \le h_i \le H_i$ gives $\le 2/\sqrt{H_i} \le 3 k^{-2^i s / 2}$ so $(s_1)$ bounds the second term by $3^j k^{-2^j s}/\sqrt{(j+2)!}$. Defining $\widetilde{E}_i := k^{2^i s} E_i$ gives $\widetilde{E}_{i-1}^2 \le 8 + 4 \widetilde{E}_i$, and backward induction yields $\widetilde{E}_0 \le F_j = C_j$.
+using $2/H_i \le 4 k^{-2^i s} < 8 k^{-2^i s}$ from $H_i \ge \frac{1}{2}k^{2^i s}$. Writing $\widetilde{E}_i(h_1,\dots,h_i) := k^{2^i s} E_i(h_1,\dots,h_i)$ and noting $2 \cdot 2^{i-1} s = 2^i s$, we obtain $\widetilde{E}_{i-1} \le \sqrt{8 + 4\,\mathbb{E}_{h_i}[\widetilde{E}_i]}$. Because the map $t \mapsto \sqrt{8 + 4t}$ is strictly increasing and concave on $[0, \infty)$, iterating Jensen's inequality $j$ times pushes every shift expectation inside all nested square roots: letting $\Phi_0(x) := x$ and $\Phi_m(x) := \sqrt{8 + 4\Phi_{m-1}(x)}$,
+\begin{equation}\label{eq:weyl_jensen}
+  \widetilde{E}_0 \le \Phi_j\!\left(\mathbb{E}_{h_1,\dots,h_j}\!\left[\widetilde{E}_j(h_1,\dots,h_j)\right]\right).
+\end{equation}
+
+At the $j$-th difference, $F(v) := \Delta_{h_1,\dots,h_j}(Y/v)$ has $F''(v) = \int_{[0,1]^j} h_1\cdots h_j \frac{d^{j+2}}{dt^{j+2}}(Y/t)\big|_{t = v + \sum u_r h_r} d\mathbf{u}$, which has constant sign on $I' := I_{h_1,\dots,h_j} \subset [V_{\mathrm{lo}}, V_{\mathrm{hi}}]$ and satisfies $\Lambda_{\min} \le |F''(v)| \le \Lambda_{\max}$ with
+\[
+  \Lambda_{\max} := (j+2)!\frac{|Y|h_1\cdots h_j}{V_{\mathrm{lo}}^{j+3}}, \qquad
+  \Lambda_{\min} := (j+2)!\frac{|Y|h_1\cdots h_j}{V_{\mathrm{hi}}^{j+3}}.
+\]
+To prove the standard second-derivative bound $\left|\sum_{v \in I'} e(F(v))\right| \le 20(|I'|\Lambda_{\max} + 1)/\sqrt{\Lambda_{\min}}$ (the optimal splitting constant is $\approx 4.2 < 20$): partition $I'$ into at most $|I'|\Lambda_{\max} + 1$ subintervals $K$ on each of which $F'(v)$ spans a range of length $\le 1$ (so subtracting $n_K v$ leaves at most two monotonic segments per $K$ with $|F'(v)-n_K| \le \frac{1}{2}$). On each monotone segment where $|F'(v)-n_K| \in [0, \frac{1}{2}]$ and $|F''| \ge \Lambda_{\min}$, remove at most $2R + 1$ integers around the minimum of $|F'-n_K|$ (with $R := \lfloor \sqrt{2/\Lambda_{\min}}\rfloor$ if $\Lambda_{\min} < 1/4$, or pay the whole interval length $\le 1 + \Lambda_{\min}^{-1} \le 5/\sqrt{\Lambda_{\min}}$ if $\Lambda_{\min} \ge 1/4$); on the two monotonic tails $|F'-n_K| \ge \Lambda_{\min} R$,~\eqref{eq:vdc1_raw} contributes at most $2 \cdot \frac{2}{\Lambda_{\min} R}$, totaling $\le 2R + 1 + \frac{4}{\Lambda_{\min} R} < \frac{8}{\sqrt{\Lambda_{\min}}}$ per segment, hence $< \frac{16}{\sqrt{\Lambda_{\min}}}$ per $K$ and $< \frac{16(|I'|\Lambda_{\max} + 1)}{\sqrt{\Lambda_{\min}}}$ overall. Dividing by $N_{\mathrm{ref}} \ge |I'|/1.005$ gives factor $16 \cdot 1.005 < 20$ and yields
+\[
+  \frac{E_j(h_1,\dots,h_j)}{20} \le \left(\frac{V_{\mathrm{hi}}}{V_{\mathrm{lo}}}\right)^{\frac{j+3}{2}}\sqrt{\Lambda_{\max}} + \frac{V_{\mathrm{hi}}^{\frac{j+3}{2}}}{N_{\mathrm{ref}}\sqrt{(j+2)!|Y|h_1\cdots h_j}}.
+\]
+Now $V_{\mathrm{hi}}/V_{\mathrm{lo}} = 2.0021/1.998 < 1.003$, $\prod_{i=1}^j H_i \le k^{(2^{j+1}-2)s}$, and $(s_2)$ gives $\sqrt{\Lambda_{\max}} \le \sqrt{(j+2)!}\, k^{-2^j s}$; averaging $h_i^{-1/2}$ over $1 \le h_i \le H_i$ gives $\frac{1}{H_i}\sum_{h_i=1}^{H_i} h_i^{-1/2} \le \frac{2}{\sqrt{H_i}} \le 3 k^{-2^i s / 2}$ (since $H_i \ge \frac{1}{2}k^{2^i s} \implies 2\sqrt{2} < 3$), so $(s_1)$ bounds the average of the second term by $3^j k^{-2^j s}/\sqrt{(j+2)!}$. Hence $\mathbb{E}_{h_1,\dots,h_j}[\widetilde{E}_j] \le F_0$, and monotonicity of $\Phi_j$ in~\eqref{eq:weyl_jensen} yields $\widetilde{E}_0 \le \Phi_j(F_0) = C_j$, i.e.\ $E_0 \le C_j k^{-s}$.
 \end{proof}
 
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Exact Lemma~A1 backward-induction constants $C_j$ and $\ln C_j$ ($0 \le j \le 9$; $\max_{j\le 8} C_j = C_0 < 42.62$, $\sqrt{42.62} < 6.53$).}
+\label{tab:weyl_cj}
+\begin{tabular}{@{}l r r @{\qquad} l r r@{}}
+\toprule
+\textbf{Order $j$} & \textbf{$C_j$} & \textbf{$\ln C_j$} & \textbf{Order $j$} & \textbf{$C_j$} & \textbf{$\ln C_j$} \\
+\midrule
+$j = 0$ & $42.617469$ & $3.752264$ & $j = 5$ & $5.867330$ & $1.769400$ \\
+$j = 1$ & $17.427135$ & $2.858028$ & $j = 6$ & $5.647491$ & $1.731211$ \\
+$j = 2$ & $10.093974$ & $2.311939$ & $j = 7$ & $5.546570$ & $1.713180$ \\
+$j = 3$ & $7.439855$ & $2.006851$ & $j = 8$ & $5.500655$ & $1.704867$ \\
+$j = 4$ & $6.349036$ & $1.848303$ & $j = 9$ & $5.480071$ & $1.701118$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{lemma}[Lemma A2: Degree-$d$ Taylor, Periodic Tiling, and Ford (2002) VMVT]\label{lem:fordA2}
-Fix $(d, s, \Delta_{\mathrm{ub}}, C_d)$ from any of the 14 verified Ford (2002) VMVT checkpoints ($d \in \{6,7,8,9\}$) and let $E_0 \in \{28, 32, 36, 40\}$. Set $H_0^{\star} := \left(\frac{1.998^{d+2} e^{-E_0}}{2\pi}\frac{M^{d+2}}{|Y|}\right)^{\frac{1}{d+1}}$ and $H := \lfloor H_0^{\star} \rfloor$. Whenever $\ln H_0^{\star} \ge 4.0$ (so $H \ge 0.98 H_0^{\star}$) and $\ln\!\left(\frac{2 H_0^{\star}}{0.00199 M}\right) \le -2.0$:
+Fix $(d, s, \Delta_{\mathrm{ub}}, C_d)$ from any of the 14 verified Ford (2002) VMVT checkpoints ($d \in \{6,7,8,9\}$) re-derived via $m_{\mathrm{step}} = \max(m_{\mathrm{large}}, P_0^{\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}})$ in \texttt{verify\_zone1\_selfcontained.py}, and let $E_0 \in \{28, 32, 36, 40\}$. Set $H_0^{\star} := \left(\frac{1.998^{d+2} e^{-E_0}}{2\pi}\frac{M^{d+2}}{|Y|}\right)^{\frac{1}{d+1}}$ and $H := \lfloor H_0^{\star} \rfloor$. Whenever $\ln H_0^{\star} \ge 4.0$ (so $H \ge 0.98 H_0^{\star}$) and $\ln\!\left(\frac{2 H_0^{\star}}{0.00199 M}\right) \le -2.0$:
 \[
-  \frac{1}{N_{\mathrm{ref}}}\left|\sum_{v \in I} e(Y/v)\right| \le \frac{2 H_0^{\star}}{0.00199 M} + 2 e^{-E_0} + 2 \exp\!\left(\frac{\log_{\mathrm{inner}}}{2s}\right),
+  \frac{1}{N_{\mathrm{ref}}}\left|\sum_{v \in I} e(Y/v)\right| \le \frac{2 H_0^{\star}}{0.00199 M} + 2.02\, e^{-E_0} + 2 \exp\!\left(\frac{\log_{\mathrm{inner}}}{2s}\right),
 \]
 where $\log_{\mathrm{inner}} := d(\ln(2\pi d) + E_0) + 0.002 + \ln C_d + \Delta_{\mathrm{ub}}\ln H_0^{\star} + \ln A_{\mathrm{wrap}} + \ln B_{\mathrm{mult}}$, with
 \[
-  A_{\mathrm{wrap}} := \frac{2}{0.00199 M} + \frac{(d+1)|Y|}{(1.998 M)^{d+2}}, \qquad
+  A_{\mathrm{wrap}} := \frac{2}{0.00199 M} + 1.005\,\frac{(d+1)|Y|}{(1.998 M)^{d+2}}, \qquad
   B_{\mathrm{mult}} := 1 + \frac{2 e^{-E_0}}{2\pi d(H_0^{\star})^d \cdot 0.98^d}\frac{(2.0021 M)^{d+2}}{(d+1)|Y|}.
 \]
 \end{lemma}
 
 \begin{proof}
-Partition $I$ into blocks of length $H$: if $|I| \le 2H$, the trivial bound $|I| \le 2H$ gives $\frac{|I|}{N_{\mathrm{ref}}} \le \frac{2 H_0^{\star}}{0.00199 M}$. Otherwise, shift averaging over $1 \le h \le H$ incurs at most $2H$ endpoint terms plus $\frac{1}{H}\sum_{v \in I} \left|\sum_{h=1}^H e(Y/(v+h))\right|$. Expanding $F(v+h)$ around $v \ge 1.998M$ to degree $d$ with Taylor coefficients $\alpha_r(v) = (-1)^r Y / v^{r+1}$ yields remainder $2\pi |R_d(h)| \le \frac{2\pi |Y| H^{d+1}}{(1.998M)^{d+2}} \le e^{-E_0}$, so $|e(R_d(h))-1| \le e^{-E_0}$ termwise.
+If $|I| \le 2H$, dividing by $N_{\mathrm{ref}} \ge 0.00199M$ immediately yields $\frac{|I|}{N_{\mathrm{ref}}} \le \frac{2 H_0^{\star}}{0.00199 M}$. Otherwise, shift averaging over $1 \le h \le H$ replaces $\sum_{v \in I} e(Y/v)$ by at most $2H$ endpoint terms plus $\frac{1}{H}\sum_{v \in I} \left|\sum_{h=1}^H e(Y/(v+h))\right|$. Expanding $F(v+h)$ around $v \ge 1.998M$ to degree $d$ with Taylor coefficients $\alpha_r(v) = (-1)^r Y / v^{r+1}$ yields remainder $2\pi |R_d(h)| \le \frac{2\pi |Y| H^{d+1}}{(1.998M)^{d+2}} \le e^{-E_0}$ by definition of $H_0^{\star}$, so $|e(R_d(h))-1| \le e^{-E_0}$ termwise.
 
-Tile $\T^d$ periodically by disjoint coordinate boxes $\mathcal{B}$ of side lengths $\delta_r := \lceil 2\pi d e^{E_0} H^r \rceil^{-1}$ ($1 \le r \le d$), so $\prod_{r=1}^d \delta_r^{-1} \le e^{0.002} (2\pi d e^{E_0})^d H^{d(d+1)/2}$. Any $\boldsymbol{\beta} \in \mathcal{B}(\boldsymbol{\alpha}(v))$ satisfies $2\pi \sum_{r=1}^d |\alpha_r(v)-\beta_r| h^r \le e^{-E_0}$, contributing at most another $H e^{-E_0}$ ($2 e^{-E_0}$ total after dividing by $H$). Applying Jensen/H\"older to the $2s$-th moment over $\boldsymbol{\beta} \in \mathcal{B}(\boldsymbol{\alpha}(v))$ and then Minkowski/H\"older over $v \in I$ leaves the integral $J_s(H) \le C_d H^{2s - d(d+1)/2 + \Delta_{\mathrm{ub}}}$ multiplied by $H^{-2s} \operatorname{vol}(\mathcal{B})^{-1} (M_{\mathrm{mult}}/N_{\mathrm{ref}})$. Since $|\alpha_d'(v)| = (d+1)|Y|/v^{d+2}$ keeps $v \in I$ wrapping around $\R/\Z$ at most $1 + \frac{(d+1)|Y|\cdot 0.002M}{(1.998M)^{d+2}}$ times, and within each wrap at most $1 + \frac{2\delta_d}{\min |\alpha'_d|}$ integers fall inside width $\delta_d$, we have $M_{\mathrm{mult}}/N_{\mathrm{ref}} \le A_{\mathrm{wrap}} B_{\mathrm{mult}}$. Note that $(H_0^{\star})^{d+1}$ cancels $M^{d+2}/|Y|$ inside $B_{\mathrm{mult}} - 1$, leaving $H_0^{\star}$ times constants, matching \texttt{log\_B\_iv} in \texttt{verify\_zone1\_selfcontained.py}.
+Tile $\T^d$ periodically by disjoint coordinate boxes $\mathcal{B}$ of side lengths $\delta_r := \lceil 2\pi d e^{E_0} H^r \rceil^{-1}$ ($1 \le r \le d$), so $\operatorname{vol}(\mathcal{B})^{-1} = \prod_{r=1}^d \delta_r^{-1} \le e^{0.002} (2\pi d e^{E_0})^d H^{d(d+1)/2}$. For any $\boldsymbol{\beta} \in \mathcal{B}(\boldsymbol{\alpha}(v))$, $2\pi \sum_{r=1}^d |\alpha_r(v)-\beta_r| h^r \le e^{-E_0}$ contributes another $H e^{-E_0}$; summing over $v \in I$ gives $2 e^{-E_0}|I|$ before dividing by $N_{\mathrm{ref}}$, and since $|I| \le 1.005 N_{\mathrm{ref}}$, this contributes $\le 2.01 e^{-E_0} < 2.02 e^{-E_0}$. Applying H\"older's inequality over $v \in I$ and averaging $\boldsymbol{\beta} \in \mathcal{B}(\boldsymbol{\alpha}(v))$ leaves the $2s$-th moment bounded by $(N_{\mathrm{ref}}^{-1} \sum_{v \in I} H^{-2s} \operatorname{vol}(\mathcal{B})^{-1} \int_{\mathcal{B}(\boldsymbol{\alpha}(v))} |S(\boldsymbol{\beta})|^{2s} d\boldsymbol{\beta})^{1/(2s)} \le (\frac{M_{\mathrm{mult}}}{N_{\mathrm{ref}}} H^{-2s} \operatorname{vol}(\mathcal{B})^{-1} J_s(H))^{1/(2s)}$, where $M_{\mathrm{mult}}$ is the maximum multiplicity of $\boldsymbol{\beta} \in \T^d$ covered by $\mathcal{B}(\boldsymbol{\alpha}(v))$. Since $|\alpha_d'(v)| = (d+1)|Y|/v^{d+2}$, $\alpha_d(I)$ wraps around $\R/\Z$ at most $1 + |I|\max_I|\alpha'_d| \le 1 + 1.005 N_{\mathrm{ref}} \frac{(d+1)|Y|}{(1.998M)^{d+2}}$ times, and each wrap puts at most $1 + \frac{2\delta_d}{\min_I |\alpha'_d|}$ points $v \in I$ within distance $\delta_d$ of $\beta_d$; dividing by $N_{\mathrm{ref}} \ge 0.00199M$ yields $M_{\mathrm{mult}}/N_{\mathrm{ref}} \le A_{\mathrm{wrap}} B_{\mathrm{mult}}$. Note that in Ford~(2002, Lemma~3.3), each inductive step picks $H \ge P_0$ or absorbs a smaller step via $m_{\mathrm{step}} = \max(m_{\mathrm{large}}, P_0^{\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}})$, yielding $J_s(H) \le C_d H^{2s - d(d+1)/2 + \Delta_{\mathrm{ub}}}$. Canceling $H^{d(d+1)/2 - 2s}$ against $\operatorname{vol}(\mathcal{B})^{-1} H^{-2s}$ and noting $(|I|/N_{\mathrm{ref}})^{1 - 1/(2s)} \le 1.005 < 2$, the prefactor $2\exp(\log_{\mathrm{inner}}/(2s))$ matches \texttt{log\_A\_iv}, \texttt{log\_B\_iv}, and the return bound in \texttt{verify\_zone1\_selfcontained.py}.
 \end{proof}
 
-\section{Certification Across All Five Regimes and All $L \ge 30{,}000$}
+\subsection{Binary-Tree Decoupling and $1.001$-Slice Double Cauchy--Schwarz}
 
-We bound each term in the stopped expansion uniformly for $k^{1+\eta} \le |X| \le k^{\beta_{\mathrm{hi}} + 0.001}$, separating $L \in [30{,}000, 120{,}000]$ (11 continuous boxes) and the analytic asymptotic tail $L \ge 120{,}000$:
+\begin{lemma}[Binary-Tree Rank Decoupling and Non-Negativity Extension]\label{lem:bin_tree_cs}
+Let $\mathcal{P}_{\max} := \{p \text{ prime} : p \le P_{\max}\} \cup \{+\infty\}$ have $R := |\mathcal{P}_{\max}|$ elements ordered increasingly by $\operatorname{rank}: \mathcal{P}_{\max} \xrightarrow{\sim} \{1,\dots,R\}$, and define $r(d) := 2\operatorname{rank}(\pmin(d))$ and $\widetilde{r}(v) := 2\operatorname{rank}(\pmin(v)) + 1$ in $\{1,\dots,2R+1\}$. Let $\mathcal{D} \subset [D, 2D)$ be any finite divisor set with coefficients $|c_d| \le 1$. Then:
 \begin{enumerate}
-  \item \textbf{Low frequencies $k^{1+\eta} \le |X| < k^{1.1}$:} Write $T_0 := |X|/k \in [k^\eta, k^{0.1})$. For any $d \in [1, z]$ ($M = k/d \ge k^{1-\rho}$), $v > 2k/d$ implies $|F'(v)| = |X|/(dv^2) < k^{1.1+\rho}/(4k^2) < \frac{1}{2}$ ($1.1 + 0.3455 < 2$), while in binary-tree Cauchy--Schwarz over $[D, 2D)$, $T_{dd'} = T_0 D |d-d'|/(dd')$ gives $|F'(v)| \in [T_0 h / (36 D M), 2T_0/M] \subset (0, \frac{1}{2})$. Applying Lemma~\ref{lem:vdc1} on free steps ($\le 4010 L k^{-\eta}$) and summing $h \le 2D$ inside Cauchy--Schwarz over $\le L$ levels and $\le L$ ranges bounds $|S|/N_0$ by $\sqrt{864 L}\, \cdot 500 L^3 T_0^{-1/2} < 25{,}000\, L^{3.5} e^{-\eta L / 2} < 10^{-12}$.
-  \item \textbf{Free sum ($d < U = k^{0.02}$):} Applying Lemmas~\ref{lem:vdc1}--\ref{lem:fordA2} per box on $a \in [0.98, 1.00]$ ($\tau_Y \in [1.08, 7.267]$), summing $\sum_{d < U} L/d \le L(0.02L + 1)$ certifies $\mathrm{free\_err} < 10^{-25}$ on every $L$-box.
-  \item \textbf{Composite crossings ($U \le d < U^2 = k^{0.04}$, $|X| \ge k^{1.1}$):} Partition each of the $\le 0.03L$ dyadic ranges into $694$ consecutive $1.001$-slices $[d_0, 1.001 d_0)$ (so $1.998 \le v/M \le 2.0021$, $M = k/d_0$, at most $0.07 L$ binary-tree levels). Paying diagonal terms ($< 0.1 L^4 k^{-0.01}$) trivially and bounding off-diagonal pairs $(d,d')$ via Lemmas~\ref{lem:vdc1}--\ref{lem:fordA2} ($|Y| \in [k^{1.019}/d_0, k^{7.267-u}]$) gives prefactor $0.0023 < 0.003$ times $L^3 e^{w_{\mathrm{comp}}/2}$, so $\mathrm{comp\_err} < 10^{-6}$ on all boxes.
-  \item \textbf{Medium-frequency prime crossings ($k^{1.1} \le |X| < k^2$, $U \le p \le z$):} Again in $1.001$-slices ($\le 0.48 L \cdot 694 \le 335 L$ slices, $\le L$ levels), pay short shifts $h = |p'-p| < d_0 k^{-0.02}$ (including $p=p'$) trivially: there are $\le 0.0012 d_0 \cdot 3 d_0 k^{-0.02}$ pairs per slice, contributing after Cauchy--Schwarz $\le 29 L^3 k^{-0.01} < 10^{-100}$. For $h \ge d_0 k^{-0.02}$, $|Y_{pp'}| \ge \frac{k^{1.08}}{1.0021 d_0} \implies \tau_Y - a \in [0.079, 1.000]$, where Lemma~\ref{lem:weylA1} gives prefactor $0.2315 < 0.5$ times $L^3 e^{w_{\mathrm{med}}/2} < 10^{-80}$.
-  \item \textbf{High-frequency prime crossings ($|X| \ge k^2$, $U \le p \le z$):} Group primes in $[D, 2D)$ into blocks of length $H_1 = \lfloor e^{64} \rfloor$, replacing $\pmin(v) \ge p$ by $\pmin(v) \ge b_0$ inside each block at total replacement cost $\le 2.02 L e^{64 - 0.02L}$. Within each block of $\ell$ primes, $v \in [1.999M, 2.0021M]$ where $M = k/b_0$, diagonal cost sums to $\le 1.01 L^{3/2} e^{-32}$, and off-diagonal pairs have $T_{pp'} \implies \tau_Y \in [2 - 2u_{\mathrm{hi}} - \ln 4 / L_a, \; 7.267 - 2u_{\mathrm{lo}} + 64/L_a]$, where $\sum_{\mathrm{blocks}} \ell \cdot M/N_0 \le 1.0055 L \cdot V_{\mathrm{bin}}(u_{\mathrm{lo}}, u_{\mathrm{hi}})$.
+  \item $\pmin(v) \ge \pmin(d) \iff r(d) < \widetilde{r}(v)$ for all $d, v$, with no equality case left over.
+  \item Splitting $\{1,\dots,2R+1\}$ by a binary tree of $\Lambda := \lceil \log_2(2R+1) \rceil$ levels yields at each level $\ell \in \{1,\dots,\Lambda\}$ sibling pairs $(L_{m,\ell}, R_{m,\ell})$ such that, writing $\mathcal{D}_{m,\ell} := \{d \in \mathcal{D} : r(d) \in L_{m,\ell}\}$ and $\mathcal{V}_{m,\ell} := \{v \in \Z \cap (2k/(2D), 2.002k/D] : \widetilde{r}(v) \in R_{m,\ell}\}$, both $\{\mathcal{D}_{m,\ell}\}_m$ and $\{\mathcal{V}_{m,\ell}\}_m$ are pairwise disjoint families, and
+  \[
+    \sum_{\substack{d \in \mathcal{D},\; dv \in J \\ \pmin(v) \ge \pmin(d)}} c_d\, e\!\left(\frac{X}{dv}\right)
+    = \sum_{\ell=1}^{\Lambda} \sum_m \sum_{\substack{d \in \mathcal{D}_{m,\ell},\; v \in \mathcal{V}_{m,\ell} \\ dv \in J}} c_d\, e\!\left(\frac{X}{dv}\right).
+  \]
+  \item Fix any level $\ell$ and let $\mathcal{I} \subset \Z$ be any integer interval containing $\bigcup_m \mathcal{V}_{m,\ell}$ (e.g.\ $|\mathcal{I}| \le 1.003 M$ on $[D, 2D)$ with $M := k/D$, or $\mathcal{I} = [1.998M, 2.0021M]\cap\Z$ with $|\mathcal{I}| \le 0.00411 M$ inside a $1.001$-slice $\mathcal{D} \subset [d_0, 1.001d_0)$, $M := k/d_0$). Then
+  \begin{equation}\label{eq:btree_cs}
+    \left(\sum_m \left|\sum_{\substack{d \in \mathcal{D}_{m,\ell},\; v \in \mathcal{V}_{m,\ell} \\ dv \in J}} c_d\, e\!\left(\frac{X}{dv}\right)\right|\right)^{\!2}
+    \le |\mathcal{I}| \sum_m \sum_{d, d' \in \mathcal{D}_{m,\ell}} c_d \overline{c_{d'}} \sum_{v \in I_{d,d'}} e\!\left(\frac{X(d'-d)}{dd' v}\right),
+  \end{equation}
+  where $I_{d,d'} := \bigl(\max(2k/d, 2k/d'),\, \min(2.002k/d, 2.002k/d')\bigr] \cap \Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is immediate because $\operatorname{rank}(\pmin(d)) \le \operatorname{rank}(\pmin(v)) \iff 2\operatorname{rank}(\pmin(d)) < 2\operatorname{rank}(\pmin(v)) + 1$. For~(2), any pair $r(d) < \widetilde{r}(v)$ in $\{1,\dots,2R+1\}$ bifurcates at a unique level $\ell$ where $r(d)$ lies in the left child $L_{m,\ell}$ and $\widetilde{r}(v)$ lies in its right sibling $R_{m,\ell}$. Because distinct nodes at depth $\ell$ are disjoint subintervals of $\{1,\dots,2R+1\}$, both $\{\mathcal{D}_{m,\ell}\}_m$ and $\{\mathcal{V}_{m,\ell}\}_m$ are pairwise disjoint. For~(3), applying Cauchy--Schwarz over $m$ and then over $v \in \mathcal{V}_{m,\ell}$ gives
+\[
+  \left(\sum_m |S_{m,\ell}|\right)^2
+  \le \left(\sum_m |\mathcal{V}_{m,\ell}|\right) \sum_m \sum_{v \in \mathcal{V}_{m,\ell}} \left|\sum_{\substack{d \in \mathcal{D}_{m,\ell} \\ dv \in J}} c_d\, e\!\left(\frac{X}{dv}\right)\right|^2.
+\]
+Since $\{\mathcal{V}_{m,\ell}\}_m$ are pairwise disjoint subsets of $\mathcal{I}$, $\sum_m |\mathcal{V}_{m,\ell}| \le |\mathcal{I}|$. Because each squared modulus is non-negative, we drop the sieve condition $v \in \mathcal{V}_{m,\ell}$ by bounding $\mathbf{1}_{v \in \mathcal{V}_{m,\ell}} \le 1$ and summing over all $v \in \Z$; expanding the square in $d, d' \in \mathcal{D}_{m,\ell}$ restricts $v$ to $I_{d,d'}$ and produces~\eqref{eq:btree_cs}. Finally, if $d \in [d_0, 1.001 d_0)$ with $M = k/d_0$, then $2k/d > 2M/1.001 > 1.998M$ and $2.002k/d \le 2.002M < 2.0021M$, so every $I_{d,d'} \subset [1.998M, 2.0021M]$ has $|I_{d,d'}| \le 0.00201M \le 1.005 N_{\mathrm{ref}}$, and $\mathcal{I} = [1.998M, 2.0021M] \cap \Z$ has $|\mathcal{I}| \le 0.0041M + 1 \le 0.00411M$.
+\end{proof}
+
+\section{Complete Regime-by-Regime Proofs and Certification ($L \ge 30{,}000$)}
+
+We now derive explicit upper bounds for every term of~\eqref{eq:stopped_sieve_sum} uniformly over $k^{1+\eta} \le |X| \le k^{\beta_{\mathrm{hi}} + 0.001} < k^{7.267}$ across all five frequency/divisor regimes, separating $L \in [30{,}000, 120{,}000]$ (11 continuous boxes) and the analytic tail $L \ge 120{,}000$.
+
+\subsection{Regime 1: Low Frequencies ($k^{1+\eta} \le |X| < k^{1.1}$, $\eta = 0.0053$)}
+Write $T_0 := |X|/k \in [k^\eta, k^{0.1})$.
+\begin{itemize}
+  \item \textbf{Free sum ($d < U = k^{0.02}$):} For each $d < U$, set $M := k/d \ge k^{0.98}$, $I_d := (2M, 2.002M] \cap \Z$, and $|Y| = |X|/d = T_0 M$. Then $|Y|/M^2 = T_0/M \le k^{0.1 - 0.98} < \frac{1}{2}$, so Lemma~\ref{lem:vdc1}~\eqref{eq:vdc1_norm} gives $\left|\sum_{v \in I_d} e(X/(dv))\right| \le 8.02 \frac{k}{d T_0}$. Summing $\sum_{1 \le d < U} d^{-1} \le 0.02L + 1$ and dividing by $N_0 = 0.002k/L$ (factor $500 L/k$) yields
+  \[
+    \frac{|S_{\mathrm{free}}|}{N_0} \le 500 L \cdot \frac{8.02}{T_0}(0.02 L + 1) \le 85 L^2 e^{-\eta L}.
+  \]
+  \item \textbf{Composite and prime crossings ($U \le d \le z = k^{0.3455}$):} Partition composite crossings ($d \in [U, U^2)$, $\pmin(d) < U$, $\le \lceil 0.02L/\ln 2\rceil \le 0.029L$ dyadic ranges $[D, 2D)$ and $\Lambda \le \lceil\log_2(2U+1)\rceil \le 0.030L$ tree levels) and prime crossings ($p \in [U, z]$, $\le \lceil 0.3255L/\ln 2\rceil \le 0.470L$ dyadic ranges $[D, 2D)$ and $\Lambda \le \lceil\log_2(2z+1)\rceil \le 0.499L$ tree levels). The combined count of pairs $(\text{dyadic range}, \text{tree level})$ is at most $(0.029\cdot 0.030 + 0.470\cdot 0.499) L^2 < 0.236 L^2$.
+
+  Fix one $[D, 2D)$ ($U \le D \le z$, $M = k/D$) and one tree level $\ell$, and apply Lemma~\ref{lem:bin_tree_cs}~\eqref{eq:btree_cs} with $\mathcal{I} = (k/D, 2.002k/D]\cap\Z$, $|\mathcal{I}| \le 1.003M$:
+  \begin{enumerate}
+    \item \emph{Diagonal ($d = d'$):} Each $|I_{d,d}| \le 0.00201 M$ and $\sum_m |\mathcal{D}_{m,\ell}| \le D$, contributing $|\mathcal{I}|\cdot D\cdot 0.00201 M \le 0.00202 k^2/D \le 0.00202 k^2 k^{-0.02}$. After taking the square root, summing $\le 0.236 L^2$ pairs, and dividing by $N_0$, the total diagonal contribution is $\le 0.236 L^2 \cdot 500 L \cdot 0.045 k^{-0.01} \le 5.4 L^3 e^{-0.01 L}$.
+    \item \emph{Off-diagonal ($d \neq d'$):} Non-emptiness of $I_{d,d'}$ requires $\frac{2k}{\min(d,d')} < \frac{2.002k}{\max(d,d')}$, forcing $\max(d,d') \le 1.001 \min(d,d')$ and $h := |d - d'| \in [1, 0.002 D]$. For $F(v) = X(d'-d)/(dd' v)$ on $I_{d,d'}$, we have $|F'(v)| \le \frac{T_0 k \cdot 0.002 D}{D^2 (k/D)^2} = \frac{0.002 T_0 D}{k} \le 0.002 k^{0.1+0.3455-1} < \frac{1}{2}$, and $d d' v^2 \le 4.008004 \frac{\min(d,d')}{\max(d,d')} k^2 < 4.01 k^2$, so $|F'(v)| \ge \frac{T_0 h}{4.01 k}$. By Lemma~\ref{lem:vdc1}~\eqref{eq:vdc1_raw}, $\left|\sum_{v \in I_{d,d'}} e(F(v))\right| \le \frac{8.02 k}{T_0 h}$. Summing over $d \in [D, 2D)$ ($\le D$ values), both signs $d' = d \pm h$ ($\le 2$), and $\sum_{1 \le h \le 0.002 D} h^{-1} \le \ln(0.004 z) + 1 \le 0.35 L$ gives off-diagonal inner sum $\le 5.62 L D k / T_0$. Multiplying by $|\mathcal{I}| \le 1.003 k/D$ cancels $D$ to leave $\le 5.64 L k^2 / T_0$, whose square root is $\le 2.38 L^{1/2} k T_0^{-1/2}$. Summing over $\le 0.236 L^2$ pairs and dividing by $N_0$ gives
+    \[
+      \frac{|S_{\mathrm{low}}|}{N_0} \le 0.236 L^2 \cdot 500 L \cdot 2.38 L^{1/2} T_0^{-1/2} + 5.4 L^3 e^{-0.01 L} + 85 L^2 e^{-\eta L}
+      \le 282\, L^{3.5} e^{-\eta L/2} \le 750\, L^{3.5} e^{-\eta L/2}.
+    \]
+  \end{enumerate}
+\end{itemize}
+Because $750 < 25{,}000$, \texttt{verify\_zone1\_selfcontained.py} uses the $33\times$-conservative envelope $\texttt{lf\_err} = 25{,}000\, L_a^{3.5} e^{-\eta L_a / 2} < 10^{-12}$ across all boxes on $[30{,}000, 120{,}000]$, and certifies both $750$ and $25{,}000$ at $L = 120{,}000$.
+
+\subsection{Regime 2: Free Sum ($d < U = k^{0.02}$, $|X| \ge k^{1.1}$)}
+Here $M = k/d \in (k^{0.98}, k]$ gives $a = \ln M / L = 1 - u \in [0.98, 1.00]$ (partitioned into 4 bins of width $0.005$) and $|Y| = |X|/d$ gives $\tau_Y \in [1.1 - 0.02, 7.267 - 0] = [1.08, 7.267]$ (partitioned into 30 bins). Letting $e^{w_{\mathrm{free}}}$ be the maximum of Lemmas~\ref{lem:vdc1}--\ref{lem:fordA2} over these $(u, \tau_Y)$ boxes on $[L_a, L_b]$, each $d < U$ contributes $\le 0.002 \frac{k}{d} e^{w_{\mathrm{free}}}$. Since $\frac{1}{N_0}\sum_{d < U} 0.002\frac{k}{d} \le L(u_0 L + 1)$, we obtain
+\[
+  \frac{|S_{\mathrm{free}}|}{N_0} \le 1.005\, L(0.02 L + 1) e^{w_{\mathrm{free}}} < 10^{-25} \qquad (\forall\, L\text{-box on } [30{,}000, 120{,}000]),
+\]
+matching line \texttt{free\_err} in \texttt{verify\_zone1\_selfcontained.py}.
+
+\subsection{Regime 3: Composite Crossings ($U \le d < U^2 = k^{0.04}$, $|X| \ge k^{1.1}$)}
+Cover $[U, U^2)$ by $\le \lceil 0.02L/\ln 2\rceil \le 0.03L$ dyadic ranges $[D, 2D)$ and subdivide each range into $694$ geometric $1.001$-slices $[d_0, 1.001 d_0)$ (note $1.001^{694} > 2$). Since $\pmin(d) < U$, Lemma~\ref{lem:bin_tree_cs} requires at most $\Lambda \le 0.07L$ levels. Inside one slice $[d_0, 1.001 d_0)$ and one level ($M = k/d_0$, $u = \ln d_0 / L \in [0.02, 0.04]$, $|\mathcal{I}| \le 0.0042M$, $\sum_m |\mathcal{D}_{m,\ell}| \le 0.00101 d_0$):
+\begin{itemize}
+  \item \textbf{Diagonal ($d = d'$):}~\eqref{eq:btree_cs} contributes at most $\sqrt{0.0042M \cdot 0.00101 d_0 \cdot 0.00201 M} \le 9.24 \times 10^{-5} k \cdot k^{-0.01}$. Multiplying by $694 \cdot 0.03L \cdot 0.07L \cdot 500L/k$ gives $0.068 L^3 e^{-0.01L} < 0.1 L^4 e^{-0.01L}$.
+  \item \textbf{Off-diagonal ($d \neq d'$):} There are $\le (0.00101 d_0)^2$ pairs $(d, d')$. Each has $|Y_{dd'}| = \frac{|X||d'-d|}{dd'} \in \bigl[\frac{k^{1.1}}{1.001^2 d_0^2}, \frac{k^{7.267}\cdot 0.001d_0}{d_0^2}\bigr]$, giving $\tau_Y \in [1.018, 7.267 - u]$. Taking the worst Lemmas~\ref{lem:vdc1}--\ref{lem:fordA2} bound $0.002M e^{w_{\mathrm{comp}}}$ across $8 \times 60$ boxes on $(u, \tau_Y)$ gives square root $\le \sqrt{0.0042\cdot 1.0201\times 10^{-6}\cdot 0.002}\, k e^{w_{\mathrm{comp}}/2} \le 2.93\times 10^{-6} k e^{w_{\mathrm{comp}}/2}$. Multiplying by $694 \cdot 0.03L \cdot 0.07L \cdot 500L/k$ yields $0.00214 L^3 e^{w_{\mathrm{comp}}/2} < 0.003 L^3 e^{w_{\mathrm{comp}}/2}$, matching \texttt{comp\_diag + comp\_off} $< 10^{-6}$.
+\end{itemize}
+
+\subsection{Regime 4: Medium-Frequency Prime Crossings ($k^{1.1} \le |X| < k^2$, $U \le p \le z$)}
+We spell out every step of the medium-frequency prime estimate in complete detail:
+\begin{enumerate}
+  \item \textbf{Slice and binary-tree level counts:} Cover $[U, z] = [k^{0.02}, k^{0.3455}]$ by $\lceil 0.3255 L / \ln 2 \rceil$ dyadic ranges $[D, 2D)$ and each range by $694$ slices $[d_0, 1.001 d_0)$. For all $L \ge 30{,}000$, $(0.3255 L/\ln 2 + 1)\cdot 694 = 325.900L + 694 \le 326 L$ slices total. Since $\pi(z) < z$, Lemma~\ref{lem:bin_tree_cs} uses $\Lambda \le \lceil \log_2(2z+1) \rceil \le 0.4985 L + 2 \le 0.50 L$ levels.
+  \item \textbf{Short shifts ($h := |p' - p| < d_0 k^{-0.02}$, including $p = p'$):} Within a fixed slice $[d_0, 1.001 d_0)$ and tree level $\ell$, there are at most $0.001 d_0 + 1 \le 0.00101 d_0$ primes $p$, and for each $p$ at most $2 d_0 k^{-0.02} + 1 \le 3 d_0 k^{-0.02}$ primes $p'$ with $|p'-p| < d_0 k^{-0.02}$ (since $d_0 \ge k^{0.02}$ forces $d_0 k^{-0.02} \ge 1$). Bounding every inner sum trivially by $|I_{p,p'}| \le 0.00201 M$ inside~\eqref{eq:btree_cs} with $|\mathcal{I}| \le 0.00411 M$ gives
+  \[
+    \mathrm{Short}^2 \le (0.00411 M)(0.00101 d_0 \cdot 3 d_0 k^{-0.02})(0.00201 M)
+    = 2.503 \times 10^{-8} k^2 k^{-0.02} < (1.6 \times 10^{-4})^2 k^2 k^{-0.02}.
+  \]
+  Taking the square root, summing over $\le 326 L$ slices and $\le 0.50 L$ levels, and dividing by $N_0 = 0.002k/L$ yields
+  \[
+    \frac{\mathrm{Short}_{\mathrm{tot}}}{N_0} \le 326 L \cdot 0.50 L \cdot 500 L \cdot 1.6 \times 10^{-4} k^{-0.01} = 13.04\, L^3 k^{-0.01} < 29\, L^3 e^{-0.01 L} < 10^{-100}.
+  \]
+  \item \textbf{Long shifts ($h = |p' - p| \ge d_0 k^{-0.02}$):} Here $|X| \in [k^{1.1}, k^2)$ and $p, p' \in [d_0, 1.001 d_0)$ give
+  \[
+    |Y_{pp'}| = \frac{|X| h}{p p'} \ge \frac{k^{1.1}\cdot d_0 k^{-0.02}}{1.002001\, d_0^2} = \frac{M\, k^{0.08}}{1.002001}, \qquad
+    |Y_{pp'}| \le \frac{k^2 \cdot 0.001 d_0}{d_0^2} = 0.001\, k M.
+  \]
+  Taking $\ln(\cdot)/L$ proves $\tau_Y - a \in \bigl[0.08 - \frac{\ln(1.002001)}{30{,}000},\; 1.000\bigr] \subset [0.079, 1.000]$ strictly. Notice that $p' \neq p$ means the number of pairs $(p, p')$ per slice is $\le (0.00101 d_0)^2$. Applying Lemmas~\ref{lem:vdc1}--\ref{lem:weylA1} (\texttt{allow\_ford=False}) across $79$ $u$-edges $\times 25$ $(\tau_Y - a)$-bins gives $\frac{1}{N_{\mathrm{ref}}}\left|\sum_{v \in I_{p,p'}} e(Y_{pp'}/v)\right| \le e^{w_{\mathrm{med}}}$, so~\eqref{eq:btree_cs} bounds the off-diagonal square root per slice and level by $\sqrt{0.00411 \cdot 0.00101^2 \cdot 0.002}\, k e^{w_{\mathrm{med}}/2} \le 2.90 \times 10^{-6} k e^{w_{\mathrm{med}}/2}$. Multiplying by $326 L$ slices $\times 0.50 L$ levels $\times 500 L/k$ yields $0.2364\, L^3 e^{w_{\mathrm{med}}/2} < 0.5\, L^3 e^{w_{\mathrm{med}}/2} < 10^{-80}$, matching line \texttt{med\_short + med\_off} in \texttt{verify\_zone1\_selfcontained.py}.
 \end{enumerate}
 
-Table~\ref{tab:z1_boxes} records the live 120-digit \texttt{mpmath.iv} certification from \texttt{verify\_zone1\_selfcontained.py} across all 11 continuous boxes covering $L \in [30{,}000, 120{,}000]$ (worst box $\le 2{,}213.2\text{ ppm} < 4{,}477.9\text{ ppm}$).
+\subsection{Regime 5: High-Frequency Prime Crossings ($|X| \ge k^2$, $U \le p \le z$)}
+For $L \in [30{,}000, 120{,}000]$, fix $H_1 := \lfloor e^{64} \rfloor$ (for $L \ge 120{,}000$ we replace $H_1$ by $\lfloor k^{0.008} \rfloor$) and partition $[U, z]$ within each $u$-bin $[k^{u_{\mathrm{lo}}}, k^{u_{\mathrm{hi}}}]$ into blocks $B = [b_0, b_0 + H_1)$ containing $\ell_B \le H_1$ primes.
+\begin{itemize}
+  \item \textbf{Sieve-floor replacement:} Replacing $\pmin(v) \ge p$ by $\pmin(v) \ge b_0$ inside $B$ alters only pairs $(p, v)$ where $p \in [b_0, b_0 + H_1)$, $q_0 := \pmin(v) \in [b_0, p)$, and $v = q_0 w$ with $w \in (2k/(p q_0), 2.002k/(p q_0)]$. For each $(p, q_0)$ there are at most $\frac{0.002k}{p q_0} + 1 \le \frac{0.00201k}{b_0^2}$ integers $w$; summing over $< H_1$ choices of $q_0$ per $p \ge U$ bounds total replaced terms by $H_1 \sum_{p \ge U} \frac{0.00201k}{p(p-H_1)} \le \frac{0.00202 H_1 k}{U}$. Dividing by $N_0 = 0.002k/L$ gives $\le 1.01 L H_1 / U < 2.02 L e^{64 - 0.02L}$ (or $\le 2.02 L e^{-0.012L}$ when $H_1 = \lfloor k^{0.008} \rfloor$).
+  \item \textbf{Within-block Cauchy--Schwarz over $v$:} Put $M := k/b_0$. Since $H_1/b_0 \le e^{64 - 600} < 10^{-232}$, every $p \in B$ satisfies $v \in (2k/p, 2.002k/p] \subset [(2 - 10^{-200})M, 2.002M]$, so $|\mathcal{V}_B| \le 0.002001M$ and $|I_{p,p}| \le 0.002001M$. Squaring over $v$ inside each block $B$ (dropping $\mathbf{1}_{\pmin(v) \ge b_0} \le 1$ by non-negativity) gives $|S_B|^2 \le 0.002001 M \bigl(\ell_B \cdot 0.002001 M + \sum_{p \neq p' \in B} |\sum_{v \in I_{p,p'}} e(Y_{pp'}/v)|\bigr)$.
+  \item \textbf{Diagonal across all blocks:} Summing $\mathrm{Diag}_B / N_0 \le 1.0005 L \sqrt{\ell_B}/b_0$ via Cauchy--Schwarz across all blocks gives
+  \[
+    \sum_B \frac{\sqrt{\ell_B}}{b_0} \le \sqrt{\left(\sum_B \frac{1}{b_0}\right)\!\left(\sum_B \frac{\ell_B}{b_0}\right)}
+    \le \sqrt{\frac{0.3255 L}{H_1} \cdot 2.851} \le 0.9634 \frac{\sqrt{L}}{\sqrt{H_1}},
+  \]
+  using $\sum_B b_0^{-1} \le \frac{1}{H_1}(\int_U^z \frac{dx}{x} + \frac{H_1}{U}) \le \frac{0.3255L}{H_1}$ and $\sum_{U \le p \le z} p^{-1} < 2.851$ from Dusart. Multiplying by $1.0005 L$ gives $\le 0.964 L^{3/2} H_1^{-1/2} < 1.01 L^{3/2} e^{-32}$ (for $H_1 = \lfloor e^{64} \rfloor$), matching \texttt{diag\_iv}.
+  \item \textbf{Off-diagonal across $u$-bins:} For $p \neq p' \in B \subset [k^{u_{\mathrm{lo}}}, k^{u_{\mathrm{hi}}}]$, $1 \le |p'-p| \le H_1$ and $|X| \in [k^2, k^{7.267}]$ yield $\tau_Y \in \bigl[2 - 2 u_{\mathrm{hi}} - \frac{\ln 4}{L_a},\; 7.267 - 2 u_{\mathrm{lo}} + \frac{\ln H_1}{L_a}\bigr]$. Summing $\mathrm{Off}_B / N_0 \le 1.0055 L \frac{\ell_B}{b_0} e^{w_u / 2}$ across blocks in $[u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ turns $\sum_B \ell_B / b_0$ into the exact Dusart harmonic prime sum $V_{\mathrm{bin}}(u_{\mathrm{lo}}, u_{\mathrm{hi}}) := (1+\varepsilon_U)\ln\frac{u_{\mathrm{hi}}}{u_{\mathrm{lo}}} + \frac{2\varepsilon_U}{u_{\mathrm{lo}} L} + e^{-u_0 L}$, matching \texttt{sum\_iv} in \texttt{verify\_zone1\_selfcontained.py}.
+\end{itemize}
+
+Table~\ref{tab:z1_boxes} records the live 120-digit \texttt{mpmath.iv} certification from \texttt{verify\_zone1\_selfcontained.py} across all 11 continuous boxes covering $L \in [30{,}000, 120{,}000]$ (worst box $\le 2{,}214.7\text{ ppm} < 4{,}477.9\text{ ppm}$).
 
 \begin{table}[!htbp]
 \centering
 \small
 \caption{Live 120-digit \texttt{mpmath.iv} certified total error $|S|/N_0$ across all continuous boxes $L \in [30{,}000, 120{,}000]$ (vs.\ $C_{\max} \ge 4{,}477.9\text{ ppm}$).}
 \label{tab:z1_boxes}
-\begin{tabular}{@{}l r l @{\qquad} l r l@{}}
+\begin{tabular}{@{}l r l @{\quad} l r l@{}}
 \toprule
 \textbf{Interval $[L_a, L_b]$} & \textbf{Total $|S|/N_0$ (ppm)} & \textbf{Margin} & \textbf{Interval $[L_a, L_b]$} & \textbf{Total $|S|/N_0$ (ppm)} & \textbf{Margin} \\
 \midrule
-$[30{,}000,\; 30{,}250]$ & $\le 2{,}213.2$ & $>2.0\times$ & $[34{,}500,\; 38{,}000]$ & $\le 375.4$ & $>11\times$ \\
-$[30{,}250,\; 30{,}500]$ & $\le 1{,}943.8$ & $>2.3\times$ & $[38{,}000,\; 44{,}000]$ & $\le 85.9$ & $>52\times$ \\
-$[30{,}500,\; 30{,}800]$ & $\le 1{,}719.3$ & $>2.6\times$ & $[44{,}000,\; 56{,}000]$ & $\le 26.8$ & $>167\times$ \\
-$[30{,}800,\; 31{,}200]$ & $\le 1{,}478.9$ & $>3.0\times$ & $[56{,}000,\; 80{,}000]$ & $\le 13.9$ & $>322\times$ \\
-$[31{,}200,\; 32{,}500]$ & $\le 1{,}456.2$ & $>3.0\times$ & $[80{,}000,\; 120{,}000]$ & $\le 0.6$ & $>7{,}400\times$ \\
-$[32{,}500,\; 34{,}500]$ & $\le 814.8$ & $>5.4\times$ & $\ge 120{,}000$ (Weyl $R_0=8$) & $\le 7.77$ & $>576\times$ \\
+$[30{,}000,\; 30{,}250]$ & $\le 2{,}214.7$ & $>2.0\times$ & $[34{,}500,\; 38{,}000]$ & $\le 375.6$ & $>11\times$ \\
+$[30{,}250,\; 30{,}500]$ & $\le 1{,}945.1$ & $>2.3\times$ & $[38{,}000,\; 44{,}000]$ & $\le 86.0$ & $>52\times$ \\
+$[30{,}500,\; 30{,}800]$ & $\le 1{,}720.6$ & $>2.6\times$ & $[44{,}000,\; 56{,}000]$ & $\le 26.9$ & $>166\times$ \\
+$[30{,}800,\; 31{,}200]$ & $\le 1{,}479.9$ & $>3.0\times$ & $[56{,}000,\; 80{,}000]$ & $\le 14.0$ & $>319\times$ \\
+$[31{,}200,\; 32{,}500]$ & $\le 1{,}457.7$ & $>3.0\times$ & $[80{,}000,\; 120{,}000]$ & $\le 0.6$ & $>7{,}400\times$ \\
+$[32{,}500,\; 34{,}500]$ & $\le 815.2$ & $>5.4\times$ & $\ge 120{,}000$ ($R_0=8$) & $\le 0.001294$ (leg.\ $7.77$) & $>3.4{\times}10^6$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Analytic Tail for ALL $L \ge 120{,}000$:} Taking $R_0 = 8, c = 0.15, t = 0.15/256$, block length $H_1 = \lfloor k^{0.008}\rfloor$, and $w = t L / 2$, all endpoint inequalities of Lemma~\ref{lem:weylA1} hold uniformly: $512 t = 0.30 < a_{\min} = 1 - \rho = 0.6545$, $0.96\cdot 9 - 4c = 8.04 > 6.267$, $9a_{\min} - 4c = 5.2905 > 1$, $10a_{\min} + \rho - 4c = 6.2905 > 6.267$, $0.079 > 4t$, and $0.02 > 2t$. At $L = 120{,}000$ we have $w > 3$, so every term $L^m e^{-cw}$ of
-\[
-  \frac{|S|}{N_0} \le 500\bigl(512 L^2 e^{-4w} + 100 L^3 e^{-2w} + 20 L^2 e^{-0.004L} + 240 L e^{-w}\bigr) + 25{,}000 L^{3.5} e^{-\eta L/2}
-\]
-strictly decreases on $[120{,}000, \infty)$ and peaks at $L = 120{,}000$ with value $\le 7.77\text{ ppm} \ll 4{,}477.9\text{ ppm}$. This contradicts \eqref{eq:Cmax} and completes the proof of Theorem~\ref{thm:zone1_main}. \qed
+\subsection{Analytic Monotonic Tail for ALL $L \ge 120{,}000$}\label{sec:analytic_tail}
+Fix $R_0 = 8$, $c = 0.15$, $t = c/256$, block length $H_1 = \lfloor k^{0.008}\rfloor$, and $w = tL/2$. Since $\rho = 0.3455$, $a \ge a_{\min} = 1 - \rho = 0.6545$. At $j \in \{0, \dots, 8\}$, adjacent Weyl ranges $(s_1)$ and $(s_2)$ overlap smoothly because $2^9 t = 0.30 < a_{\min}$, and every regime's $(\tau_Y, a)$-domain satisfies Lemma~\ref{lem:weylA1} uniformly with exponent $s = 2t$ (Regimes 2--4, $R_0 \le 7$) or $s = t$ (Regime 5, $R_0 = 8$):
+\begin{itemize}
+  \item \textbf{Regimes 2--4 ($j \le 7$, $s = 2t$, $(2^9-2)(2t) = 1020t < 4c = 0.60$):} Regime~2 ($a \ge 0.98$, $\tau_Y \le 7.267$) has $10a - \tau_Y \ge 2.533 > 4c$; Regime~3 ($a \ge 0.96$, $\tau_Y \le 6.267 + a$) has $10a - \tau_Y \ge 9(0.96) - 6.267 = 2.373 > 4c$ (equivalently $0.96\cdot 9 - 4c = 8.04 > 6.267$); Regime~4 ($\tau_Y - a \le 1$) has $10a - \tau_Y \ge 9a_{\min} - 1 = 4.8905 > 4c$; and lower bounds satisfy $\tau_Y - a \ge \min(0.08, 0.038, 0.079) = 0.038 > 4t = 0.002344$.
+  \item \textbf{Regime 5 ($j \le 8$, $s = t$, $H_1 = \lfloor k^{0.008}\rfloor$, $(2^{10}-2)t = 1022t < 4c = 0.60$):} $\tau_Y \le 7.275 - 2u = 5.275 + 2a$ gives $11a - \tau_Y \ge 9a_{\min} - 5.275 = (10a_{\min} + \rho) - 6.275 = 0.6155 > 4c$ (equivalently $10a_{\min} + \rho - 4c = 6.2905 > 6.275$), while $\tau_Y - a \ge 1 - u \ge a_{\min} = 0.6545 > 0.02 > 2t$.
+  \item From Table~\ref{tab:weyl_cj}, $\max_{j \le 8} C_j = C_0 = 42.617469 < 42.62$ and $\sqrt{42.62} < 6.53$.
+\end{itemize}
+Substituting $k^{-2t} = e^{-4w}$, $k^{-t} = e^{-2w}$, $k^{-t/2} = e^{-w}$, $H_1^{-1/2} \le 1.01 e^{-0.004 L}$ and the Regime 1--5 prefactors ($1.005 \cdot 0.0201 \cdot 42.62 < 0.9$; $0.003 \cdot 6.53 + 0.5 \cdot 6.53 = 3.285 < 3.5$; $0.1 L^4 e^{-0.01L} + 29 L^3 e^{-0.01L} + 2.02 L e^{-0.012L} + 1.02 L^{3/2} e^{-0.004L} < 40 L^4 e^{-0.004L}$; $1.0055 \cdot \ln(0.3455/0.02)\cdot 6.53 = 18.73 < 20$; and $282 < 750$) yields, for ALL real $L \ge 120{,}000$,
+\begin{equation}\label{eq:tail_derived}
+  \frac{|S|}{N_0} \le 0.9 L^2 e^{-4w} + 3.5 L^3 e^{-2w} + 40 L^4 e^{-0.004L} + 20 L e^{-w} + 750 L^{3.5} e^{-\eta L / 2}.
+\end{equation}
+Because $w = 35.15625 > 3$, $0.004 L = 480 > 4$, and $\eta L/2 = 318 > 3.5$ at $L = 120{,}000$, every term $L^m e^{-\alpha L}$ in~\eqref{eq:tail_derived} strictly decreases on $[120{,}000, \infty)$ (derivative $L^{m-1} e^{-\alpha L}(m - \alpha L) < 0$), peaking at $L = 120{,}000$ with value $\le 0.001294\text{ ppm}$ (while the legacy ungrouped bound $500(512 L^2 e^{-4w} + 100 L^3 e^{-2w} + 20 L^2 e^{-0.004L} + 240 L e^{-w}) + 25{,}000 L^{3.5} e^{-\eta L/2}$ peaks at $\le 7.77\text{ ppm}$). Both contradict~\eqref{eq:Cmax} ($C_{\max} \ge 4{,}477.9\text{ ppm}$) and complete the proof of Theorem~\ref{thm:zone1_main}. \qed
 
 \part{Formal Definitions and Self-Contained Proofs for Zones 2 and 3}
 

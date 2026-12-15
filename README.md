@@ -1,20 +1,20 @@
-# Erdős Problem #677 — Unconditional Four-Zone $(k, \beta)$ Phase-Plane Bounds & Self-Contained Zone 1 Exclusion (`v1.2`)
+# Erdős Problem #677 — Unconditional Four-Zone $(k, \beta)$ Phase-Plane Bounds & Self-Contained Zone 1 Exclusion (`v1.3`)
 
 **Author:** Ethan Cheung (`@Ethan-prog-netizen`)  
-**Release:** `v1.2` (Global Master V16 + Waves 11–14 + Statement Bridge + Self-Contained Zone 1 Exclusion Proof, December 2026)  
+**Release:** `v1.3` (Global Master V16 + Waves 11–14 + Statement Bridge + Line-by-Line Self-Contained Zone 1 Exclusion Proof, December 2026)  
 **Scope:** Strictly a **verified partial result** — 100% unconditional mathematics only (zero unproved conjectures, zero external axioms).
 
 ## Overview
 
-Erdős Problem #677 asks whether $L_k(m) = \operatorname{lcm}(m+1, \dots, m+k)$ can ever equal $L_k(n)$ for separated blocks $m \ge n + k$. Writing $m = k^\beta$ ($\beta > 1$), Release `v1.2` provides:
+Erdős Problem #677 asks whether $L_k(m) = \operatorname{lcm}(m+1, \dots, m+k)$ can ever equal $L_k(n)$ for separated blocks $m \ge n + k$. Writing $m = k^\beta$ ($\beta > 1$), Release `v1.3` provides:
 
-- **Complete self-contained proof monograph** in `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (sources `.tex` & `.md`), plus the live 120-digit `mpmath.iv` checker `verify_zone1_selfcontained.py`:
-  - **Part I (Theorem 1):** Proves unconditionally from first principles that no separated collision exists for any $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, deriving all exponential-sum bounds in-text and citing only CHJ (2026, Thm. 1.4), Dusart (2010, Thm. 5.2), and Ford (2002, Lemmas 2.1, 3.2, 3.3). Certified peak continuous box error: **$\le 2{,}213.2\text{ ppm} < 4{,}477.9\text{ ppm}$** on $L \in [30{,}000, 120{,}000]$, and **$7.77\text{ ppm} \ll 4{,}477.9\text{ ppm}$** for all $L \ge 120{,}000$ (`56.18s`).
+- **Complete self-contained proof monograph** in `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (sources `.tex` & `.md`), plus the tightened live 120-digit `mpmath.iv` checker `verify_zone1_selfcontained.py`:
+  - **Part I (Theorem 1):** Proves unconditionally from first principles that no separated collision exists for any $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, deriving every exponential-sum bound across all five regimes line by line in-text (stopped Buchstab lemma, Kushnirevich summation by parts, Lemma A1 Weyl differencing with $C_0 = 42.6175 < 42.62$, Lemma A2 Ford periodic tiling with `1.005` wrap and `2.02 e^{-E_0}`, binary-tree rank decoupling, $1.001$-sliced Cauchy–Schwarz, Regime 4 explicit short/long-shift derivation, Regime 5 block diagonal, and analytic monotonic tail) and citing only CHJ (2026, Thm. 1.4), Dusart (2010, Thm. 5.2), and Ford (2002, Lemmas 2.1, 3.2, 3.3). Certified peak continuous box error: **$\le 2{,}214.7\text{ ppm} < 4{,}477.9\text{ ppm}$** on $L \in [30{,}000, 120{,}000]$, derived monotonic tail **$\le 0.001294\text{ ppm}$** (legacy $\le 7.77\text{ ppm} \ll 4{,}477.9\text{ ppm}$) for all $L \ge 120{,}000$.
   - **Part II (Zones 2–3):** Formally defines $H_k^{\mathrm{full}}, H_k^{\mathrm{excess}}, H_k^{\mathrm{rough}}, B_{\mathrm{exact}}(k), D_k = M_k/k, \beta_{\mathrm{on}}(k), \beta_{\mathrm{irr}}(k)$ directly from $L_k(m) = L_k(n)$ and proves the centered $P_3$ Sylvester `18/5` cancellation, $4.65k + 23$ onset envelope, mod-30 / mod-30030 CRT edge floors, $d=2$ cut-equality ceiling ($< 1.15k^2$), and weighted Minkowski $d \ge 3$ bound ($\frac{1}{\sqrt{2}} k^{3/2}$).
 - **231 pure-`Init` Lean `4.14.0` theorems** across 11 modules (`127` with `[]`, `104` with `[propext]`): zero Mathlib, zero external imports, zero `sorry`, zero `native_decide`, zero `Classical.choice`, zero `Quot.sound`, zero warnings under `lean -DwarningAsError=true`.
 - **120-digit `mpmath.iv` Wave 14 anchors** (`12,800` at $\beta_{\mathrm{hi}}$ via decoupled Harman + Enlarged-Window BI; `5,750`/`6,000` at $\beta=6.020$ via BTY26; `[2.85, 3.10]` vdC $d=3$ seam).
 - **Live PARI/GP Frobenius orbit verifiers** (max Weil RH error $< 10^{-30}$) and kernel-checked Rabin `GF(2)[T]` irreducibility proofs for Zone 4 curves $Q_{A,B}^{(k)}$ ($k \in \{7, 8, 9, 10\}$).
-- **C++20 BSGS & finite searches** ($k = 7$ to $n \le 10^6$ independently confirming Julsgaard 2026; $k \in \{11, 12, 13, 14\}$ to $n \le 200{,}000$ and $k = 13$ to $n \le 2{,}000{,}000$ independently confirming our partial-results paper `3d69qb`; plus `quartet_pmp_crusher` BSGS up to $n = 440{,}221{,}312{,}312$).
+- **C++20 BSGS & finite searches** ($k = 7$ to $n \le 10^6$ independently confirming Julsgaard 2026; $k \in \{11, 12, 13, 14\}$ to $n \le 200{,}000$ and $k = 13$ to $n \le 2{,}000{,}000$ independently confirming our partial-results paper `3d69qb`/`p6s2tb`; plus `quartet_pmp_crusher` BSGS up to $n = 440{,}221{,}312{,}312$).
 - **Updated technical overview:** `paper/erdos677_phase_plane_v1.pdf` (with source `.tex`).
 
 ## Explicit Honesty & Verification Boundary

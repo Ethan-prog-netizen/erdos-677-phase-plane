@@ -1,6 +1,6 @@
 # Self-Contained Zone 1 Exclusion Proof ($\ln k \ge 30{,}000$) & Zones 2–3 Formal Structural Reductions
 
-Companion Markdown edition of `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`v1.2`). Verified end-to-end in 120-digit `mpmath.iv` by `verify_zone1_selfcontained.py` (`56.18s`).
+Companion Markdown edition of `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`v1.3`), expanded with complete line-by-line Section 4–5 derivations of all five exponential-sum regimes and verified end-to-end in 120-digit `mpmath.iv` by `verify_zone1_selfcontained.py`.
 
 ---
 
@@ -18,9 +18,9 @@ Companion Markdown edition of `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`
 - Small starts $m \le k^{1+\gamma}$ contradict CHJ Thm 1.4; remaining collisions satisfy $m > k^{1+\gamma}$, $\lambda < 2.8$, $d = m - n > k^{1+\eta}$, $A > 2 H_0 k^{1+\eta}$, and $H_0(A + B_0) \le k^{\beta_{\mathrm{hi}} + 0.001}$.
 - Since $3\rho = 1.0365 > 1$, $\mathcal{R} = \{q \in J : p_{\min}(q) > z\}$ contains **zero triple products**; Dusart gives $P/N_0 \ge 0.999973$ and $C_0/N_0 \le 0.639343$.
 - Fourier window $W(q) = f_0(A/q)f_0(B_0/q) + E(A/q) + E(B_0/q)$ has $\|W\|_1^{\mathrm{non}} \le 49.3470$ and single-exceptional-line ($u \ge 5, v \ge 3 \implies uv \ge 15$) constant $\mathrm{exc} \le 0.085193$, forcing contradiction whenever $|S|/N_0 < C_{\max} = 4{,}477.9\text{ ppm}$.
-- Every regime ($k^{1+\eta} \le |X| < k^{1.1}$ low freq; $d < U$ free; $1.001$-sliced $U \le d < U^2$ composites; $1.001$-sliced $k^{1.1} \le |X| < k^2$ primes with trivial short shifts $h < d_0 k^{-0.02}$; and $H_1 = \lfloor e^{64} \rfloor$ high-freq $|X| \ge k^2$ prime blocks) is bounded in `verify_zone1_selfcontained.py` via Lemmas A1 & A2:
-  - Peak continuous box on $L \in [30{,}000, 120{,}000]$: **$\le 2{,}213.2\text{ ppm} < 4{,}477.9\text{ ppm}$** (all 11 boxes pass).
-  - Monotonic Weyl $R_0 = 8, c = 0.15$ tail for **all $L \ge 120{,}000$**: **$\le 7.77\text{ ppm} \ll 4{,}477.9\text{ ppm}$**.
+- Every regime has a full line-by-line proof in Sections 4–5 (stopped Buchstab lemma; Kushnirevich summation by parts; Lemma A1 Weyl differencing with $C_0 = 42.6175 < 42.62$; tightened Lemma A2 Ford periodic tiling with `1.005` wrap and `2.02 e^{-E_0}`; binary-tree rank decoupling $2r(d) < 2r(v)+1$; $1.001$-sliced Cauchy–Schwarz; Regime 1 $\le 282 L^{3.5} e^{-\eta L/2} < 750 L^{3.5} e^{-\eta L/2}$; Regime 4 spotlight with $\le 326L$ slices, $\le 0.50L$ levels, $\le 13.04 L^3 k^{-0.01} < 29$, $\tau_Y - a \in [0.079, 1.000]$, and $\le 0.2364 L^3 e^{w/2} < 0.5$; and $H_1 = \lfloor e^{64} \rfloor$ Regime 5 blocks with Cauchy–Schwarz-over-blocks diagonal):
+  - Peak continuous box on $L \in [30{,}000, 120{,}000]$: **$\le 2{,}214.7\text{ ppm} < 4{,}477.9\text{ ppm}$** (all 11 boxes pass).
+  - Monotonic Weyl $R_0 = 8, c = 0.15$ tail for **all $L \ge 120{,}000$**: derived tail **$\le 0.001294\text{ ppm}$** (legacy ungrouped $\le 7.77\text{ ppm} \ll 4{,}477.9\text{ ppm}$).
 
 ---
 

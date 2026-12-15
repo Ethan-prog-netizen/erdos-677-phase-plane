@@ -29,6 +29,8 @@ LN_1998_IV = mp.iv.log(Q("1.998"))
 LN_000199_IV = mp.iv.log(Q("0.00199"))
 LN_000201_IV = mp.iv.log(Q("0.00201"))
 LN_098_IV = mp.iv.log(Q("0.98"))
+LN_1005_IV = mp.iv.log(Q("1.005"))
+LN_202_IV = mp.iv.log(Q("2.02"))
 TINY_TAIL_IV = Q([0, mp.mpf("1e-135")])
 
 # Theorem 1 self-contained threshold & parameters:
@@ -295,7 +297,7 @@ def verify_boxes_L_30000_to_120000(C_max_iv, ford_params):
                         continue
                     tA1 = math.log(2.0) + (-a_lo * Lb if -a_lo > 0 else -a_lo * La) - math.log(0.00199)
                     sA2 = ty_hi - (dd + 2) * a_lo
-                    tA2 = (sA2 * Lb if sA2 > 0 else sA2 * La) + math.log(dd + 1) - (dd + 2) * ln1998
+                    tA2 = (sA2 * Lb if sA2 > 0 else sA2 * La) + math.log(dd + 1) - (dd + 2) * ln1998 + math.log(1.005)
                     cB2 = (
                         math.log(2.0) - E0_i - math.log(2 * math.pi * dd) - dd * cH - dd * math.log(0.98)
                         + (dd + 2) * ln2002 - math.log(dd + 1)
@@ -306,7 +308,7 @@ def verify_boxes_L_30000_to_120000(C_max_iv, ford_params):
                         + 0.002 + lCf + Df * logHb
                         + max(tA1, tA2) + 0.7 + max(0.0, tB2) + 0.7
                     )
-                    b = max(math.log(2.0) + in_est / (2 * s), hn_hi, math.log(2.0) - E0_i) + 0.3
+                    b = max(math.log(2.0) + in_est / (2 * s), hn_hi, math.log(2.02) - E0_i) + 0.3
                     if b < best_f:
                         best_f = b
                         best_kind = ("ford", (idx_fp, E0_i))
@@ -340,12 +342,12 @@ def verify_boxes_L_30000_to_120000(C_max_iv, ford_params):
             assert hn_iv.b <= -2.0
             log_A_iv = iv_logsumexp(
                 LN_2_IV - a_iv * L_iv - LN_000199_IV,
-                (tauY_iv - Q(dd + 2) * a_iv) * L_iv + (ln_dp1 - Q(dd + 2) * LN_1998_IV),
+                (tauY_iv - Q(dd + 2) * a_iv) * L_iv + (ln_dp1 - Q(dd + 2) * LN_1998_IV + LN_1005_IV),
             )
             cB2_iv = LN_2_IV - E0 - ln_2pid - dQ * cH_iv - dQ * LN_098_IV + Q(dd + 2) * LN_20021_IV - ln_dp1
             log_B_iv = iv_logsumexp(ZERO_IV, sh_iv * L_iv + cB2_iv)
             log_inner = dQ * (ln_2pid + E0) + Q("0.002") + lnC_iv + Delta_ub * logH_iv + log_A_iv + log_B_iv
-            return iv_logsumexp(iv_logsumexp(LN_2_IV + log_inner / Q(2 * s), hn_iv), LN_2_IV - E0)
+            return iv_logsumexp(iv_logsumexp(LN_2_IV + log_inner / Q(2 * s), hn_iv), LN_202_IV - E0)
 
     # (2)+(3)+(4)+(5) Verify ALL four error families inside every [La, Lb] box covering [30000, 120000]:
     u_edges = [0.02 + i * 0.005 for i in range(56)] + [0.30 + i * 0.002 for i in range(22)] + [0.344, 0.345, 0.3455]
@@ -430,9 +432,10 @@ def verify_boxes_L_30000_to_120000(C_max_iv, ford_params):
         print(f"  [box L in [{La:5d},{Lb:6d}]] total |S|/N_0 <= {ppm:7.1f} ppm < {float(C_max_iv.a)*1e6:.1f} ppm [PASS]")
 
     print(f"[3/4 PASS] ALL continuous boxes on L in [{L_0}, 120000] certified strictly (max <= {global_max_ppm:.1f} ppm < {float(C_max_iv.a)*1e6:.1f} ppm).")
+    return WEYL_C[:9]
 
 
-def verify_tail_L_ge_120000(C_max_iv):
+def verify_tail_L_ge_120000(C_max_iv, weyl_c=None):
     """
     Analytic Weyl R_0=8 monotonic tail for ALL real L >= 120,000 using rho = 0.3455,
     H_1 = floor(k^{0.008}), r = 8, c = 0.15, t = 0.15/256, w = t*L/2:
@@ -441,9 +444,24 @@ def verify_tail_L_ge_120000(C_max_iv):
           0.96*9 - 4*c = 8.04 > 6.267  and  a_min*9 - 4*c = 5.2905 > 1.
       - Prime crossing check (R_0=8, s=t):
           10*a_min + rho - 4*c = 6.2905 > 6.267,  0.079 > 4t,  0.02 > 2t.
-      - Decreasing sum eq.(27) multiplied by 500 (= k/L -> N_0 = 0.002*k/L units):
-          peak at L = 120,000 is ~8 ppm << C_max.
+      - Weyl base check for j <= 8: max_{j<=8} C_j = C_0 < 42.62, sqrt(42.62) < 6.53.
+      - Derived N_0-normalized tail (0.9 L^2 e^{-4w} + 3.5 L^3 e^{-2w} + 40 L^4 e^{-0.004L}
+        + 20 L e^{-w} + 750 L^{3.5} e^{-eta L/2}) and legacy hf_tail both << C_max.
     """
+    if weyl_c is None:
+        weyl_c = []
+        for j in range(9):
+            fac = math.factorial(j + 2)
+            F = Q(20) * (Q("1.003") ** (Q(j + 3) / TWO_IV)) * (mp.iv.sqrt(Q(fac)) + (Q(3) ** j) / mp.iv.sqrt(Q(fac)))
+            for _ in range(j):
+                F = mp.iv.sqrt(Q(8) + FOUR_IV * F)
+            weyl_c.append(mp.iv.log(F))
+
+    C_vals = [mp.iv.exp(c) for c in weyl_c[:9]]
+    assert all(C_vals[j].b <= C_vals[0].a for j in range(1, 9))
+    assert C_vals[0].b < Q("42.62").a
+    assert mp.iv.sqrt(Q("42.62")).b < Q("6.53").a
+
     a_min = ONE_IV - RHO
     c_iv = Q("0.15")
     t_iv = c_iv / Q(256)
@@ -455,7 +473,17 @@ def verify_tail_L_ge_120000(C_max_iv):
 
     L120 = Q(120000)
     w_iv = t_iv * L120 / TWO_IV
-    assert w_iv.a > Q(3).b  # > 3 => all L^m * exp(-w) decrease strictly on [120000, inf)
+    assert w_iv.a > Q(3).b  # > 3 => all L^m * exp(-w) (m<=3) decrease strictly on [120000, inf)
+    assert (Q("0.004") * L120).a > Q(4).b  # > 4 => L^4 * exp(-0.004 L) decreases strictly on [120000, inf)
+    assert (ETA * L120 / TWO_IV).a > Q("3.5").b  # > 3.5 => L^{3.5} * exp(-eta L/2) decreases strictly
+
+    tail_derived = (
+        Q("0.9") * L120 * L120 * mp.iv.exp(-FOUR_IV * w_iv)
+        + Q("3.5") * (L120 ** 3) * mp.iv.exp(-TWO_IV * w_iv)
+        + Q(40) * (L120 ** 4) * mp.iv.exp(-Q("0.004") * L120)
+        + Q(20) * L120 * mp.iv.exp(-w_iv)
+        + Q(750) * (L120 ** Q("3.5")) * mp.iv.exp(-ETA * L120 / TWO_IV)
+    )
     lf_120 = Q(25000) * (L120 ** Q("3.5")) * mp.iv.exp(-ETA * L120 / TWO_IV)
     hf_tail = Q(500) * (
         Q(512) * L120 * L120 * mp.iv.exp(-FOUR_IV * w_iv)
@@ -463,8 +491,14 @@ def verify_tail_L_ge_120000(C_max_iv):
         + Q(20) * L120 * L120 * mp.iv.exp(-Q("0.004") * L120)
         + Q(240) * L120 * mp.iv.exp(-w_iv)
     ) + lf_120
+    assert tail_derived.b < C_max_iv.a
     assert hf_tail.b < C_max_iv.a and hf_tail.b < Q("2e-5").a
-    print(f"[4/4 PASS] Analytic Weyl R_0=8 monotonic tail for ALL L >= 120,000: <= {float(hf_tail.b)*1e6:.2f} ppm << {float(C_max_iv.a)*1e6:.1f} ppm.")
+    print(
+        f"[4/4 PASS] Analytic Weyl R_0=8 monotonic tail for ALL L >= 120,000 "
+        f"(C_0={float(C_vals[0].b):.4f} < 42.62, sqrt(42.62) < 6.53): "
+        f"derived <= {float(tail_derived.b)*1e6:.6f} ppm, "
+        f"legacy <= {float(hf_tail.b)*1e6:.2f} ppm << {float(C_max_iv.a)*1e6:.1f} ppm."
+    )
 
 
 def main():
@@ -475,8 +509,8 @@ def main():
     print("========================================================================")
     C_max_iv = step1_small_starts_primes_and_occupancy()
     ford_params = derive_ford_checkpoints_120d()
-    verify_boxes_L_30000_to_120000(C_max_iv, ford_params)
-    verify_tail_L_ge_120000(C_max_iv)
+    weyl_c = verify_boxes_L_30000_to_120000(C_max_iv, ford_params)
+    verify_tail_L_ge_120000(C_max_iv, weyl_c)
     print(f"=== ALL SELF-CONTAINED ZONE 1 CHECKS PASSED IN {time.time() - t0:.2f}s ===")
 
 
