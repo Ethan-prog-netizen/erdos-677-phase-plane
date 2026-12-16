@@ -1,6 +1,6 @@
 # Self-Contained Zone 1 Exclusion Proof ($\ln k \ge 30{,}000$) & Zones 2–3 Formal Structural Reductions
 
-Companion Markdown edition of `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`v1.3`), expanded with complete line-by-line Section 4–5 derivations of all five exponential-sum regimes and verified end-to-end in 120-digit `mpmath.iv` by `verify_zone1_selfcontained.py`.
+Companion Markdown edition of `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`v1.4`), expanded with complete line-by-line Section 4–5 derivations of all five exponential-sum regimes and verified end-to-end in 120-digit `mpmath.iv` by `verify_zone1_selfcontained.py`.
 
 ---
 
@@ -40,3 +40,13 @@ Companion Markdown edition of `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`
 
 - **Lean 4.14.0 (`231` pure-`Init` theorems):** Formalizes `blockLcm_eq_listLcm`, $k=1,2$ exclusions (`erdos677_k1`, `erdos677_k2`), arithmetic/algebraic bounds (`exact_integer_markov_general`, `crt_prime_step_lower`, `mod30_all_27000_triples_cert`, `weighted_minkowski_d3_sos`), and discrete witness/LLL/Galois-Rabin certificates. Analytic Zone 1 bounds and Zones 2–4 curve/collision exclusions above $k=1,2$ rest on the self-contained proofs above plus 120-digit `mpmath.iv`, C++20, and PARI/GP verifiers.
 - **Overlapping finite search attribution:** Finite searches ($k=7$ to $n \le 10^6$; $k=11\text{–}14$ to $n \le 200{,}000$) independently confirm ranges previously closed by Julsgaard (2026) and `ep677`/`3d69qb`.
+
+
+---
+
+
+## Release `v1.4` Updates (Responding Directly to EPAD Review `q9mw3a`)
+- **Fixed Lemma 4.1 & Lemma 4.2 typos:** Corrected the two Abel-summation typos in Lemma 4.1 (`e(F(v_K))`, `g(v_K-1)e(F(v_K)) - g(v_1)e(F(v_1))`) and replaced the `Lambda_min >= 1/4` overstatement in Lemma 4.2 with the exact 1-line trivial bound `|I'| <= 2|I'| sqrt(Lambda_min) <= 2|I'| Lambda_max / sqrt(Lambda_min)`.
+- **Written Proof of the `m_step` Absorption Lemma (`Proposition 4.4`):** Explicitly quotes Ford (2002, Lemmas 2.1, 3.2, 3.3) and proves `m_step = max(m_large, P_0^(Delta_prev - Delta_next))` unconditionally for all `H >= 1`.
+- **All 14 Ford (2002) Checkpoints & Recursion Schedules (`Table 2`):** Prints all 48 recursion steps `(r, j, omega)` across `d in {6,7,8,9}` and all 14 checkpoints with exact `(phi_1, ln P_0, ln m_large, ln m_small, Delta_ub, ln C_d)`.
+- **Per-Box Chosen-Lemma Summary (`Table 3`):** Reports exact Weyl (`j=0..8`) vs. Ford sub-box counts and the bottleneck lemma + `(u, tau_Y)` cell for all 11 boxes on `[30,000, 120,000]`, noting explicitly that both `[80,000, 120,000]` (9,600/9,600 Weyl, 0 Ford) and the entire analytic tail `ln k >= 120,000` (§5.6) use **only Lemma A1 and zero Ford input**.

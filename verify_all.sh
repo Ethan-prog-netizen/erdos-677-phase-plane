@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Erdős Problem #677 — Release v1.3 Master Verification Suite
+# Erdős Problem #677 — Release v1.4 Master Verification Suite
 # Author: Ethan Cheung (@Ethan-prog-netizen)
 # Policy: 100% unconditional mathematics only; pure-Init Lean 4.14.0; strictly relative paths.
 set -euo pipefail
@@ -14,7 +14,7 @@ fi
 T_START=$(date +%s)
 
 echo "========================================================================"
-echo "  ERDŐS PROBLEM #677 — RELEASE v1.3 MASTER VERIFICATION SUITE"
+echo "  ERDŐS PROBLEM #677 — RELEASE v1.4 MASTER VERIFICATION SUITE"
 echo "  Author: Ethan Cheung (@Ethan-prog-netizen)"
 echo "  Scope : Statement Bridge (7) + V16 (117) + Wave 11 (43) + Wave 12 (31) + Wave 14 (33)"
 echo "          = 231 pure-Init Lean 4.14.0 theorems + Self-Contained Zone 1 120d Proof"
@@ -70,6 +70,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 verify_zone1_selfcontained.py
 T_END=$(date +%s)
 echo ""
 echo "========================================================================"
-echo "  ALL RELEASE v1.3 GATES PASSED (7/7 gates, 231/231 Lean 4.14.0 theorems)"
+echo "  ALL RELEASE v1.4 GATES PASSED (7/7 gates, 231/231 Lean 4.14.0 theorems)"
 echo "  Elapsed: $((T_END - T_START))s"
 echo "========================================================================"

@@ -1,12 +1,19 @@
-# Erdős Problem #677 — Unconditional Four-Zone $(k, \beta)$ Phase-Plane Bounds & Self-Contained Zone 1 Exclusion (`v1.3`)
+# Erdős Problem #677 — Unconditional Four-Zone $(k, \beta)$ Phase-Plane Bounds & Self-Contained Zone 1 Exclusion (`v1.4`)
 
 **Author:** Ethan Cheung (`@Ethan-prog-netizen`)  
-**Release:** `v1.3` (Global Master V16 + Waves 11–14 + Statement Bridge + Line-by-Line Self-Contained Zone 1 Exclusion Proof, December 2026)  
+**Release:** `v1.4` (Global Master V16 + Waves 11–14 + Statement Bridge + Line-by-Line Self-Contained Zone 1 Exclusion Proof, December 2026)  
 **Scope:** Strictly a **verified partial result** — 100% unconditional mathematics only (zero unproved conjectures, zero external axioms).
+
+
+## Release `v1.4` Updates (Responding Directly to EPAD Review `q9mw3a`)
+- **Fixed Lemma 4.1 & Lemma 4.2 typos:** Corrected the two Abel-summation typos in Lemma 4.1 (`e(F(v_K))`, `g(v_K-1)e(F(v_K)) - g(v_1)e(F(v_1))`) and replaced the `Lambda_min >= 1/4` overstatement in Lemma 4.2 with the exact 1-line trivial bound `|I'| <= 2|I'| sqrt(Lambda_min) <= 2|I'| Lambda_max / sqrt(Lambda_min)`.
+- **Written Proof of the `m_step` Absorption Lemma (`Proposition 4.4`):** Explicitly quotes Ford (2002, Lemmas 2.1, 3.2, 3.3) and proves `m_step = max(m_large, P_0^(Delta_prev - Delta_next))` unconditionally for all `H >= 1`.
+- **All 14 Ford (2002) Checkpoints & Recursion Schedules (`Table 2`):** Prints all 48 recursion steps `(r, j, omega)` across `d in {6,7,8,9}` and all 14 checkpoints with exact `(phi_1, ln P_0, ln m_large, ln m_small, Delta_ub, ln C_d)`.
+- **Per-Box Chosen-Lemma Summary (`Table 3`):** Reports exact Weyl (`j=0..8`) vs. Ford sub-box counts and the bottleneck lemma + `(u, tau_Y)` cell for all 11 boxes on `[30,000, 120,000]`, noting explicitly that both `[80,000, 120,000]` (9,600/9,600 Weyl, 0 Ford) and the entire analytic tail `ln k >= 120,000` (§5.6) use **only Lemma A1 and zero Ford input**.
 
 ## Overview
 
-Erdős Problem #677 asks whether $L_k(m) = \operatorname{lcm}(m+1, \dots, m+k)$ can ever equal $L_k(n)$ for separated blocks $m \ge n + k$. Writing $m = k^\beta$ ($\beta > 1$), Release `v1.3` provides:
+Erdős Problem #677 asks whether $L_k(m) = \operatorname{lcm}(m+1, \dots, m+k)$ can ever equal $L_k(n)$ for separated blocks $m \ge n + k$. Writing $m = k^\beta$ ($\beta > 1$), Release `v1.4` provides:
 
 - **Complete self-contained proof monograph** in `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (sources `.tex` & `.md`), plus the tightened live 120-digit `mpmath.iv` checker `verify_zone1_selfcontained.py`:
   - **Part I (Theorem 1):** Proves unconditionally from first principles that no separated collision exists for any $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, deriving every exponential-sum bound across all five regimes line by line in-text (stopped Buchstab lemma, Kushnirevich summation by parts, Lemma A1 Weyl differencing with $C_0 = 42.6175 < 42.62$, Lemma A2 Ford periodic tiling with `1.005` wrap and `2.02 e^{-E_0}`, binary-tree rank decoupling, $1.001$-sliced Cauchy–Schwarz, Regime 4 explicit short/long-shift derivation, Regime 5 block diagonal, and analytic monotonic tail) and citing only CHJ (2026, Thm. 1.4), Dusart (2010, Thm. 5.2), and Ford (2002, Lemmas 2.1, 3.2, 3.3). Certified peak continuous box error: **$\le 2{,}214.7\text{ ppm} < 4{,}477.9\text{ ppm}$** on $L \in [30{,}000, 120{,}000]$, derived monotonic tail **$\le 0.001294\text{ ppm}$** (legacy $\le 7.77\text{ ppm} \ll 4{,}477.9\text{ ppm}$) for all $L \ge 120{,}000$.

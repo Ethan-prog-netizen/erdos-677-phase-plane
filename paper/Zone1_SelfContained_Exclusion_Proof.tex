@@ -32,13 +32,13 @@
 \title{\textbf{Self-Contained Zone~1 Exclusion Proof ($\ln k \ge 30{,}000$) and\\
 Zones~2--3 Formal Structural Reductions for Erd\H{o}s Problem~\#677}}
 \author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
-\date{December 2026 \quad (Phase Plane Release \texttt{v1.3} Standalone Proof Supplement)}
+\date{December 2026 \quad (Phase Plane Release \texttt{v1.4} Standalone Proof Supplement)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This standalone monograph supplies complete, self-contained mathematical statements, definitions, and line-by-line proofs for the analytical and combinatorial mechanisms underlying the $(k,\beta)$ phase plane for Erd\H{o}s Problem~\#677 ($L_k(m) = L_k(n)$, $m \ge n + k$, $m = k^\beta$). \textbf{Part~I} proves Theorem~\ref{thm:zone1_main} from first principles: for all $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, no separated collision exists. Every exponential-sum bound over prime powers and rough numbers across all five frequency/divisor regimes is derived completely line by line in-text (including the stopped Buchstab sieve lemma, Kushnirevich summation by parts, Lemma~A1 Weyl differencing with $C_0 < 42.62$, Lemma~A2 Ford periodic tiling, binary-tree decoupling, and $1.001$-sliced Cauchy--Schwarz), citing only three published external theorems—Cully-Hugill--Johnston~(2026, Thm.~1.4), Dusart~(2010, Thm.~5.2), and Ford~(2002, Lemmas~2.1, 3.2, 3.3)—and verified end-to-end across all continuous parameter boxes by the accompanying 120-digit \texttt{mpmath.iv} script \texttt{verify\_zone1\_selfcontained.py}. \textbf{Part~II} connects $L_k(m)=L_k(n)$ directly to the bipartite collision graphs $H_k^{\mathrm{full}}$, $H_k^{\mathrm{excess}}$, $H_k^{\mathrm{rough}}$ and thresholds $\beta_{\mathrm{on}}(k)$, $\beta_{\mathrm{irr}}(k)$ used in Zones~2 and~3, giving self-contained proofs of the $18/5$ centered $P_3$ Sylvester narrowing, the mod-$30$ and zero-table mod-$30030$ CRT edge floors, the $d=2$ cut-equality ceiling ($<1.15k^2$), and the weighted Minkowski $d\ge 3$ bound ($\le \frac{1}{\sqrt{2}}k^{3/2}$). \textbf{Section~\ref{sec:honesty}} states the exact verification boundary between kernel-checked Lean~4.14.0 certificates, 120-digit interval arithmetic, PARI/GP scripts, and overlapping finite searches.
+This standalone monograph supplies complete, self-contained mathematical statements, definitions, and line-by-line proofs for the analytical and combinatorial mechanisms underlying the $(k,\beta)$ phase plane for Erd\H{o}s Problem~\#677 ($L_k(m) = L_k(n)$, $m \ge n + k$, $m = k^\beta$). \textbf{Part~I} proves Theorem~\ref{thm:zone1_main} from first principles: for all $\ln k \ge 30{,}000$ and $m \le k^{4 + 4\sqrt{6}/3}$, no separated collision exists. Every exponential-sum bound over prime powers and rough numbers across all five frequency/divisor regimes is derived completely line by line in-text (including the stopped Buchstab sieve lemma, Kushnirevich summation by parts, Lemma~A1 Weyl differencing with $C_0 < 42.62$, Lemma~A2 Ford periodic tiling, Proposition~\ref{prop:mstep} proving the unconditional $m_{\mathrm{step}}$ absorption step from Ford~(2002, Lemmas~2.1, 3.2, 3.3) together with all $14$ Ford checkpoints and their complete recursion schedules, binary-tree decoupling, $1.001$-sliced Cauchy--Schwarz, and the per-box chosen-lemma summary across all $11$ boxes on $[30{,}000, 120{,}000]$; note that both $[80{,}000, 120{,}000]$ and the entire analytic tail $\ln k \ge 120{,}000$ use only Lemma~A1 and zero Ford input), citing only three published external theorems---Cully-Hugill--Johnston~(2026, Thm.~1.4), Dusart~(2010, Thm.~5.2), and Ford~(2002, Lemmas~2.1, 3.2, 3.3)---and verified end-to-end across all continuous parameter boxes by the accompanying 120-digit \texttt{mpmath.iv} script \texttt{verify\_zone1\_selfcontained.py}. \textbf{Part~II} connects $L_k(m)=L_k(n)$ directly to the bipartite collision graphs $H_k^{\mathrm{full}}$, $H_k^{\mathrm{excess}}$, $H_k^{\mathrm{rough}}$ and thresholds $\beta_{\mathrm{on}}(k)$, $\beta_{\mathrm{irr}}(k)$ used in Zones~2 and~3, giving self-contained proofs of the $18/5$ centered $P_3$ Sylvester narrowing, the mod-$30$ and zero-table mod-$30030$ CRT edge floors, the $d=2$ cut-equality ceiling ($<1.15k^2$), and the weighted Minkowski $d\ge 3$ bound ($\le \frac{1}{\sqrt{2}}k^{3/2}$). \textbf{Section~\ref{sec:honesty}} states the exact verification boundary between kernel-checked Lean~4.14.0 certificates, 120-digit interval arithmetic, PARI/GP scripts, and overlapping finite searches.
 \end{abstract}
 
 \tableofcontents
@@ -224,10 +224,10 @@ In particular, for $F(v) = Y/v$ on $I \subset [1.998M, 2.0021M]$ with $0 < |Y| <
 If $K \le 1$, the bound~\eqref{eq:vdc1_raw} is immediate since $2/m_1 > 4 > 1$. For $K \ge 2$, write $\theta_v := F(v+1) - F(v) = \int_0^1 F'(v+u)\,du$ ($v_1 \le v \le v_K - 1$). Because $F'$ is monotonic and $m_1 \le |F'| \le M_1 < \frac{1}{2}$, all differences $\theta_v$ share the same sign, vary monotonically in $v$, and satisfy $m_1 \le |\theta_v| \le M_1 < \frac{1}{2}$. Setting $g(v) := (e(\theta_v) - 1)^{-1} = -\frac{1}{2} - \frac{i}{2}\cot(\pi \theta_v)$ gives
 \begin{align*}
   \sum_{v=v_1}^{v_K} e(F(v))
-  &= e(F(v_1)) + \sum_{v=v_1}^{v_K-1} g(v)\bigl(e(F(v+1)) - e(F(v))\bigr) \\
-  &= e(F(v_1)) + g(v_{K-1})e(F(v_K)) - g(v_1)e(F(v_1+1)) - \sum_{v=v_1}^{v_K-2} \bigl(g(v+1)-g(v)\bigr)e(F(v+1)).
+  &= e(F(v_K)) + \sum_{v=v_1}^{v_K-1} g(v)\bigl(e(F(v+1)) - e(F(v))\bigr) \\
+  &= e(F(v_K)) + g(v_K-1)e(F(v_K)) - g(v_1)e(F(v_1)) - \sum_{v=v_1}^{v_K-2} \bigl(g(v+1)-g(v)\bigr)e(F(v+1)).
 \end{align*}
-Since $|\sin(\pi \theta)| \ge 2|\theta|$ for $|\theta| \le \frac{1}{2}$, we have $|g(v)| = (2|\sin(\pi\theta_v)|)^{-1} \le (4 m_1)^{-1}$. Moreover $\operatorname{Re} g(v) = -\frac{1}{2}$ is constant and $\operatorname{Im} g(v) = -\frac{1}{2}\cot(\pi \theta_v)$ is monotonic of constant sign on $|\theta_v| \in [m_1, \frac{1}{2})$, so the variation telescopes without cancellation: $\sum_{v=v_1}^{v_K-2} |g(v+1)-g(v)| = |g(v_{K-1}) - g(v_1)| \le \frac{1}{2}\max_v |\cot(\pi \theta_v)| \le (4 m_1)^{-1}$. Thus
+Since $|\sin(\pi \theta)| \ge 2|\theta|$ for $|\theta| \le \frac{1}{2}$, we have $|g(v)| = (2|\sin(\pi\theta_v)|)^{-1} \le (4 m_1)^{-1}$. Moreover $\operatorname{Re} g(v) = -\frac{1}{2}$ is constant and $\operatorname{Im} g(v) = -\frac{1}{2}\cot(\pi \theta_v)$ is monotonic of constant sign on $|\theta_v| \in [m_1, \frac{1}{2})$, so the variation telescopes without cancellation: $\sum_{v=v_1}^{v_K-2} |g(v+1)-g(v)| = |g(v_K-1) - g(v_1)| \le \frac{1}{2}\max_v |\cot(\pi \theta_v)| \le (4 m_1)^{-1}$. Thus
 \[
   \left|\sum_{v \in I} e(F(v))\right| \le 1 + \frac{1}{4m_1} + \frac{1}{4m_1} + \frac{1}{4m_1} = 1 + \frac{3}{4m_1} < \frac{1}{2m_1} + \frac{3}{4m_1} < \frac{2}{m_1},
 \]
@@ -266,7 +266,7 @@ At the $j$-th difference, $F(v) := \Delta_{h_1,\dots,h_j}(Y/v)$ has $F''(v) = \i
   \Lambda_{\max} := (j+2)!\frac{|Y|h_1\cdots h_j}{V_{\mathrm{lo}}^{j+3}}, \qquad
   \Lambda_{\min} := (j+2)!\frac{|Y|h_1\cdots h_j}{V_{\mathrm{hi}}^{j+3}}.
 \]
-To prove the standard second-derivative bound $\left|\sum_{v \in I'} e(F(v))\right| \le 20(|I'|\Lambda_{\max} + 1)/\sqrt{\Lambda_{\min}}$ (the optimal splitting constant is $\approx 4.2 < 20$): partition $I'$ into at most $|I'|\Lambda_{\max} + 1$ subintervals $K$ on each of which $F'(v)$ spans a range of length $\le 1$ (so subtracting $n_K v$ leaves at most two monotonic segments per $K$ with $|F'(v)-n_K| \le \frac{1}{2}$). On each monotone segment where $|F'(v)-n_K| \in [0, \frac{1}{2}]$ and $|F''| \ge \Lambda_{\min}$, remove at most $2R + 1$ integers around the minimum of $|F'-n_K|$ (with $R := \lfloor \sqrt{2/\Lambda_{\min}}\rfloor$ if $\Lambda_{\min} < 1/4$, or pay the whole interval length $\le 1 + \Lambda_{\min}^{-1} \le 5/\sqrt{\Lambda_{\min}}$ if $\Lambda_{\min} \ge 1/4$); on the two monotonic tails $|F'-n_K| \ge \Lambda_{\min} R$,~\eqref{eq:vdc1_raw} contributes at most $2 \cdot \frac{2}{\Lambda_{\min} R}$, totaling $\le 2R + 1 + \frac{4}{\Lambda_{\min} R} < \frac{8}{\sqrt{\Lambda_{\min}}}$ per segment, hence $< \frac{16}{\sqrt{\Lambda_{\min}}}$ per $K$ and $< \frac{16(|I'|\Lambda_{\max} + 1)}{\sqrt{\Lambda_{\min}}}$ overall. Dividing by $N_{\mathrm{ref}} \ge |I'|/1.005$ gives factor $16 \cdot 1.005 < 20$ and yields
+To prove the standard second-derivative bound $\left|\sum_{v \in I'} e(F(v))\right| \le 20(|I'|\Lambda_{\max} + 1)/\sqrt{\Lambda_{\min}}$ (the optimal splitting constant is $\approx 4.2 < 20$): if $\Lambda_{\min} \ge 1/4$, then trivially $\left|\sum_{v \in I'} e(F(v))\right| \le |I'| \le 2|I'|\sqrt{\Lambda_{\min}} \le 2|I'|\Lambda_{\max}/\sqrt{\Lambda_{\min}} < 16(|I'|\Lambda_{\max}+1)/\sqrt{\Lambda_{\min}}$. Otherwise $\Lambda_{\min} < 1/4$: partition $I'$ into at most $|I'|\Lambda_{\max} + 1$ subintervals $K$ on each of which $F'(v)$ spans a range of length $\le 1$ (so subtracting $n_K v$ leaves at most two monotonic segments per $K$ with $|F'(v)-n_K| \le \frac{1}{2}$). On each monotone segment where $|F'(v)-n_K| \in [0, \frac{1}{2}]$ and $|F''| \ge \Lambda_{\min}$, remove at most $2R + 1$ integers around the minimum of $|F'-n_K|$ with $R := \lfloor \sqrt{2/\Lambda_{\min}}\rfloor \ge 2$; on the two monotonic tails $|F'-n_K| \ge \Lambda_{\min} R$,~\eqref{eq:vdc1_raw} contributes at most $2 \cdot \frac{2}{\Lambda_{\min} R}$, totaling $\le 2R + 1 + \frac{4}{\Lambda_{\min} R} < \frac{8}{\sqrt{\Lambda_{\min}}}$ per segment, hence $< \frac{16}{\sqrt{\Lambda_{\min}}}$ per $K$ and $< \frac{16(|I'|\Lambda_{\max} + 1)}{\sqrt{\Lambda_{\min}}}$ overall. Dividing by $N_{\mathrm{ref}} \ge |I'|/1.005$ gives factor $16 \cdot 1.005 < 20$ and yields
 \[
   \frac{E_j(h_1,\dots,h_j)}{20} \le \left(\frac{V_{\mathrm{hi}}}{V_{\mathrm{lo}}}\right)^{\frac{j+3}{2}}\sqrt{\Lambda_{\max}} + \frac{V_{\mathrm{hi}}^{\frac{j+3}{2}}}{N_{\mathrm{ref}}\sqrt{(j+2)!|Y|h_1\cdots h_j}}.
 \]
@@ -308,6 +308,83 @@ If $|I| \le 2H$, dividing by $N_{\mathrm{ref}} \ge 0.00199M$ immediately yields 
 
 Tile $\T^d$ periodically by disjoint coordinate boxes $\mathcal{B}$ of side lengths $\delta_r := \lceil 2\pi d e^{E_0} H^r \rceil^{-1}$ ($1 \le r \le d$), so $\operatorname{vol}(\mathcal{B})^{-1} = \prod_{r=1}^d \delta_r^{-1} \le e^{0.002} (2\pi d e^{E_0})^d H^{d(d+1)/2}$. For any $\boldsymbol{\beta} \in \mathcal{B}(\boldsymbol{\alpha}(v))$, $2\pi \sum_{r=1}^d |\alpha_r(v)-\beta_r| h^r \le e^{-E_0}$ contributes another $H e^{-E_0}$; summing over $v \in I$ gives $2 e^{-E_0}|I|$ before dividing by $N_{\mathrm{ref}}$, and since $|I| \le 1.005 N_{\mathrm{ref}}$, this contributes $\le 2.01 e^{-E_0} < 2.02 e^{-E_0}$. Applying H\"older's inequality over $v \in I$ and averaging $\boldsymbol{\beta} \in \mathcal{B}(\boldsymbol{\alpha}(v))$ leaves the $2s$-th moment bounded by $(N_{\mathrm{ref}}^{-1} \sum_{v \in I} H^{-2s} \operatorname{vol}(\mathcal{B})^{-1} \int_{\mathcal{B}(\boldsymbol{\alpha}(v))} |S(\boldsymbol{\beta})|^{2s} d\boldsymbol{\beta})^{1/(2s)} \le (\frac{M_{\mathrm{mult}}}{N_{\mathrm{ref}}} H^{-2s} \operatorname{vol}(\mathcal{B})^{-1} J_s(H))^{1/(2s)}$, where $M_{\mathrm{mult}}$ is the maximum multiplicity of $\boldsymbol{\beta} \in \T^d$ covered by $\mathcal{B}(\boldsymbol{\alpha}(v))$. Since $|\alpha_d'(v)| = (d+1)|Y|/v^{d+2}$, $\alpha_d(I)$ wraps around $\R/\Z$ at most $1 + |I|\max_I|\alpha'_d| \le 1 + 1.005 N_{\mathrm{ref}} \frac{(d+1)|Y|}{(1.998M)^{d+2}}$ times, and each wrap puts at most $1 + \frac{2\delta_d}{\min_I |\alpha'_d|}$ points $v \in I$ within distance $\delta_d$ of $\beta_d$; dividing by $N_{\mathrm{ref}} \ge 0.00199M$ yields $M_{\mathrm{mult}}/N_{\mathrm{ref}} \le A_{\mathrm{wrap}} B_{\mathrm{mult}}$. Note that in Ford~(2002, Lemma~3.3), each inductive step picks $H \ge P_0$ or absorbs a smaller step via $m_{\mathrm{step}} = \max(m_{\mathrm{large}}, P_0^{\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}})$, yielding $J_s(H) \le C_d H^{2s - d(d+1)/2 + \Delta_{\mathrm{ub}}}$. Canceling $H^{d(d+1)/2 - 2s}$ against $\operatorname{vol}(\mathcal{B})^{-1} H^{-2s}$ and noting $(|I|/N_{\mathrm{ref}})^{1 - 1/(2s)} \le 1.005 < 2$, the prefactor $2\exp(\log_{\mathrm{inner}}/(2s))$ matches \texttt{log\_A\_iv}, \texttt{log\_B\_iv}, and the return bound in \texttt{verify\_zone1\_selfcontained.py}.
 \end{proof}
+
+\begin{proposition}[Ford (2002) VMVT Recursion and Unconditional $m_{\mathrm{step}}$ Absorption]\label{prop:mstep}
+Fix $d \in \{6, 7, 8, 9\}$, and let $J_s(H) := \int_{\T^d} \bigl|\sum_{h=1}^H e(\beta_1 h + \cdots + \beta_d h^d)\bigr|^{2s}\,d\boldsymbol{\beta}$ denote the Vinogradov mean value integral. Start from the trivial base case $s_0 = d$: since a system of $d$ symmetric power sums in $d$ variables determines the multiset uniquely up to permutation, $J_d(H) \le d!\,H^d = C_0 H^{2d - d(d+1)/2 + \Delta_0}$ holds for all $H \ge 1$ with $C_0 = d!$ and $\Delta_0 = d(d-1)/2$.
+
+Suppose inductively that $J_s(H) \le C_{\mathrm{prev}} H^{2s - d(d+1)/2 + \Delta_{\mathrm{prev}}}$ holds for \emph{all} $H \ge 1$. Choose integers $2 \le r \le d$, $1 \le j \le r$ (with $s \ge r$), and a rational $\omega \in (0, 1]$, and define the Ford~(2002) weight vector $\phi_j = 1/r$ and, for $J = j-1, \dots, 1$,
+\[
+  \phi_J := \frac{1}{2r} + \frac{d^2 + d + r^2 - r + J^2 - J - 2\Delta_{\mathrm{prev}}}{4 d r}\,\phi_{J+1},
+\]
+satisfying $\frac{1}{d+1} \le \phi_i \le \frac{1}{r}$ ($1 \le i \le j$) and $\sum_{i=1}^j \phi_i < 1$. Put $N_{\mathrm{pr}} := d^3$, $\eta := 1 + \omega$, and
+\[
+  V := \begin{cases} \max(d,\; 2 N_{\mathrm{pr}}\ln N_{\mathrm{pr}}) & (\omega = 1),\\ \max\bigl(d,\; e^{1.5 + 1.5/\omega},\; \frac{6}{\omega} N_{\mathrm{pr}}\ln N_{\mathrm{pr}}\bigr) & (\omega < 1,\; N_{\mathrm{pr}}/\ln N_{\mathrm{pr}} > 6/\omega), \end{cases}
+\]
+\[
+  \ln P_0 := \max\!\left(\frac{\ln V}{\min_{1\le i\le j}\phi_i},\; \ln(4d^4 + 2),\; \max_{1 \le i \le j}\frac{\ln(33 s^2)}{1 - \sum_{m=1}^i \phi_m}\right).
+\]
+By Ford~(2002, Lemmas~2.1, 3.2, and~3.3), the conditions $H \ge P_0$ ensure that each prime-averaging interval $[H^{\phi_i}, \eta H^{\phi_i}]$ contains at least $N_{\mathrm{pr}} = d^3$ primes (Lemma~2.1) and that the $j$-step $p$-adic congruence iteration (Lemmas~3.2--3.3) yields, for \emph{all} $H \ge P_0$,
+\begin{equation}\label{eq:ford_large}
+  J_{s+d}(H) \;\le\; m_{\mathrm{large}}\, C_{\mathrm{prev}}\, H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}},
+\end{equation}
+where $\Delta_{\mathrm{next}} \ge \Delta_{\mathrm{prev}}(1 - \phi_1) - d + \phi_1 \frac{d^2+d+r^2-r}{2}$ (rounded up to $10^{-6}$, with $\Delta_{\mathrm{next}} < \Delta_{\mathrm{prev}}$) and $\ln m_{\mathrm{large}} := \ln(4 d^3 d!) + \bigl(2s + \frac{r^2-r}{2}\bigr)\ln\eta + \ln E_1$, with $E_j = 1$ and $\ln E_J = d\ln 2 + \max\bigl(d\ln d,\; \ln 2 + \frac{1}{2}\ln(4d^3 d!) + \bigl(s + \frac{r^2-r+J^2-J}{4}\bigr)\ln\eta + \frac{1}{2}\ln E_{J+1}\bigr)$ for $J = j-1,\dots,1$.
+
+Then setting
+\begin{equation}\label{eq:mstep_absorb}
+  m_{\mathrm{step}} \;:=\; \max\!\left(m_{\mathrm{large}},\; P_0^{\,\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}}\right), \qquad C_{\mathrm{next}} := C_{\mathrm{prev}}\, m_{\mathrm{step}},
+\end{equation}
+the bound $J_{s+d}(H) \le C_{\mathrm{next}}\, H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}}$ holds unconditionally for \emph{all} $H \ge 1$.
+\end{proposition}
+
+\begin{proof}
+For $H \ge P_0$,~\eqref{eq:ford_large} immediately gives $J_{s+d}(H) \le m_{\mathrm{large}} C_{\mathrm{prev}} H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}} \le C_{\mathrm{next}} H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}}$ since $m_{\mathrm{large}} \le m_{\mathrm{step}}$. For $1 \le H < P_0$, the trivial pointwise bound $\bigl|\sum_{h=1}^H e(\beta_1 h + \cdots + \beta_d h^d)\bigr| \le H$ gives
+\begin{align*}
+  J_{s+d}(H) &\;\le\; H^{2d}\, J_s(H)
+  \;\le\; C_{\mathrm{prev}}\, H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{prev}}} \\
+  &\;=\; C_{\mathrm{prev}}\, H^{\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}}\, H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}}
+  \;\le\; C_{\mathrm{prev}}\, P_0^{\,\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}}\, H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}},
+\end{align*}
+using $\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}} > 0$ and $1 \le H < P_0$. Since $P_0^{\Delta_{\mathrm{prev}} - \Delta_{\mathrm{next}}} \le m_{\mathrm{step}}$, both regimes combine into $J_{s+d}(H) \le C_{\mathrm{next}}\, H^{2(s+d) - d(d+1)/2 + \Delta_{\mathrm{next}}}$ for every integer $H \ge 1$.
+\end{proof}
+
+Applying Proposition~\ref{prop:mstep} along the four explicit recursion schedules
+\begin{itemize}
+  \item $d=6$ ($7$ steps, $s: 6 \to 48$): $(4,4,1),\,(5,5,\frac{7}{20}),\,(5,5,\frac{9}{50}),\,(6,4,\frac{1}{2}),\,(6,4,\frac{7}{20}),\,(6,4,\frac{9}{50}),\,(6,3,\frac{9}{50})$;
+  \item $d=7$ ($10$ steps, $s: 7 \to 77$): $(3,1,1),\,(3,2,1),\,(4,3,1),\,(5,4,1),\,(5,3,\frac{1}{2}),\,(6,3,\frac{1}{2}),\,(6,3,\frac{1}{4}),\,(7,3,\frac{9}{50}),\,(7,3,\frac{7}{50}),\,(7,3,\frac{3}{25})$;
+  \item $d=8$ ($14$ steps, $s: 8 \to 120$): $(3,2,1),\,(4,3,1),\,(5,4,1),\,(6,4,1),\,(7,3,1),\,(7,5,\frac{3}{5}),\,(7,4,\frac{7}{20}),\,(8,4,\frac{1}{4}),\,(8,3,\frac{9}{50}),\,(8,3,\frac{7}{50}),\,(8,3,\frac{1}{10}),\,(8,3,\frac{2}{25})^{\times 3}$;
+  \item $d=9$ ($17$ steps, $s: 9 \to 162$): $(3,3,1),\,(4,3,1),\,(5,4,1),\,(6,5,1),\,(7,5,1),\,(7,4,\frac{4}{5}),\,(8,5,\frac{3}{5}),\,(8,4,\frac{2}{5}),\,(9,5,\frac{3}{10}),\,(9,4,\frac{1}{5}),\,(9,4,\frac{7}{50}),\,(9,3,\frac{3}{25}),\,(9,3,\frac{1}{10}),\,(9,3,\frac{2}{25}),\,(9,3,\frac{3}{50})^{\times 3}$;
+\end{itemize}
+produces the $14$ certified Ford~(2002) VMVT checkpoints recorded in Table~\ref{tab:ford_14} (each verified in exact rational arithmetic + 120-digit \texttt{mpmath.iv} by \texttt{derive\_ford\_checkpoints\_120d()} in \texttt{verify\_zone1\_selfcontained.py}).
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{All $14$ certified Ford~(2002) VMVT checkpoints ($d \in \{6,7,8,9\}$) produced by Proposition~\ref{prop:mstep} along the explicit $(r,j,\omega)$ schedules above, showing final-step parameters $(\phi_1, \ln P_0, \ln m_{\mathrm{large}}, \ln m_{\mathrm{small}})$, $\Delta_{\mathrm{ub}}$, and cumulative $\ln C_d$.}
+\label{tab:ford_14}
+\begin{tabular}{@{}r c r l r r r r r r@{}}
+\toprule
+\# & $d$ & $s$ & Step $(r,j,\omega)$ & $\phi_1$ & $\ln P_0$ & $\ln m_{\mathrm{large}}$ & $\ln m_{\mathrm{small}}$ & $\Delta_{\mathrm{ub}}$ & $\ln C_d$ \\
+\midrule
+ 1 & $6$ &  $36$ & $(6,4,\frac{7}{20})$ & $0.15264$ & $64.85$  & $75.89$ & $75.62$ & $3.164391$ & $815.62$  \\
+ 2 & $6$ &  $42$ & $(6,4,\frac{9}{50})$ & $0.15698$ & $67.29$  & $60.61$ & $56.91$ & $2.318769$ & $876.23$  \\
+ 3 & $6$ &  $48$ & $(6,3,\frac{9}{50})$ & $0.15987$ & $66.08$  & $59.34$ & $40.66$ & $1.703425$ & $935.57$  \\
+\midrule
+ 4 & $7$ &  $63$ & $(7,3,\frac{9}{50})$ & $0.13469$ & $82.47$  & $74.44$ & $79.17$ & $3.196544$ & $809.00$  \\
+ 5 & $7$ &  $70$ & $(7,3,\frac{7}{50})$ & $0.13670$ & $89.35$  & $69.62$ & $66.00$ & $2.457919$ & $878.62$  \\
+ 6 & $7$ &  $77$ & $(7,3,\frac{3}{25})$ & $0.13826$ & $101.25$ & $67.84$ & $57.20$ & $1.893053$ & $946.46$  \\
+\midrule
+ 7 & $8$ &  $96$ & $(8,3,\frac{1}{10})$ & $0.12126$ & $136.08$ & $75.31$ & $80.75$ & $2.324649$ & $1628.72$ \\
+ 8 & $8$ & $104$ & $(8,3,\frac{2}{25})$ & $0.12211$ & $165.84$ & $70.91$ & $77.78$ & $1.855612$ & $1706.50$ \\
+ 9 & $8$ & $112$ & $(8,3,\frac{2}{25})$ & $0.12278$ & $164.93$ & $73.06$ & $60.99$ & $1.485838$ & $1779.57$ \\
+10 & $8$ & $120$ & $(8,3,\frac{2}{25})$ & $0.12332$ & $164.21$ & $75.22$ & $47.77$ & $1.194914$ & $1854.78$ \\
+\midrule
+11 & $9$ & $135$ & $(9,3,\frac{2}{25})$ & $0.10878$ & $186.15$ & $85.57$ & $88.03$ & $2.140850$ & $2508.83$ \\
+12 & $9$ & $144$ & $(9,3,\frac{3}{50})$ & $0.10926$ & $242.54$ & $77.98$ & $93.06$ & $1.757148$ & $2601.89$ \\
+13 & $9$ & $153$ & $(9,3,\frac{3}{50})$ & $0.10965$ & $241.67$ & $79.81$ & $75.13$ & $1.446279$ & $2681.70$ \\
+14 & $9$ & $162$ & $(9,3,\frac{3}{50})$ & $0.10997$ & $240.98$ & $81.65$ & $60.62$ & $1.194710$ & $2763.35$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Binary-Tree Decoupling and $1.001$-Slice Double Cauchy--Schwarz}
 
@@ -412,28 +489,35 @@ For $L \in [30{,}000, 120{,}000]$, fix $H_1 := \lfloor e^{64} \rfloor$ (for $L \
   \item \textbf{Off-diagonal across $u$-bins:} For $p \neq p' \in B \subset [k^{u_{\mathrm{lo}}}, k^{u_{\mathrm{hi}}}]$, $1 \le |p'-p| \le H_1$ and $|X| \in [k^2, k^{7.267}]$ yield $\tau_Y \in \bigl[2 - 2 u_{\mathrm{hi}} - \frac{\ln 4}{L_a},\; 7.267 - 2 u_{\mathrm{lo}} + \frac{\ln H_1}{L_a}\bigr]$. Summing $\mathrm{Off}_B / N_0 \le 1.0055 L \frac{\ell_B}{b_0} e^{w_u / 2}$ across blocks in $[u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ turns $\sum_B \ell_B / b_0$ into the exact Dusart harmonic prime sum $V_{\mathrm{bin}}(u_{\mathrm{lo}}, u_{\mathrm{hi}}) := (1+\varepsilon_U)\ln\frac{u_{\mathrm{hi}}}{u_{\mathrm{lo}}} + \frac{2\varepsilon_U}{u_{\mathrm{lo}} L} + e^{-u_0 L}$, matching \texttt{sum\_iv} in \texttt{verify\_zone1\_selfcontained.py}.
 \end{itemize}
 
-Table~\ref{tab:z1_boxes} records the live 120-digit \texttt{mpmath.iv} certification from \texttt{verify\_zone1\_selfcontained.py} across all 11 continuous boxes covering $L \in [30{,}000, 120{,}000]$ (worst box $\le 2{,}214.7\text{ ppm} < 4{,}477.9\text{ ppm}$).
+Table~\ref{tab:z1_boxes} records the live 120-digit \texttt{mpmath.iv} certification from \texttt{verify\_zone1\_selfcontained.py} across all 11 continuous boxes covering $L \in [30{,}000, 120{,}000]$ (worst box $\le 2{,}214.7\text{ ppm} < 4{,}477.9\text{ ppm}$), together with the exact per-box breakdown of chosen lemmas across all $9{,}600$ high-frequency $(u,\tau_Y)$ cells (Weyl $j\in\{0,\dots,8\}$ vs.\ Ford Table~\ref{tab:ford_14} configs) and the exact bottleneck lemma in each box. Notably, on $[80{,}000, 120{,}000]$ all $9{,}600/9{,}600$ cells are closed by Lemma~A1 alone ($0$ Ford cells), and the entire analytic tail $L \ge 120{,}000$ (§\ref{sec:analytic_tail}) likewise uses \emph{only} Lemma~A1 and zero Ford input.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Live 120-digit \texttt{mpmath.iv} certified total error $|S|/N_0$ across all continuous boxes $L \in [30{,}000, 120{,}000]$ (vs.\ $C_{\max} \ge 4{,}477.9\text{ ppm}$).}
+\scriptsize
+\caption{Live 120-digit \texttt{mpmath.iv} certified total error $|S|/N_0$ across all $11$ continuous boxes $L \in [30{,}000, 120{,}000]$ (vs.\ $C_{\max} \ge 4{,}477.9\text{ ppm}$) and the tail $L \ge 120{,}000$, with exact high-frequency chosen-lemma counts (out of $9{,}600$ $(u,\tau_Y)$ cells) and bottleneck lemma per box.}
 \label{tab:z1_boxes}
-\begin{tabular}{@{}l r l @{\quad} l r l@{}}
+\begin{tabular}{@{}l r r r r l@{}}
 \toprule
-\textbf{Interval $[L_a, L_b]$} & \textbf{Total $|S|/N_0$ (ppm)} & \textbf{Margin} & \textbf{Interval $[L_a, L_b]$} & \textbf{Total $|S|/N_0$ (ppm)} & \textbf{Margin} \\
+\textbf{Interval $[L_a, L_b]$} & \textbf{$|S|/N_0$ (ppm)} & \textbf{Margin} & \textbf{Weyl ($j{=}0..8$)} & \textbf{Ford} & \textbf{Bottleneck lemma \& $(u,\tau_Y)$ cell} \\
 \midrule
-$[30{,}000,\; 30{,}250]$ & $\le 2{,}214.7$ & $>2.0\times$ & $[34{,}500,\; 38{,}000]$ & $\le 375.6$ & $>11\times$ \\
-$[30{,}250,\; 30{,}500]$ & $\le 1{,}945.1$ & $>2.3\times$ & $[38{,}000,\; 44{,}000]$ & $\le 86.0$ & $>52\times$ \\
-$[30{,}500,\; 30{,}800]$ & $\le 1{,}720.6$ & $>2.6\times$ & $[44{,}000,\; 56{,}000]$ & $\le 26.9$ & $>166\times$ \\
-$[30{,}800,\; 31{,}200]$ & $\le 1{,}479.9$ & $>3.0\times$ & $[56{,}000,\; 80{,}000]$ & $\le 14.0$ & $>319\times$ \\
-$[31{,}200,\; 32{,}500]$ & $\le 1{,}457.7$ & $>3.0\times$ & $[80{,}000,\; 120{,}000]$ & $\le 0.6$ & $>7{,}400\times$ \\
-$[32{,}500,\; 34{,}500]$ & $\le 815.2$ & $>5.4\times$ & $\ge 120{,}000$ ($R_0=8$) & $\le 0.001294$ (leg.\ $7.77$) & $>3.4{\times}10^6$ \\
+$[30{,}000,\; 30{,}250]$  & $\le 2{,}214.7$ & $>2.0\times$       & $9{,}286$ & $314$ & Lemma~A1 $W_8$ ($u\in[0.344,0.345],\,\tau_Y\in[6.14,6.19]$) \\
+$[30{,}250,\; 30{,}500]$  & $\le 1{,}945.1$ & $>2.3\times$       & $9{,}289$ & $311$ & Lemma~A1 $W_8$ ($u\in[0.344,0.345],\,\tau_Y\in[6.14,6.19]$) \\
+$[30{,}500,\; 30{,}800]$  & $\le 1{,}720.6$ & $>2.6\times$       & $9{,}293$ & $307$ & Ford $(9,162,E_0{=}32)$ ($u\in[0.344,0.345],\,\tau_Y\in[6.14,6.19]$) \\
+$[30{,}800,\; 31{,}200]$  & $\le 1{,}479.9$ & $>3.0\times$       & $9{,}297$ & $303$ & Ford $(9,162,E_0{=}32)$ ($u\in[0.344,0.345],\,\tau_Y\in[6.14,6.19]$) \\
+$[31{,}200,\; 32{,}500]$  & $\le 1{,}457.7$ & $>3.0\times$       & $9{,}322$ & $278$ & Lemma~A1 $W_8$ ($u\in[0.345,0.3455],\,\tau_Y\in[6.14,6.18]$) \\
+$[32{,}500,\; 34{,}500]$  & $\le 815.2$     & $>5.4\times$       & $9{,}357$ & $243$ & Ford $(9,162,E_0{=}32)$ ($u\in[0.340,0.342],\,\tau_Y\in[6.19,6.24]$) \\
+$[34{,}500,\; 38{,}000]$  & $\le 375.6$     & $>11\times$        & $9{,}429$ & $171$ & Lemma~A1 $W_8$ ($u\in[0.340,0.342],\,\tau_Y\in[6.19,6.24]$) \\
+$[38{,}000,\; 44{,}000]$  & $\le 86.0$      & $>52\times$        & $9{,}467$ & $133$ & Ford $(9,162,E_0{=}36)$ ($u\in[0.342,0.344],\,\tau_Y\in[6.19,6.23]$) \\
+$[44{,}000,\; 56{,}000]$  & $\le 26.9$      & $>166\times$       & $9{,}509$ &  $91$ & Ford $(9,144,E_0{=}40)$ ($u\in[0.308,0.310],\,\tau_Y\in[6.61,6.65]$) \\
+$[56{,}000,\; 80{,}000]$  & $\le 14.0$      & $>319\times$       & $9{,}581$ &  $19$ & Ford $(9,135,E_0{=}40)$ ($u\in[0.330,0.332],\,\tau_Y\in[6.56,6.61]$) \\
+$[80{,}000,\; 120{,}000]$ & $\le 0.6$       & $>7{,}400\times$   & $9{,}600$ &   $0$ & Lemma~A1 $W_8$ ($u\in[0.345,0.3455],\,\tau_Y\in[6.53,6.58]$) \\
+\midrule
+$\ge 120{,}000$ ($R_0{=}8$) & $\le 0.001294$ & $>3.4{\times}10^6$ & All & $0$ & Pure Lemma~A1 analytic tail (§\ref{sec:analytic_tail}; zero Ford input) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Analytic Monotonic Tail for ALL $L \ge 120{,}000$}\label{sec:analytic_tail}
+\subsection{Analytic Monotonic Tail for ALL $L \ge 120{,}000$ (Pure Lemma~A1, Zero Ford Input)}\label{sec:analytic_tail}
 Fix $R_0 = 8$, $c = 0.15$, $t = c/256$, block length $H_1 = \lfloor k^{0.008}\rfloor$, and $w = tL/2$. Since $\rho = 0.3455$, $a \ge a_{\min} = 1 - \rho = 0.6545$. At $j \in \{0, \dots, 8\}$, adjacent Weyl ranges $(s_1)$ and $(s_2)$ overlap smoothly because $2^9 t = 0.30 < a_{\min}$, and every regime's $(\tau_Y, a)$-domain satisfies Lemma~\ref{lem:weylA1} uniformly with exponent $s = 2t$ (Regimes 2--4, $R_0 \le 7$) or $s = t$ (Regime 5, $R_0 = 8$):
 \begin{itemize}
   \item \textbf{Regimes 2--4 ($j \le 7$, $s = 2t$, $(2^9-2)(2t) = 1020t < 4c = 0.60$):} Regime~2 ($a \ge 0.98$, $\tau_Y \le 7.267$) has $10a - \tau_Y \ge 2.533 > 4c$; Regime~3 ($a \ge 0.96$, $\tau_Y \le 6.267 + a$) has $10a - \tau_Y \ge 9(0.96) - 6.267 = 2.373 > 4c$ (equivalently $0.96\cdot 9 - 4c = 8.04 > 6.267$); Regime~4 ($\tau_Y - a \le 1$) has $10a - \tau_Y \ge 9a_{\min} - 1 = 4.8905 > 4c$; and lower bounds satisfy $\tau_Y - a \ge \min(0.08, 0.038, 0.079) = 0.038 > 4t = 0.002344$.
