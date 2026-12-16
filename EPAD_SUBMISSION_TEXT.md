@@ -1,12 +1,12 @@
-# EPAD Submission Text — Erdős Problem #677 (Zone 1 & Phase Plane Release `v1.4`)
+# EPAD Submission Text — Erdős Problem #677 (Zone 1 & Phase Plane Release `v1.5`)
 
-Use the fields below when submitting Release `v1.4` as a **verified partial result** on [erdosproblemaday.com/submit](https://erdosproblemaday.com/submit) (superseding `q9mw3a`, `fpeyu7`, and `ep5sb4`).
+Use the fields below when submitting Release `v1.5` as a **verified partial result** on [erdosproblemaday.com/submit](https://erdosproblemaday.com/submit) (superseding `q9mw3a`, `fpeyu7`, and `ep5sb4`).
 
-- **GitHub Repository / Release `v1.4`:** `https://github.com/Ethan-prog-netizen/erdos-677-phase-plane/releases/tag/v1.4`
-- **Self-Contained Theorem 1 & Zones 2–3 Proof Monograph (`v1.4`):** `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`.tex` / `.md` + live 120-digit `mpmath.iv` checker `verify_zone1_selfcontained.py`)
-- **Four-Zone Summary Paper (`v1.4`):** `paper/erdos677_phase_plane_v1.pdf`
+- **GitHub Repository / Release `v1.5`:** `https://github.com/Ethan-prog-netizen/erdos-677-phase-plane/releases/tag/v1.5`
+- **Self-Contained Theorem 1 & Zones 2–3 Proof Monograph (`v1.5`):** `paper/Zone1_SelfContained_Exclusion_Proof.pdf` (`.tex` / `.md` + live 120-digit `mpmath.iv` checker `verify_zone1_selfcontained.py`)
+- **Four-Zone Summary Paper (`v1.5`):** `paper/erdos677_phase_plane_v1.pdf`
 
-### What `v1.4` Fixes (Responding Directly to `q9mw3a`)
+### What `v1.5` Fixes (Responding Directly to `q9mw3a`)
 1. **Lemma 4.1 & Lemma 4.2 Typos Fixed:**
    - Corrected the two Abel-summation typos in Lemma 4.1 (`lem:vdc1`): leftover term `e(F(v_K))`, boundary term `g(v_K-1)e(F(v_K)) - g(v_1)e(F(v_1))`, and variation `|g(v_K-1) - g(v_1)|`.
    - Replaced the harmless overstatement in the $\Lambda_{\min} \ge 1/4$ case of Lemma 4.2 (`lem:weylA1`) with the exact 1-line trivial bound $|\sum_{v\in I'} e(F(v))| \le |I'| \le 2|I'|\sqrt{\Lambda_{\min}} \le 2|I'|\Lambda_{\max}/\sqrt{\Lambda_{\min}} < 16(|I'|\Lambda_{\max}+1)/\sqrt{\Lambda_{\min}}$.
@@ -15,7 +15,7 @@ Use the fields below when submitting Release `v1.4` as a **verified partial resu
 4. **Per-Box Chosen-Lemma Summary (`Table 3`) & Zero-Ford Range:** Lists for every one of the 11 continuous $L$-boxes on $[30{,}000, 120{,}000]$ the certified $|S|/N_0$ ppm, exact Weyl ($j=0\dots 8$) vs. Ford sub-box counts (out of 9,600 high-frequency cells), and the exact bottleneck lemma and $(u, \tau_Y)$ cell. Explicitly notes that both $[80{,}000, 120{,}000]$ (`9,600/9,600` Weyl, `0` Ford) and the entire analytic tail $\ln k \ge 120{,}000$ (§5.6, $\le 0.0012943\text{ ppm}$) use **only Lemma A1 and zero Ford input**.
 
 ### Replay Command
-Clone Release `v1.4` in a clean directory with Lean `4.14.0`, Python 3 (`mpmath`), `g++`, and `gp` (PARI/GP), then run:
+Clone Release `v1.5` in a clean directory with Lean `4.14.0`, Python 3 (`mpmath`), `g++`, and `gp` (PARI/GP), then run:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 ./verify_all.sh && sha256sum -c --strict SHA256SUMS
 ```

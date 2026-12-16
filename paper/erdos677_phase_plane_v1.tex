@@ -30,13 +30,13 @@
 
 \title{\textbf{Unconditional Four-Zone $(k,\beta)$ Phase-Plane Bounds, Self-Contained Zone~1 Exclusion, and a Pure-\texttt{Init} Lean~4.14.0 Library for Erd\H{o}s Problem~\#677}}
 \author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
-\date{December 2026 \quad (Release \texttt{v1.4}: Global Master V16 + Waves 11--14 + Line-by-Line Self-Contained Zone~1 Proof)}
+\date{December 2026 \quad (Release \texttt{v1.5}: Global Master V16 + Waves 11--14 + Line-by-Line Self-Contained Zone~1 Proof)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Erd\H{o}s Problem~\#677 asks whether $M(m,k) = \operatorname{lcm}(m+1,\dots,m+k)$ can equal $M(n,k)$ for separated blocks $m \ge n + k$. While recent work has resolved fixed small block lengths $k \le 6$ and $m = n + k$, the general two-parameter quadrant $(k,\beta)$ with $m = k^\beta$ ($\beta > 1$) remains open. Release~\texttt{v1.4} provides a 100\% unconditional verification archive uniting Global Master~V16, Waves~11--14, and a pure-\texttt{Init} statement bridge into \textbf{231 machine-checked Lean~4.14.0 theorems} (zero Mathlib, zero external imports, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}; every theorem depends strictly on \texttt{[]} or \texttt{[propext]}), together with the expanded standalone proof monograph \texttt{paper/}\allowbreak\texttt{Zone1\_SelfContained\_}\allowbreak\texttt{Exclusion\_Proof.pdf} containing complete line-by-line derivations of all five exponential-sum regimes and the analytic tail (verified live in 120-digit \texttt{mpmath.iv} by \texttt{verify\_zone1\_selfcontained.py}), PARI/GP Frobenius orbit verifiers, and C++20 BSGS/sieve certificates. This is an explicitly scoped \emph{verified partial result}: we state all unconditional theorems alongside exact verification boundaries and open sub-regimes.
+Erd\H{o}s Problem~\#677 asks whether $M(m,k) = \operatorname{lcm}(m+1,\dots,m+k)$ can equal $M(n,k)$ for separated blocks $m \ge n + k$. While recent work has resolved fixed small block lengths $k \le 6$ and $m = n + k$, the general two-parameter quadrant $(k,\beta)$ with $m = k^\beta$ ($\beta > 1$) remains open. Release~\texttt{v1.5} provides a 100\% unconditional verification archive uniting Global Master~V16, Waves~11--14, and a pure-\texttt{Init} statement bridge into \textbf{231 machine-checked Lean~4.14.0 theorems} (zero Mathlib, zero external imports, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}; every theorem depends strictly on \texttt{[]} or \texttt{[propext]}), together with the expanded standalone proof monograph \texttt{paper/}\allowbreak\texttt{Zone1\_SelfContained\_}\allowbreak\texttt{Exclusion\_Proof.pdf} containing complete line-by-line derivations of all five exponential-sum regimes and the analytic tail (verified live in 120-digit \texttt{mpmath.iv} by \texttt{verify\_zone1\_selfcontained.py}), PARI/GP Frobenius orbit verifiers, and C++20 BSGS/sieve certificates. This is an explicitly scoped \emph{verified partial result}: we state all unconditional theorems alongside exact verification boundaries and open sub-regimes.
 \end{abstract}
 
 \section{Problem Statement and Four-Zone Architecture}
@@ -61,7 +61,7 @@ All 11 modules compile under \texttt{lean -DwarningAsError=true} with zero impor
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Summary of all 231 pure-\texttt{Init} Lean~4.14.0 theorems in Release~\texttt{v1.4}.}
+\caption{Summary of all 231 pure-\texttt{Init} Lean~4.14.0 theorems in Release~\texttt{v1.5}.}
 \label{tab:lean}
 \begin{tabularx}{\linewidth}{l r l Y}
 \toprule
@@ -125,7 +125,7 @@ Across $k \in \{7,8,9,10\}$: (1) all $103/103$ even-rough square-class ratios cl
 
 \section{Reproducibility Protocol}
 
-Unpack Release~\texttt{v1.4} in any clean directory and run:
+Unpack Release~\texttt{v1.5} in any clean directory and run:
 \begin{verbatim}
   ./verify_all.sh
 \end{verbatim}
